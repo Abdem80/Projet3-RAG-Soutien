@@ -72,8 +72,20 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Conséquence :** la mention « autorisation à confirmer » est retirée de la proposition ; les documents restent tout de même en local et sont nettoyés de toute information personnelle avant l’indexation.
 - **Prochaine étape :** fournir les documents d’ici le 27 novembre ; suivre le `planning.md`.
 
+### 2026-12-01 — Corpus et questions (Catherine)
+- **Résultat :** sélection de 25 notes de cours et de 4 rapports de laboratoires, préparation de la liste du corpus et de 25 questions avec leurs réponses et leurs sources.
+- **Vérification :** les réponses attendues ont été comparées aux rapports ; une recherche dans les 29 documents actuels n’a pas trouvé les réponses aux cinq questions sans réponse. Le corpus et les questions seront revérifiés si les documents changent.
+- **Relecture :** Sèdrick a proposé des corrections au script, aux questions et à la présentation du corpus. Le script a été corrigé et testé avec des tableaux et des groupes PowerPoint ainsi que sur une deuxième exécution.
+- **Suite :** faire relire la pull request et préparer la comparaison BM25.
+
+### 2026-12-01 — Utilisation d’un agent IA (Catherine)
+- **Objectif :** préparer le corpus, les questions et le script de conversion.
+- **Apport retenu :** aide au repérage des documents, rédaction des questions et du script, puis corrections proposées après la relecture de Sèdrick.
+- **Vérification :** essais du script avec des fichiers PDF, Word et PowerPoint ; test de la lecture des tableaux et groupes et du deuxième lancement. Les réponses ont été comparées aux rapports.
+- **Correction :** questions générales remplacées par des questions sur nos travaux ; provenance des documents précisée.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests).
 - **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès.
-- **Catherine Guilene Ngo Ebga :** révision de la proposition (en-tête, structure, preuve d’utilité, matériel, sources).
+- **Catherine Guilene Ngo Ebga :** révision de la proposition ; préparation du corpus, des questions et du script de conversion.

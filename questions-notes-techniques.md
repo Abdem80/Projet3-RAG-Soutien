@@ -1,5 +1,9 @@
 # Projet 3 — Questions de test
 
+**Date : 1er décembre 2026**
+
+**Version figée pour les essais avec les 29 documents du corpus.**
+
 Voici les questions préparées pour tester notre assistant avec les documents du corpus. Les réponses et les sources attendues nous serviront à vérifier les résultats.
 
 | Nº | Type | Question | Réponse attendue | Source attendue |
@@ -24,10 +28,10 @@ Voici les questions préparées pour tester notre assistant avec les documents d
 | 18 | Reformulation | Avec quel fichier PowerShell les données musicales ont-elles été chargées dans CouchDB ? | `importer-json.ps1`. | 27-rapport-couchdb.md — Partie 2 |
 | 19 | Reformulation | Dans le laboratoire sur les artistes, que deviennent les ajouts après le redémarrage du serveur ? | Ils disparaissent ; le serveur recharge le fichier `artistes.json`. | 28-rapport-api-artistes.md — Compréhension |
 | 20 | Reformulation | Dans le convertisseur, que se passe-t-il si la personne a demandé moins d’animations dans son système ? | L’animation du titre est automatiquement désactivée. | 26-rapport-convertisseur.md — Modification apportée |
-| 21 | Absence à confirmer | Quel était le budget prévu pour le serveur Azure du projet 1 ? | Information absente des documents retenus à ce jour. | Aucune |
-| 22 | Absence à confirmer | Quelle était la date exacte de remise du projet 2 CouchDB ? | Information absente des documents retenus à ce jour. | Aucune |
-| 23 | Absence à confirmer | Quel nom de domaine a été enregistré pour le convertisseur d’unités ? | Information absente des documents retenus à ce jour. | Aucune |
-| 24 | Absence à confirmer | Quel était le nombre maximal d’utilisateurs autorisés dans l’API de notes ? | Information absente des documents retenus à ce jour. | Aucune |
-| 25 | Absence à confirmer | Quel certificat TLS a été installé sur l’API du laboratoire 6 ? | Information absente des documents retenus à ce jour. | Aucune |
+| 21 | Absence | Quel était le budget prévu pour le serveur Azure du projet 1 ? | Information absente des documents du corpus. | Aucune |
+| 22 | Absence | Quelle était la date exacte de remise du projet 2 CouchDB ? | Information absente des documents du corpus. | Aucune |
+| 23 | Absence | Quel nom de domaine a été enregistré pour le convertisseur d’unités ? | Information absente des documents du corpus. | Aucune |
+| 24 | Absence | Quel était le nombre maximal d’utilisateurs autorisés dans l’API de notes ? | Information absente des documents du corpus. | Aucune |
+| 25 | Absence | Quel certificat TLS a été installé sur l’API du laboratoire 6 ? | Information absente des documents du corpus. | Aucune |
 
-Pour les cinq dernières questions, une recherche dans les 29 documents actuels n’a pas permis de trouver les réponses. Nous vérifierons de nouveau ces questions si le corpus change. La provenance des documents indiquée « À confirmer » reste à vérifier avec l’équipe.
+Pour les cinq dernières questions, une recherche dans les 29 documents du corpus n’a pas permis de trouver les réponses. Si le corpus change avant les essais, nous vérifierons de nouveau ces questions et daterons la nouvelle version.
