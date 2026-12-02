@@ -31,15 +31,49 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 
 | Logiciel / modèle | Version |
 |---|---|
-| Ollama | [à compléter] |
+| Ollama | 0.40.19 (poste d’Abdoulaye, installé le 2026-12-02) |
+| Docker Desktop (moteur) | 29.9.3 (poste d’Abdoulaye) |
 | ChromaDB | [à compléter] |
 | n8n | [à compléter] |
 | Python | [à compléter] |
-| `bge-m3`, `llama3.2:3b`, `qwen2.5:7b` | [à compléter] |
+| `bge-m3` | `790764642607` (1,2 Go) |
+| `llama3.2:3b` | `a80c4f17acd5` (2,0 Go) |
+| `qwen2.5:7b` | [à compléter] |
 
 ## Installation
 
-[À compléter par chaque responsable.]
+[Version A et ChromaDB : à compléter par Sèdrick.]
+
+### Version B — poste d’essai d’Abdoulaye
+
+Poste : Windows 11, AMD Ryzen AI 7 350 (8 cœurs), 32 Go de mémoire, SSD. Les modèles tournent sur le processeur (la carte graphique intégrée n’est pas utilisée par Ollama).
+
+**Étape 1 — Limiter la mémoire de Docker (fait le 2026-12-02).** Une première installation de tous les outils en même temps a fait bloquer l’ordinateur : sans limite, Docker (WSL 2) peut prendre la moitié de la mémoire. On crée le fichier `%USERPROFILE%\.wslconfig` :
+
+```ini
+[wsl2]
+memory=6GB
+processors=4
+swap=4GB
+```
+
+Puis on redémarre WSL avec `wsl --shutdown` (Docker Desktop relance son moteur). Vérification : un conteneur voit 4 processeurs et environ 6 Go de mémoire.
+
+**Étape 2 — Ollama et les modèles (fait le 2026-12-02).** Installer Ollama pour Windows depuis le site officiel (ollama.com/download), puis télécharger un seul modèle à la fois :
+
+```powershell
+ollama pull bge-m3
+ollama pull llama3.2:3b
+ollama list
+```
+
+Vérifications :
+- l’API répond sur `http://localhost:11434/api/version` ;
+- `bge-m3` produit des vecteurs de dimension 1024 et rapproche bien une question de la phrase qui y répond (similarité 0,62 contre 0,39 pour une phrase hors sujet) ;
+- `llama3.2:3b`, avec un passage du rapport Docker, répond correctement à la question 03 (`notes-data`, en 5 s environ) et répond « Information introuvable dans les documents » à la question 24 ;
+- les deux modèles chargés ensemble utilisent environ 3,8 Go de mémoire.
+
+**Étape 3 — n8n dans Docker :** à faire (conteneur unique avec un volume, connexion à Ollama par `http://host.docker.internal:11434`).
 
 ### Conversion des documents
 

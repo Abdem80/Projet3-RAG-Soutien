@@ -11,8 +11,8 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Proposition remise dans Léa | Toute l’équipe | Fait |
 | Dépôt GitHub créé, invitation envoyée à l’enseignant | Abdoulaye | Fait (enseignant et Catherine ont accepté ; invitation de Sèdrick en attente) |
 | Version A (script Python, Ollama, ChromaDB) | Sèdrick | À faire |
-| Version B (n8n, formulaire, webhook) | Abdoulaye | À faire |
-| Corpus (nos documents d’études), jeu de questions, BM25, script de tests | Catherine | À faire |
+| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (Docker limité, Ollama et modèles installés ; n8n à installer) |
+| Corpus (nos documents d’études), jeu de questions, BM25, script de tests | Catherine | En cours (corpus et questions faits ; BM25 et script de tests à faire) |
 | Fournir ses documents d’études pour le corpus | Toute l’équipe | À faire |
 | Faire approuver le sujet révisé | Toute l’équipe | Fait (approuvé le 2026-11-25, notes de cours autorisées) |
 | Veille (releases Ollama, Chroma, n8n) | Abdoulaye | En cours |
@@ -84,8 +84,27 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Vérification :** le script a été essayé avec des fichiers PDF, Word et PowerPoint. Nous avons aussi testé la lecture des tableaux et des groupes PowerPoint ainsi que le deuxième lancement du script. Les réponses ont été comparées aux rapports.
 - **Corrections :** les problèmes relevés par Sèdrick ont été corrigés. Les questions générales ont été remplacées par des questions sur nos travaux et la provenance des documents a été précisée.
 
+### 2026-12-02 — Installation progressive du poste d’essai de la version B (Abdoulaye)
+- **Problème :** une première tentative d’installer Ollama, Docker et n8n en même temps a fait bloquer l’ordinateur.
+- **Diagnostic :** le poste suffit (32 Go de mémoire, 8 cœurs, SSD), mais Docker (WSL 2) n’avait aucune limite et pouvait prendre la moitié de la mémoire ; plusieurs logiciels lourds étaient ouverts en même temps.
+- **Résultat :** fichier `.wslconfig` créé (Docker limité à 6 Go et 4 processeurs, vérifié dans un conteneur) ; Ollama 0.40.19 installé ; `bge-m3` et `llama3.2:3b` téléchargés un à la fois et testés. Avec un passage du rapport Docker, `llama3.2:3b` répond correctement à la question 03 en 5 s environ et répond « information introuvable » à la question 24. Les deux modèles chargés utilisent environ 3,8 Go. Procédure et versions ajoutées au README.
+- **Limite :** test manuel sur deux questions avec un passage fourni à la main ; ce n’est pas encore la recherche dans les documents ni un résultat des tests officiels.
+- **Décision :** installer une étape à la fois et vérifier la mémoire entre chaque étape. `qwen2.5:7b` n’est pas installé sur ce poste (partie de Sèdrick).
+- **Prochaine étape :** lancer n8n dans Docker avec un volume, le connecter à Ollama, puis faire un premier workflow.
+
+### 2026-12-02 — Veille (Abdoulaye)
+- **Outil :** version affichée par Ollama à l’installation (`ollama --version`, API `/api/version`).
+- **Information :** Ollama 0.40.19 ; empreintes des modèles `bge-m3` (790764642607) et `llama3.2:3b` (a80c4f17acd5).
+- **Conséquence :** ces versions sont notées dans le README avant les tests ; si une mise à jour d’Ollama ou des modèles survient avant les essais, elle sera notée ici et les tests seront faits avec une seule version.
+
+### 2026-12-02 — Utilisation d’un agent IA (Abdoulaye)
+- **Objectif :** analyser l’état du dépôt, comprendre pourquoi l’ordinateur bloquait et installer les outils sans risque.
+- **Aide utilisée :** Claude Code a vérifié le matériel, proposé la limite de mémoire de Docker, créé le fichier `.wslconfig`, téléchargé et testé les modèles, puis rédigé la procédure du README et cette entrée.
+- **Vérification :** limites vérifiées dans un conteneur ; versions vérifiées avec `ollama list` et l’API ; réponses des modèles comparées au jeu de questions. L’installateur d’Ollama a été téléchargé et lancé par Abdoulaye depuis le site officiel.
+- **Correction :** l’agent avait d’abord estimé le téléchargement de `llama3.2:3b` « presque fini » à partir de la taille d’un fichier réservé d’avance ; l’estimation a été corrigée.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests).
-- **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès.
+- **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès ; installation du poste d’essai de la version B (limite de Docker, Ollama, `bge-m3`, `llama3.2:3b`).
 - **Catherine Guilene Ngo Ebga :** révision de la proposition ; préparation du corpus, des questions et du script de conversion.
