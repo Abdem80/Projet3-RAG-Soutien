@@ -35,3 +35,19 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 ## Installation
 
 [À compléter par chaque responsable.]
+
+### Conversion des documents
+
+Installer les bibliothèques nécessaires :
+
+```bash
+python -m pip install -r requirements-conversion.txt
+```
+
+Placer les documents à convertir dans `corpus/originaux/`, puis lancer :
+
+```bash
+python convertir_documents.py corpus/originaux corpus/texte
+```
+
+Les textes sont enregistrés dans `corpus/texte/`. Le dossier `corpus/` est exclu de Git. Les fichiers déjà convertis sont conservés ; pour refaire une conversion, il faut d’abord déplacer ou supprimer le fichier texte correspondant. La conversion ne retire pas automatiquement les renseignements personnels.
