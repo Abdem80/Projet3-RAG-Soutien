@@ -34,4 +34,4 @@ Voici les questions préparées pour tester notre assistant avec les documents d
 | 24 | Absence | Quel était le nombre maximal d’utilisateurs autorisés dans l’API de notes ? | Information absente des documents du corpus. | Aucune |
 | 25 | Absence | Quel certificat TLS a été installé sur l’API du laboratoire 6 ? | Information absente des documents du corpus. | Aucune |
 
-Pour les cinq dernières questions, une recherche dans les 29 documents du corpus n’a pas permis de trouver les réponses. Si le corpus change avant les essais, nous vérifierons de nouveau ces questions et daterons la nouvelle version.
+Les cinq dernières questions servent à vérifier la réponse de l’assistant quand l’information ne se trouve pas dans nos documents. Si nous ajoutons des documents au corpus, nous vérifierons de nouveau ces questions avant les tests.
