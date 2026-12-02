@@ -78,11 +78,11 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Relecture :** Sèdrick a proposé des corrections au script, aux questions et à la présentation du corpus. Le script a été corrigé et testé avec des tableaux et des groupes PowerPoint ainsi que sur une deuxième exécution.
 - **Suite :** faire relire la pull request et préparer la comparaison BM25.
 
-### 2026-12-01 — Utilisation d’un agent IA (Catherine)
+### 2026-12-01 — Utilisation de ChatGPT et de Codex (Catherine)
 - **Objectif :** préparer le corpus, les questions et le script de conversion.
-- **Apport retenu :** aide au repérage des documents, rédaction des questions et du script, puis corrections proposées après la relecture de Sèdrick.
-- **Vérification :** essais du script avec des fichiers PDF, Word et PowerPoint ; test de la lecture des tableaux et groupes et du deuxième lancement. Les réponses ont été comparées aux rapports.
-- **Correction :** questions générales remplacées par des questions sur nos travaux ; provenance des documents précisée.
+- **Aide utilisée :** ChatGPT m’a aidée à écrire le script de conversion. Codex m’a aidée à vérifier et à corriger le script après les commentaires de Sèdrick. Les outils m’ont aussi aidée à préparer la liste des documents et les questions.
+- **Vérification :** le script a été essayé avec des fichiers PDF, Word et PowerPoint. Nous avons aussi testé la lecture des tableaux et des groupes PowerPoint ainsi que le deuxième lancement du script. Les réponses ont été comparées aux rapports.
+- **Corrections :** les problèmes relevés par Sèdrick ont été corrigés. Les questions générales ont été remplacées par des questions sur nos travaux et la provenance des documents a été précisée.
 
 ## Contributions par membre
 
