@@ -19,6 +19,7 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `questions-notes-techniques.md` | Questions, réponses et sources pour les tests |
 | `convertir_documents.py` | Script de conversion des documents en texte |
 | `requirements-conversion.txt` | Bibliothèques nécessaires à la conversion |
+| `n8n/docker-compose.yml` | Lancement de n8n (version B) dans Docker |
 | `tests/test_conversion.py` | Test de la conversion PowerPoint et des relances |
 
 ## Façon de travailler
@@ -34,7 +35,7 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | Ollama | 0.40.19 (poste d’Abdoulaye, installé le 2026-12-02) |
 | Docker Desktop (moteur) | 29.9.3 (poste d’Abdoulaye) |
 | ChromaDB | [à compléter] |
-| n8n | [à compléter] |
+| n8n | 3.4.2 (image `docker.n8n.io/n8nio/n8n:3.4.2`, poste d’Abdoulaye) |
 | Python | [à compléter] |
 | `bge-m3` | `790764642607` (1,2 Go) |
 | `llama3.2:3b` | `a80c4f17acd5` (2,0 Go) |
@@ -73,7 +74,26 @@ Vérifications :
 - `llama3.2:3b`, avec un passage du rapport Docker, répond correctement à la question 03 (`notes-data`, en 5 s environ) et répond « Information introuvable dans les documents » à la question 24 ;
 - les deux modèles chargés ensemble utilisent environ 3,8 Go de mémoire.
 
-**Étape 3 — n8n dans Docker :** à faire (conteneur unique avec un volume, connexion à Ollama par `http://host.docker.internal:11434`).
+**Étape 3 — n8n dans Docker (fait le 2026-12-02).** La configuration est dans [`n8n/docker-compose.yml`](n8n/docker-compose.yml) :
+- version de n8n figée (3.4.2) pour que les tests se fassent toujours avec la même ;
+- port publié seulement sur `127.0.0.1` (n8n n’est pas accessible depuis le réseau) ;
+- volume `n8n_data` qui garde le compte et les workflows après un redémarrage ;
+- mémoire limitée à 2 Go ; télémétrie désactivée.
+
+```powershell
+docker compose -f n8n/docker-compose.yml up -d     # démarrer
+docker compose -f n8n/docker-compose.yml down      # arrêter (les données restent dans le volume)
+```
+
+Ouvrir `http://localhost:5678` et créer le compte administrateur local (le mot de passe n’est jamais mis dans le dépôt).
+
+Vérifications :
+- `http://localhost:5678/healthz` répond ; n8n utilise environ 430 Mo au démarrage ;
+- depuis le conteneur, `http://host.docker.internal:11434` répond (Ollama 0.40.19) et liste `bge-m3` et `llama3.2:3b`. Ollama reste à l’écoute sur `127.0.0.1` seulement : il n’a pas fallu l’ouvrir au réseau.
+
+Dans n8n, l’identifiant (*credential*) Ollama utilise l’adresse `http://host.docker.internal:11434` (et non `localhost`, qui désigne le conteneur lui-même).
+
+**Étape 4 — premier workflow :** à faire (question → recherche → réponse avec la source).
 
 ### Conversion des documents
 

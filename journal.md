@@ -11,7 +11,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Proposition remise dans Léa | Toute l’équipe | Fait |
 | Dépôt GitHub créé, invitation envoyée à l’enseignant | Abdoulaye | Fait (enseignant et Catherine ont accepté ; invitation de Sèdrick en attente) |
 | Version A (script Python, Ollama, ChromaDB) | Sèdrick | À faire |
-| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (Docker limité, Ollama et modèles installés ; n8n à installer) |
+| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (Ollama, modèles et n8n installés ; premier workflow à faire) |
 | Corpus (nos documents d’études), jeu de questions, BM25, script de tests | Catherine | En cours (corpus et questions faits ; BM25 et script de tests à faire) |
 | Fournir ses documents d’études pour le corpus | Toute l’équipe | À faire |
 | Faire approuver le sujet révisé | Toute l’équipe | Fait (approuvé le 2026-11-25, notes de cours autorisées) |
@@ -102,6 +102,13 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Aide utilisée :** Claude Code a vérifié le matériel, proposé la limite de mémoire de Docker, créé le fichier `.wslconfig`, téléchargé et testé les modèles, puis rédigé la procédure du README et cette entrée.
 - **Vérification :** limites vérifiées dans un conteneur ; versions vérifiées avec `ollama list` et l’API ; réponses des modèles comparées au jeu de questions. L’installateur d’Ollama a été téléchargé et lancé par Abdoulaye depuis le site officiel.
 - **Correction :** l’agent avait d’abord estimé le téléchargement de `llama3.2:3b` « presque fini » à partir de la taille d’un fichier réservé d’avance ; l’estimation a été corrigée.
+
+### 2026-12-02 — n8n installé dans Docker (Abdoulaye)
+- **Résultat :** n8n 3.4.2 lancé avec `n8n/docker-compose.yml` (version figée, port seulement sur `127.0.0.1`, volume pour les données, limite de 2 Go, télémétrie désactivée). Compte administrateur local créé par Abdoulaye. Depuis le conteneur, n8n joint Ollama par `http://host.docker.internal:11434` et voit `bge-m3` et `llama3.2:3b`.
+- **Vérification :** `/healthz` répond ; environ 430 Mo utilisés au démarrage ; la connexion à Ollama a fonctionné sans ouvrir Ollama au réseau.
+- **Veille :** version de n8n relevée à l’installation (3.4.2) et notée dans le README ; l’avis de nouvelle version de n8n reste activé pour la suite.
+- **Aide d’un agent IA :** Claude Code a écrit le fichier `docker-compose.yml`, lancé le conteneur et fait les vérifications ; Abdoulaye a créé le compte lui-même (aucun mot de passe saisi par l’agent ni enregistré dans le dépôt).
+- **Prochaine étape :** premier workflow dans n8n (question → recherche → réponse avec la source), d’abord avec le magasin intégré sur quelques rapports, puis avec ChromaDB.
 
 ## Contributions par membre
 

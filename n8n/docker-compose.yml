@@ -1,0 +1,23 @@
+# Version B — n8n auto-hébergé pour l'assistant d'études (projet 3)
+# Lancer : docker compose -f n8n/docker-compose.yml up -d
+# Ouvrir : http://localhost:5678
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.4.2   # version figée pour les tests
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"   # accessible seulement depuis ce poste
+    environment:
+      - GENERIC_TIMEZONE=America/Toronto
+      - TZ=America/Toronto
+      - N8N_DIAGNOSTICS_ENABLED=false       # pas de télémétrie envoyée à n8n
+      - N8N_VERSION_NOTIFICATIONS_ENABLED=true  # garder l'avis de nouvelle version (veille)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # pour joindre Ollama sur l'hôte
+    volumes:
+      - n8n_data:/home/node/.n8n   # garde le compte et les workflows
+    mem_limit: 2g
+
+volumes:
+  n8n_data:
