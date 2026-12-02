@@ -30,4 +30,4 @@ Voici les questions préparées pour tester notre assistant avec les documents d
 | 24 | Absence à confirmer | Quel était le nombre maximal d’utilisateurs autorisés dans l’API de notes ? | Information absente des documents retenus à ce jour. | Aucune |
 | 25 | Absence à confirmer | Quel certificat TLS a été installé sur l’API du laboratoire 6 ? | Information absente des documents retenus à ce jour. | Aucune |
 
-Les cinq dernières questions portent sur des informations qui ne semblent pas figurer dans les documents actuels. Nous vérifierons ensemble leur absence dans le corpus final avant les essais. La provenance des documents indiquée « À confirmer » reste aussi à vérifier avec l’équipe.
+Pour les cinq dernières questions, une recherche dans les 29 documents actuels n’a pas permis de trouver les réponses. Nous vérifierons de nouveau ces questions si le corpus change. La provenance des documents indiquée « À confirmer » reste à vérifier avec l’équipe.
