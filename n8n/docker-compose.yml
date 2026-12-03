@@ -13,10 +13,12 @@ services:
       - TZ=America/Toronto
       - N8N_DIAGNOSTICS_ENABLED=false       # pas de télémétrie envoyée à n8n
       - N8N_VERSION_NOTIFICATIONS_ENABLED=true  # garder l'avis de nouvelle version (veille)
+      - N8N_RESTRICT_FILE_ACCESS_TO=/home/node/corpus  # n8n ne lit que le corpus
     extra_hosts:
       - "host.docker.internal:host-gateway"  # pour joindre Ollama sur l'hôte
     volumes:
       - n8n_data:/home/node/.n8n   # garde le compte et les workflows
+      - ../corpus/texte:/home/node/corpus:ro   # textes convertis, lecture seule (hors de Git)
     mem_limit: 2g
 
 volumes:

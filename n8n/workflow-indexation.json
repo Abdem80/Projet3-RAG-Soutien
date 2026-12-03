@@ -1,0 +1,112 @@
+{
+  "id": "p3IndexCorpus001",
+  "name": "Projet 3 — Indexation du corpus (Simple Vector Store)",
+  "settings": { "executionOrder": "v1", "timezone": "America/Toronto" },
+  "nodes": [
+    {
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "name": "Lancer à la main",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0],
+      "parameters": {}
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "name": "Lancer par lien",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [0, 200],
+      "webhookId": "5b0c1f7e-3d2a-4c4e-9f61-1a2b3c4d5e01",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "indexer-corpus",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "name": "Lire les fichiers",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [240, 100],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/home/node/corpus/**/*.{txt,md}",
+        "options": {}
+      }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000004",
+      "name": "Simple Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.4,
+      "position": [480, 100],
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": { "__rl": true, "mode": "id", "value": "corpus_projet3" },
+        "clearStore": true
+      }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000005",
+      "name": "Embeddings bge-m3",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [400, 320],
+      "parameters": { "model": "bge-m3:latest" },
+      "credentials": { "ollamaApi": { "id": "p3OllamaLocal001", "name": "Ollama local" } }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000006",
+      "name": "Chargeur de documents",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [600, 320],
+      "parameters": {
+        "dataType": "binary",
+        "binaryMode": "allInputData",
+        "loader": "textLoader",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              { "name": "source", "value": "={{ $json.fileName.replace(/\\.txt$/, '') }}" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000007",
+      "name": "Découpage en passages",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [680, 520],
+      "parameters": { "chunkSize": 1000, "chunkOverlap": 150, "options": {} }
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000008",
+      "name": "Résumé",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [800, 100],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const fichiers = $('Lire les fichiers').all().map(i => i.json.fileName);\nreturn [{ json: { documents: fichiers.length, passages: $input.all().length, fichiers } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Lancer à la main": { "main": [[{ "node": "Lire les fichiers", "type": "main", "index": 0 }]] },
+    "Lancer par lien": { "main": [[{ "node": "Lire les fichiers", "type": "main", "index": 0 }]] },
+    "Lire les fichiers": { "main": [[{ "node": "Simple Vector Store", "type": "main", "index": 0 }]] },
+    "Simple Vector Store": { "main": [[{ "node": "Résumé", "type": "main", "index": 0 }]] },
+    "Embeddings bge-m3": { "ai_embedding": [[{ "node": "Simple Vector Store", "type": "ai_embedding", "index": 0 }]] },
+    "Chargeur de documents": { "ai_document": [[{ "node": "Simple Vector Store", "type": "ai_document", "index": 0 }]] },
+    "Découpage en passages": { "ai_textSplitter": [[{ "node": "Chargeur de documents", "type": "ai_textSplitter", "index": 0 }]] }
+  },
+  "pinData": {}
+}
