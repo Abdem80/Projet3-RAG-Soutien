@@ -20,6 +20,8 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `convertir_documents.py` | Script de conversion des documents en texte |
 | `requirements-conversion.txt` | Bibliothèques nécessaires à la conversion |
 | `n8n/docker-compose.yml` | Lancement de n8n (version B) dans Docker |
+| `n8n/workflow-*.json` | Workflows n8n : indexation, assistant par formulaire, webhook pour les tests |
+| `n8n/credential-ollama.json` | Adresse d’Ollama pour n8n (aucun secret) |
 | `tests/test_conversion.py` | Test de la conversion PowerPoint et des relances |
 
 ## Façon de travailler
@@ -93,7 +95,35 @@ Vérifications :
 
 Dans n8n, l’identifiant (*credential*) Ollama utilise l’adresse `http://host.docker.internal:11434` (et non `localhost`, qui désigne le conteneur lui-même).
 
-**Étape 4 — premier workflow :** à faire (question → recherche → réponse avec la source).
+**Étape 4 — workflows RAG (construits le 2026-12-03 ; test avec les documents à faire).** Première version avec le magasin vectoriel intégré de n8n (*Simple Vector Store*), en attendant la collection ChromaDB commune.
+
+| Fichier | Workflow | Lancement |
+|---|---|---|
+| `n8n/workflow-indexation.json` | Lit `corpus/texte` (`.txt` et `.md`), découpe en passages (1000 caractères, chevauchement de 150), calcule les vecteurs avec `bge-m3` et garde le nom du fichier comme `source` | Bouton dans n8n ou `http://localhost:5678/webhook/indexer-corpus` |
+| `n8n/workflow-assistant.json` | Formulaire : question → 4 passages les plus proches → `llama3.2:3b` (température 0) → réponse avec la source et les passages consultés | `http://localhost:5678/form/assistant` |
+| `n8n/workflow-assistant-webhook.json` | Même chaîne, réponse en JSON (`reponse`, `passages`, `sources_consultees`, `duree_s`) pour le script de tests | `POST http://localhost:5678/webhook/assistant-tests` avec `{"question": "..."}` |
+
+Le prompt demande de répondre seulement à partir des passages, de citer la source, et sinon de répondre exactement « Information introuvable dans les documents. ».
+
+Importer dans n8n (le conteneur doit être démarré) :
+
+```powershell
+foreach ($f in 'credential-ollama.json','workflow-indexation.json','workflow-assistant.json','workflow-assistant-webhook.json') { docker cp "n8n/$f" "n8n:/tmp/$f" }
+docker exec n8n n8n import:credentials --input=/tmp/credential-ollama.json
+docker exec n8n n8n import:workflow --input=/tmp/workflow-indexation.json
+docker exec n8n n8n import:workflow --input=/tmp/workflow-assistant.json
+docker exec n8n n8n import:workflow --input=/tmp/workflow-assistant-webhook.json
+docker exec n8n n8n publish:workflow --id=p3IndexCorpus001
+docker exec n8n n8n publish:workflow --id=p3AssistantRag01
+docker exec n8n n8n publish:workflow --id=p3AssistantHook1
+```
+
+Points à connaître :
+- le dossier `corpus/texte` est monté **en lecture seule** et n8n ne peut lire aucun autre dossier (`N8N_RESTRICT_FILE_ACCESS_TO`) ;
+- le Simple Vector Store est en mémoire : **il se vide quand n8n redémarre**, il faut relancer l’indexation ;
+- le formulaire et le webhook sont dans deux workflows distincts, car n8n 3.4.2 refuse un nœud *Respond to Webhook* derrière un déclencheur *Form*.
+
+Vérifié sans documents : le formulaire s’affiche ; la chaîne complète répond « Information introuvable dans les documents. » en 11 s environ quand le corpus est vide. **À faire :** copier les rapports dans `corpus/texte`, indexer et tester les questions du jeu.
 
 ### Conversion des documents
 

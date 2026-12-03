@@ -11,7 +11,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Proposition remise dans Léa | Toute l’équipe | Fait |
 | Dépôt GitHub créé, invitation envoyée à l’enseignant | Abdoulaye | Fait (enseignant et Catherine ont accepté ; invitation de Sèdrick en attente) |
 | Version A (script Python, Ollama, ChromaDB) | Sèdrick | À faire |
-| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (Ollama, modèles et n8n installés ; premier workflow à faire) |
+| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (workflows d’indexation, formulaire et webhook construits ; test avec les documents à faire) |
 | Corpus (nos documents d’études), jeu de questions, BM25, script de tests | Catherine | En cours (corpus et questions faits ; BM25 et script de tests à faire) |
 | Fournir ses documents d’études pour le corpus | Toute l’équipe | À faire |
 | Faire approuver le sujet révisé | Toute l’équipe | Fait (approuvé le 2026-11-25, notes de cours autorisées) |
@@ -109,6 +109,14 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Veille :** version de n8n relevée à l’installation (3.4.2) et notée dans le README ; l’avis de nouvelle version de n8n reste activé pour la suite.
 - **Aide d’un agent IA :** Claude Code a écrit le fichier `docker-compose.yml`, lancé le conteneur et fait les vérifications ; Abdoulaye a créé le compte lui-même (aucun mot de passe saisi par l’agent ni enregistré dans le dépôt).
 - **Prochaine étape :** premier workflow dans n8n (question → recherche → réponse avec la source), d’abord avec le magasin intégré sur quelques rapports, puis avec ChromaDB.
+
+### 2026-12-03 — Workflows RAG de la version B (Abdoulaye)
+- **Résultat :** trois workflows construits, importés et activés dans n8n, et exportés dans `n8n/` : indexation du corpus (Simple Vector Store, `bge-m3`, passages de 1000 caractères avec chevauchement de 150, nom du fichier gardé comme source), assistant par formulaire et webhook JSON pour le script de tests. Réponse avec `llama3.2:3b` (température 0) et un prompt strict (réponse seulement à partir des passages, source citée, sinon « Information introuvable dans les documents. »).
+- **Vérification :** le formulaire s’affiche ; avec un corpus vide, la chaîne complète répond « Information introuvable dans les documents. » en 11 s environ.
+- **Problèmes rencontrés :** n8n 3.4.2 refuse un nœud *Respond to Webhook* dans le même workflow qu’un formulaire → formulaire et webhook séparés en deux workflows ; même adresse pour le formulaire et le webhook → webhook renommé `assistant-tests` ; le modèle ajoutait « Source : » à une réponse introuvable → réponse normalisée.
+- **Limite :** pas encore testé avec les documents (le corpus n’est pas encore sur ce poste) ; le Simple Vector Store se vide au redémarrage de n8n.
+- **Aide d’un agent IA :** Claude Code a lu les paramètres des nœuds dans n8n 3.4.2, écrit les workflows en JSON, les a importés et testés.
+- **Prochaine étape :** récupérer les rapports de laboratoire auprès de Catherine, indexer et tester les questions du jeu ; ensuite, brancher le workflow sur ChromaDB.
 
 ## Contributions par membre
 
