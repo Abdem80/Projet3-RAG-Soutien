@@ -23,6 +23,8 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `n8n/workflow-*.json` | Workflows n8n : indexation, assistant par formulaire, webhook pour les tests |
 | `n8n/credential-ollama.json` | Adresse d’Ollama pour n8n (aucun secret) |
 | `n8n/tester-webhook.ps1` | Envoi des 25 questions au webhook de la version B |
+| `n8n/preparer-demo.ps1` | Préparation de la version B avant la démo (n8n, Ollama, indexation, réchauffement) |
+| `n8n/demo.md` | Scénario de la démo de la version B |
 | `resultats/version-b/` | Résultats des essais de la version B |
 | `tests/test_conversion.py` | Test de la conversion PowerPoint et des relances |
 

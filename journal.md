@@ -133,6 +133,13 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Conclusion provisoire :** les erreurs sont stables, donc liées au modèle `llama3.2:3b` et non au hasard ; à comparer avec `qwen2.5:7b` et avec les 29 documents.
 - **Aide d’un agent IA :** Claude Code a lancé les répétitions, comparé les réponses et calculé les temps ; corrections vérifiées par rapport au corrigé.
 
+### 2026-12-04 — Préparation de la démo de la version B (Abdoulaye)
+- **Résultat :** scénario de 3 minutes dans `n8n/demo.md` (workflow, question normale, reformulée, sans réponse, résultats), script `n8n/preparer-demo.ps1` (démarre n8n, vérifie Ollama, réindexe, charge les modèles) et trois captures dans `resultats/version-b/captures/`.
+- **Vérification :** les trois questions choisies ont été posées par le formulaire : `whoami` avec la bonne source (5,7 s), `http://localhost:3001/notes` avec la bonne source (8,8 s), « Information introuvable dans les documents. » pour le budget Azure (6,9 s). Le script de préparation a été exécuté avec succès.
+- **Problèmes rencontrés :** le navigateur intégré de l’agent bloque l’envoi du formulaire (`ERR_BLOCKED_BY_CLIENT`, aucune requête reçue par n8n) → la démo se fait dans Edge ou Chrome. En tapant la question 24 avec une apostrophe droite au lieu de l’apostrophe typographique, le modèle a répondu « Il n’est pas possible de déterminer… » avec une source, au lieu de « Information introuvable » : pas d’invention, mais une formulation instable → questions de la démo copiées-collées, limite à noter dans le rapport.
+- **Aide d’un agent IA :** Claude Code a testé le formulaire, écrit le scénario et le script de préparation, et pris les captures.
+- **Prochaine étape :** enregistrer la vidéo de secours (Abdoulaye) ; répéter la démo une fois en conditions réelles.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests).

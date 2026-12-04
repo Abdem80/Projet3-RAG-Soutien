@@ -1,4 +1,4 @@
-# Envoie les 25 questions de questions-notes-techniques.md au webhook de la version B
+﻿# Envoie les 25 questions de questions-notes-techniques.md au webhook de la version B
 # et enregistre les réponses, les passages retrouvés et la durée dans un fichier JSON.
 # Usage : .\n8n\tester-webhook.ps1 -Repo . -Out resultats\version-b\essai.json
 # (n8n démarré, workflows publiés, indexation lancée)
