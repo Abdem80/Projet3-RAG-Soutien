@@ -136,6 +136,8 @@ Invoke-RestMethod http://localhost:5678/webhook/indexer-corpus
 
 Essai préliminaire (une exécution, 4 rapports indexés) : 12/15 au test 1, 5/5 au test 2, 3/5 au test 3, environ 7,5 s par réponse. Détail et analyse : [`resultats/version-b/essai-preliminaire-2026-12-04.md`](resultats/version-b/essai-preliminaire-2026-12-04.md).
 
+Trois répétitions (mêmes paramètres) : résultats identiques à chaque fois (15/20, écart nul), temps moyen 6,7 s. Détail : [`resultats/version-b/repetitions-2026-12-04.md`](resultats/version-b/repetitions-2026-12-04.md).
+
 ### Conversion des documents
 
 Installer les bibliothèques nécessaires :

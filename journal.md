@@ -11,7 +11,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Proposition remise dans Léa | Toute l’équipe | Fait |
 | Dépôt GitHub créé, invitation envoyée à l’enseignant | Abdoulaye | Fait (enseignant et Catherine ont accepté ; invitation de Sèdrick en attente) |
 | Version A (script Python, Ollama, ChromaDB) | Sèdrick | À faire |
-| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (workflows fonctionnels ; essai préliminaire fait ; 3 répétitions et ChromaDB à faire) |
+| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (workflows fonctionnels ; 3 répétitions faites sur 4 documents ; 29 documents et ChromaDB à faire) |
 | Corpus (nos documents d’études), jeu de questions, BM25, script de tests | Catherine | En cours (corpus et questions faits ; BM25 et script de tests à faire) |
 | Fournir ses documents d’études pour le corpus | Toute l’équipe | À faire |
 | Faire approuver le sujet révisé | Toute l’équipe | Fait (approuvé le 2026-11-25, notes de cours autorisées) |
@@ -126,6 +126,12 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Décision :** ne pas ajuster le prompt pour réussir ces questions précises (le jeu est figé) ; toute modification de paramètre sera notée et appliquée à tout le jeu.
 - **Aide d’un agent IA :** Claude Code a lancé l’indexation, envoyé les questions par le webhook, proposé une correction de chaque réponse et rédigé le tableau ; corrections vérifiées par rapport au corrigé.
 - **Prochaine étape :** répéter l’essai trois fois ; indexer les 29 documents dès que les textes convertis sont disponibles ; brancher le workflow sur la collection ChromaDB de Sèdrick.
+
+### 2026-12-04 — Trois répétitions des tests sur la version B (Abdoulaye)
+- **Résultat :** mêmes paramètres, corpus réindexé, 25 questions × 3. Test 1 = 12/15, test 2 = 5/5, test 3 = 3/5 à chaque répétition ; global 15/20 (75 %), écart nul entre répétitions. Temps moyen 6,7 s (7,9 s à la première répétition). Détail dans `resultats/version-b/repetitions-2026-12-04.md`.
+- **Observation :** 22 réponses sur 25 identiques mot pour mot (température 0) ; les variations des questions 06, 15 et 19 ne changent pas la correction. Les répétitions 2 et 3 ont des temps très courts sur certaines questions, probablement parce qu’Ollama réutilise un calcul déjà fait : la première répétition est la plus représentative.
+- **Conclusion provisoire :** les erreurs sont stables, donc liées au modèle `llama3.2:3b` et non au hasard ; à comparer avec `qwen2.5:7b` et avec les 29 documents.
+- **Aide d’un agent IA :** Claude Code a lancé les répétitions, comparé les réponses et calculé les temps ; corrections vérifiées par rapport au corrigé.
 
 ## Contributions par membre
 
