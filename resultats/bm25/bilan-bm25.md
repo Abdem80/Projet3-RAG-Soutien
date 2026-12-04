@@ -1,14 +1,14 @@
 # Résultats BM25 — 3 décembre 2026
 
-Un essai sur 25 questions, avec 29 documents découpés en 378 passages. Pour chaque question, BM25 retourne au maximum trois passages.
+J’ai testé BM25 avec les 25 questions de notre projet. J’ai utilisé les 29 documents du corpus, qui ont été découpés en 378 passages. Pour chaque question, j’ai regardé les trois premiers passages proposés par BM25.
 
-- Questions normales : 15 passages attendus retrouvés sur 15.
-- Questions reformulées : 4 passages attendus retrouvés sur 5.
-- Questions sans réponse : BM25 retourne des passages, mais ne rédige pas de réponse ni de refus.
+- Pour les 15 questions normales, le passage attendu se trouve dans les trois premiers résultats chaque fois.
+- Pour les 5 questions reformulées, le passage attendu se trouve dans les trois premiers résultats 4 fois sur 5.
+- Pour les 5 questions sans réponse dans le corpus, BM25 a quand même proposé des passages. Il ne rédige pas de réponse et ne dit pas que l’information est absente.
 
-Pour la question 16, le rapport attendu est retrouvé mais les trois passages ne contiennent pas clairement le nom logique `notes-data` demandé. Un passage mentionne le nom Docker `notes-api_notes-data`.
+Pour la question 16, BM25 a trouvé le bon rapport, mais les trois passages ne donnent pas clairement le nom `notes-data` attendu. Un des passages mentionne plutôt le nom Docker `notes-api_notes-data`.
 
-Ces résultats portent sur une exécution et un découpage de 1 000 caractères avec 200 caractères de chevauchement. Le découpage de la RAG doit être vérifié avant la comparaison.
+J’ai fait un essai en découpant les documents en passages de 1 000 caractères, avec 200 caractères en commun entre deux passages. Avant de comparer ces résultats avec la RAG, nous devrons vérifier comment ses documents sont découpés.
 
 | Nº | Type | Document attendu dans les 3 | Passage attendu dans les 3 | Documents et numéros de passage retournés |
 | --- | --- | --- | --- | --- |
