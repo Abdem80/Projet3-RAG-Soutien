@@ -11,7 +11,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Proposition remise dans Léa | Toute l’équipe | Fait |
 | Dépôt GitHub créé, invitation envoyée à l’enseignant | Abdoulaye | Fait (enseignant et Catherine ont accepté ; invitation de Sèdrick en attente) |
 | Version A (script Python, Ollama, ChromaDB) | Sèdrick | À faire |
-| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (workflows d’indexation, formulaire et webhook construits ; test avec les documents à faire) |
+| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (workflows fonctionnels ; essai préliminaire fait ; 3 répétitions et ChromaDB à faire) |
 | Corpus (nos documents d’études), jeu de questions, BM25, script de tests | Catherine | En cours (corpus et questions faits ; BM25 et script de tests à faire) |
 | Fournir ses documents d’études pour le corpus | Toute l’équipe | À faire |
 | Faire approuver le sujet révisé | Toute l’équipe | Fait (approuvé le 2026-11-25, notes de cours autorisées) |
@@ -117,6 +117,15 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Limite :** pas encore testé avec les documents (le corpus n’est pas encore sur ce poste) ; le Simple Vector Store se vide au redémarrage de n8n.
 - **Aide d’un agent IA :** Claude Code a lu les paramètres des nœuds dans n8n 3.4.2, écrit les workflows en JSON, les a importés et testés.
 - **Prochaine étape :** récupérer les rapports de laboratoire auprès de Catherine, indexer et tester les questions du jeu ; ensuite, brancher le workflow sur ChromaDB.
+
+### 2026-12-04 — Premier essai de la version B avec les documents (Abdoulaye)
+- **Préparation :** les 4 rapports de laboratoire (26 à 29) ont été relus avant l’indexation : aucun matricule, courriel ou note ; seulement un nom d’utilisateur GitHub dans un lien et des initiales dans des noms de bases. Indexation : 4 documents, 19 passages, 12 s.
+- **Résultat (une exécution) :** test 1 = 12/15 (seuil atteint tout juste), test 2 = 5/5, test 3 = 3/5 (seuil de 4/5 non atteint) ; global 15/20 (75 %, objectif 80 %). Environ 7,5 s par réponse. Détail dans `resultats/version-b/essai-preliminaire-2026-12-04.md`.
+- **Analyse :** le document attendu est retrouvé au rang 1 pour 19 questions sur 20 ; les 5 erreurs viennent de `llama3.2:3b`, qui choisit la mauvaise information dans un bon passage ou reste vague. Aucune invention sur les 5 questions sans réponse.
+- **Limites :** une seule exécution ; corpus réduit à 4 documents sur 29 ; correction faite à la main.
+- **Décision :** ne pas ajuster le prompt pour réussir ces questions précises (le jeu est figé) ; toute modification de paramètre sera notée et appliquée à tout le jeu.
+- **Aide d’un agent IA :** Claude Code a lancé l’indexation, envoyé les questions par le webhook, proposé une correction de chaque réponse et rédigé le tableau ; corrections vérifiées par rapport au corrigé.
+- **Prochaine étape :** répéter l’essai trois fois ; indexer les 29 documents dès que les textes convertis sont disponibles ; brancher le workflow sur la collection ChromaDB de Sèdrick.
 
 ## Contributions par membre
 

@@ -22,6 +22,8 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `n8n/docker-compose.yml` | Lancement de n8n (version B) dans Docker |
 | `n8n/workflow-*.json` | Workflows n8n : indexation, assistant par formulaire, webhook pour les tests |
 | `n8n/credential-ollama.json` | Adresse d’Ollama pour n8n (aucun secret) |
+| `n8n/tester-webhook.ps1` | Envoi des 25 questions au webhook de la version B |
+| `resultats/version-b/` | Résultats des essais de la version B |
 | `tests/test_conversion.py` | Test de la conversion PowerPoint et des relances |
 
 ## Façon de travailler
@@ -123,7 +125,16 @@ Points à connaître :
 - le Simple Vector Store est en mémoire : **il se vide quand n8n redémarre**, il faut relancer l’indexation ;
 - le formulaire et le webhook sont dans deux workflows distincts, car n8n 3.4.2 refuse un nœud *Respond to Webhook* derrière un déclencheur *Form*.
 
-Vérifié sans documents : le formulaire s’affiche ; la chaîne complète répond « Information introuvable dans les documents. » en 11 s environ quand le corpus est vide. **À faire :** copier les rapports dans `corpus/texte`, indexer et tester les questions du jeu.
+Vérifié sans documents : le formulaire s’affiche ; la chaîne complète répond « Information introuvable dans les documents. » en 11 s environ quand le corpus est vide.
+
+**Étape 5 — premier essai avec les documents (2026-12-04).** Copier les textes dans `corpus/texte`, lancer l’indexation, puis envoyer les 25 questions :
+
+```powershell
+Invoke-RestMethod http://localhost:5678/webhook/indexer-corpus
+.\n8n\tester-webhook.ps1 -Repo . -Out resultats\version-b\essai.json
+```
+
+Essai préliminaire (une exécution, 4 rapports indexés) : 12/15 au test 1, 5/5 au test 2, 3/5 au test 3, environ 7,5 s par réponse. Détail et analyse : [`resultats/version-b/essai-preliminaire-2026-12-04.md`](resultats/version-b/essai-preliminaire-2026-12-04.md).
 
 ### Conversion des documents
 
