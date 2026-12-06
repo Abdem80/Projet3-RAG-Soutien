@@ -19,6 +19,13 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `questions-notes-techniques.md` | Questions, réponses et sources pour les tests |
 | `convertir_documents.py` | Script de conversion des documents en texte |
 | `requirements-conversion.txt` | Bibliothèques nécessaires à la conversion |
+| `n8n/docker-compose.yml` | Lancement de n8n (version B) dans Docker |
+| `n8n/workflow-*.json` | Workflows n8n : indexation, assistant par formulaire, webhook pour les tests |
+| `n8n/credential-ollama.json` | Adresse d’Ollama pour n8n (aucun secret) |
+| `n8n/tester-webhook.ps1` | Envoi des 25 questions au webhook de la version B |
+| `n8n/preparer-demo.ps1` | Préparation de la version B avant la démo (n8n, Ollama, indexation, réchauffement) |
+| `n8n/demo.md` | Scénario de la démo de la version B |
+| `resultats/version-b/` | Résultats des essais de la version B |
 | `tests/test_conversion.py` | Test de la conversion PowerPoint et des relances |
 | `recherche_bm25.py` | Recherche locale par mots-clés avec BM25 |
 | `essais_bm25.py` | Exécution des 25 questions et production des tableaux locaux |
@@ -36,15 +43,107 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 
 | Logiciel / modèle | Version |
 |---|---|
-| Ollama | [à compléter] |
+| Ollama | 0.40.19 (poste d’Abdoulaye, installé le 2026-12-02) |
+| Docker Desktop (moteur) | 29.9.3 (poste d’Abdoulaye) |
 | ChromaDB | [à compléter] |
-| n8n | [à compléter] |
+| n8n | 3.4.2 (image `docker.n8n.io/n8nio/n8n:3.4.2`, poste d’Abdoulaye) |
 | Python | [à compléter] |
-| `bge-m3`, `llama3.2:3b`, `qwen2.5:7b` | [à compléter] |
+| `bge-m3` | `790764642607` (1,2 Go) |
+| `llama3.2:3b` | `a80c4f17acd5` (2,0 Go) |
+| `qwen2.5:7b` | [à compléter] |
 
 ## Installation
 
-[À compléter par chaque responsable.]
+[Version A et ChromaDB : à compléter par Sèdrick.]
+
+### Version B — poste d’essai d’Abdoulaye
+
+Poste : Windows 11, AMD Ryzen AI 7 350 (8 cœurs), 32 Go de mémoire, SSD. Les modèles tournent sur le processeur (la carte graphique intégrée n’est pas utilisée par Ollama).
+
+**Étape 1 — Limiter la mémoire de Docker (fait le 2026-12-02).** Une première installation de tous les outils en même temps a fait bloquer l’ordinateur : sans limite, Docker (WSL 2) peut prendre la moitié de la mémoire. On crée le fichier `%USERPROFILE%\.wslconfig` :
+
+```ini
+[wsl2]
+memory=6GB
+processors=4
+swap=4GB
+```
+
+Puis on redémarre WSL avec `wsl --shutdown` (Docker Desktop relance son moteur). Vérification : un conteneur voit 4 processeurs et environ 6 Go de mémoire.
+
+**Étape 2 — Ollama et les modèles (fait le 2026-12-02).** Installer Ollama pour Windows depuis le site officiel (ollama.com/download), puis télécharger un seul modèle à la fois :
+
+```powershell
+ollama pull bge-m3
+ollama pull llama3.2:3b
+ollama list
+```
+
+Vérifications :
+- l’API répond sur `http://localhost:11434/api/version` ;
+- `bge-m3` produit des vecteurs de dimension 1024 et rapproche bien une question de la phrase qui y répond (similarité 0,62 contre 0,39 pour une phrase hors sujet) ;
+- `llama3.2:3b`, avec un passage du rapport Docker, répond correctement à la question 03 (`notes-data`, en 5 s environ) et répond « Information introuvable dans les documents » à la question 24 ;
+- les deux modèles chargés ensemble utilisent environ 3,8 Go de mémoire.
+
+**Étape 3 — n8n dans Docker (fait le 2026-12-02).** La configuration est dans [`n8n/docker-compose.yml`](n8n/docker-compose.yml) :
+- version de n8n figée (3.4.2) pour que les tests se fassent toujours avec la même ;
+- port publié seulement sur `127.0.0.1` (n8n n’est pas accessible depuis le réseau) ;
+- volume `n8n_data` qui garde le compte et les workflows après un redémarrage ;
+- mémoire limitée à 2 Go ; télémétrie désactivée.
+
+```powershell
+docker compose -f n8n/docker-compose.yml up -d     # démarrer
+docker compose -f n8n/docker-compose.yml down      # arrêter (les données restent dans le volume)
+```
+
+Ouvrir `http://localhost:5678` et créer le compte administrateur local (le mot de passe n’est jamais mis dans le dépôt).
+
+Vérifications :
+- `http://localhost:5678/healthz` répond ; n8n utilise environ 430 Mo au démarrage ;
+- depuis le conteneur, `http://host.docker.internal:11434` répond (Ollama 0.40.19) et liste `bge-m3` et `llama3.2:3b`. Ollama reste à l’écoute sur `127.0.0.1` seulement : il n’a pas fallu l’ouvrir au réseau.
+
+Dans n8n, l’identifiant (*credential*) Ollama utilise l’adresse `http://host.docker.internal:11434` (et non `localhost`, qui désigne le conteneur lui-même).
+
+**Étape 4 — workflows RAG (construits le 2026-12-03 ; test avec les documents à faire).** Première version avec le magasin vectoriel intégré de n8n (*Simple Vector Store*), en attendant la collection ChromaDB commune.
+
+| Fichier | Workflow | Lancement |
+|---|---|---|
+| `n8n/workflow-indexation.json` | Lit `corpus/texte` (`.txt` et `.md`), découpe en passages (1000 caractères, chevauchement de 150), calcule les vecteurs avec `bge-m3` et garde le nom du fichier comme `source` | Bouton dans n8n ou `http://localhost:5678/webhook/indexer-corpus` |
+| `n8n/workflow-assistant.json` | Formulaire : question → 4 passages les plus proches → `llama3.2:3b` (température 0) → réponse avec la source et les passages consultés | `http://localhost:5678/form/assistant` |
+| `n8n/workflow-assistant-webhook.json` | Même chaîne, réponse en JSON (`reponse`, `passages`, `sources_consultees`, `duree_s`) pour le script de tests | `POST http://localhost:5678/webhook/assistant-tests` avec `{"question": "..."}` |
+
+Le prompt demande de répondre seulement à partir des passages, de citer la source, et sinon de répondre exactement « Information introuvable dans les documents. ».
+
+Importer dans n8n (le conteneur doit être démarré) :
+
+```powershell
+foreach ($f in 'credential-ollama.json','workflow-indexation.json','workflow-assistant.json','workflow-assistant-webhook.json') { docker cp "n8n/$f" "n8n:/tmp/$f" }
+docker exec n8n n8n import:credentials --input=/tmp/credential-ollama.json
+docker exec n8n n8n import:workflow --input=/tmp/workflow-indexation.json
+docker exec n8n n8n import:workflow --input=/tmp/workflow-assistant.json
+docker exec n8n n8n import:workflow --input=/tmp/workflow-assistant-webhook.json
+docker exec n8n n8n publish:workflow --id=p3IndexCorpus001
+docker exec n8n n8n publish:workflow --id=p3AssistantRag01
+docker exec n8n n8n publish:workflow --id=p3AssistantHook1
+```
+
+Points à connaître :
+- le dossier `corpus/texte` est monté **en lecture seule** et n8n ne peut lire aucun autre dossier (`N8N_RESTRICT_FILE_ACCESS_TO`) ;
+- le Simple Vector Store est en mémoire : **il se vide quand n8n redémarre**, il faut relancer l’indexation ;
+- le formulaire et le webhook sont dans deux workflows distincts, car n8n 3.4.2 refuse un nœud *Respond to Webhook* derrière un déclencheur *Form*.
+
+Vérifié sans documents : le formulaire s’affiche ; la chaîne complète répond « Information introuvable dans les documents. » en 11 s environ quand le corpus est vide.
+
+**Étape 5 — premier essai avec les documents (2026-12-04).** Copier les textes dans `corpus/texte`, lancer l’indexation, puis envoyer les 25 questions :
+
+```powershell
+Invoke-RestMethod http://localhost:5678/webhook/indexer-corpus
+.\n8n\tester-webhook.ps1 -Repo . -Out resultats\version-b\essai.json
+```
+
+Essai préliminaire (une exécution, 4 rapports indexés) : 12/15 au test 1, 5/5 au test 2, 3/5 au test 3, environ 7,5 s par réponse. Détail et analyse : [`resultats/version-b/essai-preliminaire-2026-12-04.md`](resultats/version-b/essai-preliminaire-2026-12-04.md).
+
+Trois répétitions (mêmes paramètres) : résultats identiques à chaque fois (15/20, écart nul), temps moyen 6,7 s. Détail : [`resultats/version-b/repetitions-2026-12-04.md`](resultats/version-b/repetitions-2026-12-04.md).
 
 ### Conversion des documents
 

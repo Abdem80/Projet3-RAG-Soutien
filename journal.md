@@ -11,8 +11,8 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Proposition remise dans Léa | Toute l’équipe | Fait |
 | Dépôt GitHub créé, invitation envoyée à l’enseignant | Abdoulaye | Fait (enseignant et Catherine ont accepté ; invitation de Sèdrick en attente) |
 | Version A (script Python, Ollama, ChromaDB) | Sèdrick | À faire |
-| Version B (n8n, formulaire, webhook) | Abdoulaye | À faire |
-| Corpus (nos documents d’études), jeu de questions, BM25, script de tests | Catherine | À faire |
+| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (workflows fonctionnels ; 3 répétitions faites sur 4 documents ; 29 documents et ChromaDB à faire) |
+| Corpus (nos documents d’études), jeu de questions, BM25, script de tests | Catherine | En cours (corpus et questions faits ; BM25 et script de tests à faire) |
 | Fournir ses documents d’études pour le corpus | Toute l’équipe | À faire |
 | Faire approuver le sujet révisé | Toute l’équipe | Fait (approuvé le 2026-11-25, notes de cours autorisées) |
 | Veille (releases Ollama, Chroma, n8n) | Abdoulaye | En cours |
@@ -84,6 +84,62 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Vérification :** le script a été essayé avec des fichiers PDF, Word et PowerPoint. Nous avons aussi testé la lecture des tableaux et des groupes PowerPoint ainsi que le deuxième lancement du script. Les réponses ont été comparées aux rapports.
 - **Corrections :** les problèmes relevés par Sèdrick ont été corrigés. Les questions générales ont été remplacées par des questions sur nos travaux et la provenance des documents a été précisée.
 
+### 2026-12-02 — Installation progressive du poste d’essai de la version B (Abdoulaye)
+- **Problème :** une première tentative d’installer Ollama, Docker et n8n en même temps a fait bloquer l’ordinateur.
+- **Diagnostic :** le poste suffit (32 Go de mémoire, 8 cœurs, SSD), mais Docker (WSL 2) n’avait aucune limite et pouvait prendre la moitié de la mémoire ; plusieurs logiciels lourds étaient ouverts en même temps.
+- **Résultat :** fichier `.wslconfig` créé (Docker limité à 6 Go et 4 processeurs, vérifié dans un conteneur) ; Ollama 0.40.19 installé ; `bge-m3` et `llama3.2:3b` téléchargés un à la fois et testés. Avec un passage du rapport Docker, `llama3.2:3b` répond correctement à la question 03 en 5 s environ et répond « information introuvable » à la question 24. Les deux modèles chargés utilisent environ 3,8 Go. Procédure et versions ajoutées au README.
+- **Limite :** test manuel sur deux questions avec un passage fourni à la main ; ce n’est pas encore la recherche dans les documents ni un résultat des tests officiels.
+- **Décision :** installer une étape à la fois et vérifier la mémoire entre chaque étape. `qwen2.5:7b` n’est pas installé sur ce poste (partie de Sèdrick).
+- **Prochaine étape :** lancer n8n dans Docker avec un volume, le connecter à Ollama, puis faire un premier workflow.
+
+### 2026-12-02 — Veille (Abdoulaye)
+- **Outil :** version affichée par Ollama à l’installation (`ollama --version`, API `/api/version`).
+- **Information :** Ollama 0.40.19 ; empreintes des modèles `bge-m3` (790764642607) et `llama3.2:3b` (a80c4f17acd5).
+- **Conséquence :** ces versions sont notées dans le README avant les tests ; si une mise à jour d’Ollama ou des modèles survient avant les essais, elle sera notée ici et les tests seront faits avec une seule version.
+
+### 2026-12-02 — Utilisation d’un agent IA (Abdoulaye)
+- **Objectif :** analyser l’état du dépôt, comprendre pourquoi l’ordinateur bloquait et installer les outils sans risque.
+- **Aide utilisée :** Claude Code a vérifié le matériel, proposé la limite de mémoire de Docker, créé le fichier `.wslconfig`, téléchargé et testé les modèles, puis rédigé la procédure du README et cette entrée.
+- **Vérification :** limites vérifiées dans un conteneur ; versions vérifiées avec `ollama list` et l’API ; réponses des modèles comparées au jeu de questions. L’installateur d’Ollama a été téléchargé et lancé par Abdoulaye depuis le site officiel.
+- **Correction :** l’agent avait d’abord estimé le téléchargement de `llama3.2:3b` « presque fini » à partir de la taille d’un fichier réservé d’avance ; l’estimation a été corrigée.
+
+### 2026-12-02 — n8n installé dans Docker (Abdoulaye)
+- **Résultat :** n8n 3.4.2 lancé avec `n8n/docker-compose.yml` (version figée, port seulement sur `127.0.0.1`, volume pour les données, limite de 2 Go, télémétrie désactivée). Compte administrateur local créé par Abdoulaye. Depuis le conteneur, n8n joint Ollama par `http://host.docker.internal:11434` et voit `bge-m3` et `llama3.2:3b`.
+- **Vérification :** `/healthz` répond ; environ 430 Mo utilisés au démarrage ; la connexion à Ollama a fonctionné sans ouvrir Ollama au réseau.
+- **Veille :** version de n8n relevée à l’installation (3.4.2) et notée dans le README ; l’avis de nouvelle version de n8n reste activé pour la suite.
+- **Aide d’un agent IA :** Claude Code a écrit le fichier `docker-compose.yml`, lancé le conteneur et fait les vérifications ; Abdoulaye a créé le compte lui-même (aucun mot de passe saisi par l’agent ni enregistré dans le dépôt).
+- **Prochaine étape :** premier workflow dans n8n (question → recherche → réponse avec la source), d’abord avec le magasin intégré sur quelques rapports, puis avec ChromaDB.
+
+### 2026-12-03 — Workflows RAG de la version B (Abdoulaye)
+- **Résultat :** trois workflows construits, importés et activés dans n8n, et exportés dans `n8n/` : indexation du corpus (Simple Vector Store, `bge-m3`, passages de 1000 caractères avec chevauchement de 150, nom du fichier gardé comme source), assistant par formulaire et webhook JSON pour le script de tests. Réponse avec `llama3.2:3b` (température 0) et un prompt strict (réponse seulement à partir des passages, source citée, sinon « Information introuvable dans les documents. »).
+- **Vérification :** le formulaire s’affiche ; avec un corpus vide, la chaîne complète répond « Information introuvable dans les documents. » en 11 s environ.
+- **Problèmes rencontrés :** n8n 3.4.2 refuse un nœud *Respond to Webhook* dans le même workflow qu’un formulaire → formulaire et webhook séparés en deux workflows ; même adresse pour le formulaire et le webhook → webhook renommé `assistant-tests` ; le modèle ajoutait « Source : » à une réponse introuvable → réponse normalisée.
+- **Limite :** pas encore testé avec les documents (le corpus n’est pas encore sur ce poste) ; le Simple Vector Store se vide au redémarrage de n8n.
+- **Aide d’un agent IA :** Claude Code a lu les paramètres des nœuds dans n8n 3.4.2, écrit les workflows en JSON, les a importés et testés.
+- **Prochaine étape :** récupérer les rapports de laboratoire auprès de Catherine, indexer et tester les questions du jeu ; ensuite, brancher le workflow sur ChromaDB.
+
+### 2026-12-04 — Premier essai de la version B avec les documents (Abdoulaye)
+- **Préparation :** les 4 rapports de laboratoire (26 à 29) ont été relus avant l’indexation : aucun matricule, courriel ou note ; seulement un nom d’utilisateur GitHub dans un lien et des initiales dans des noms de bases. Indexation : 4 documents, 19 passages, 12 s.
+- **Résultat (une exécution) :** test 1 = 12/15 (seuil atteint tout juste), test 2 = 5/5, test 3 = 3/5 (seuil de 4/5 non atteint) ; global 15/20 (75 %, objectif 80 %). Environ 7,5 s par réponse. Détail dans `resultats/version-b/essai-preliminaire-2026-12-04.md`.
+- **Analyse :** le document attendu est retrouvé au rang 1 pour 19 questions sur 20 ; les 5 erreurs viennent de `llama3.2:3b`, qui choisit la mauvaise information dans un bon passage ou reste vague. Aucune invention sur les 5 questions sans réponse.
+- **Limites :** une seule exécution ; corpus réduit à 4 documents sur 29 ; correction faite à la main.
+- **Décision :** ne pas ajuster le prompt pour réussir ces questions précises (le jeu est figé) ; toute modification de paramètre sera notée et appliquée à tout le jeu.
+- **Aide d’un agent IA :** Claude Code a lancé l’indexation, envoyé les questions par le webhook, proposé une correction de chaque réponse et rédigé le tableau ; corrections vérifiées par rapport au corrigé.
+- **Prochaine étape :** répéter l’essai trois fois ; indexer les 29 documents dès que les textes convertis sont disponibles ; brancher le workflow sur la collection ChromaDB de Sèdrick.
+
+### 2026-12-04 — Trois répétitions des tests sur la version B (Abdoulaye)
+- **Résultat :** mêmes paramètres, corpus réindexé, 25 questions × 3. Test 1 = 12/15, test 2 = 5/5, test 3 = 3/5 à chaque répétition ; global 15/20 (75 %), écart nul entre répétitions. Temps moyen 6,7 s (7,9 s à la première répétition). Détail dans `resultats/version-b/repetitions-2026-12-04.md`.
+- **Observation :** 22 réponses sur 25 identiques mot pour mot (température 0) ; les variations des questions 06, 15 et 19 ne changent pas la correction. Les répétitions 2 et 3 ont des temps très courts sur certaines questions, probablement parce qu’Ollama réutilise un calcul déjà fait : la première répétition est la plus représentative.
+- **Conclusion provisoire :** les erreurs sont stables, donc liées au modèle `llama3.2:3b` et non au hasard ; à comparer avec `qwen2.5:7b` et avec les 29 documents.
+- **Aide d’un agent IA :** Claude Code a lancé les répétitions, comparé les réponses et calculé les temps ; corrections vérifiées par rapport au corrigé.
+
+### 2026-12-04 — Préparation de la démo de la version B (Abdoulaye)
+- **Résultat :** scénario de 3 minutes dans `n8n/demo.md` (workflow, question normale, reformulée, sans réponse, résultats), script `n8n/preparer-demo.ps1` (démarre n8n, vérifie Ollama, réindexe, charge les modèles) et trois captures dans `resultats/version-b/captures/`.
+- **Vérification :** les trois questions choisies ont été posées par le formulaire : `whoami` avec la bonne source (5,7 s), `http://localhost:3001/notes` avec la bonne source (8,8 s), « Information introuvable dans les documents. » pour le budget Azure (6,9 s). Le script de préparation a été exécuté avec succès.
+- **Problèmes rencontrés :** le navigateur intégré de l’agent bloque l’envoi du formulaire (`ERR_BLOCKED_BY_CLIENT`, aucune requête reçue par n8n) → la démo se fait dans Edge ou Chrome. En tapant la question 24 avec une apostrophe droite au lieu de l’apostrophe typographique, le modèle a répondu « Il n’est pas possible de déterminer… » avec une source, au lieu de « Information introuvable » : pas d’invention, mais une formulation instable → questions de la démo copiées-collées, limite à noter dans le rapport.
+- **Aide d’un agent IA :** Claude Code a testé le formulaire, écrit le scénario et le script de préparation, et pris les captures.
+- **Prochaine étape :** enregistrer la vidéo de secours (Abdoulaye) ; répéter la démo une fois en conditions réelles.
+
 ### 2026-12-03 — Premiers essais BM25 (Catherine)
 - **Objectif :** préparer une recherche par mots-clés pour la comparer à la RAG.
 - **Travail réalisé :** création du script de recherche et essais sur trois questions du corpus local.
@@ -100,5 +156,5 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests).
-- **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès.
+- **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès ; installation du poste d’essai de la version B (limite de Docker, Ollama, `bge-m3`, `llama3.2:3b`).
 - **Catherine Guilene Ngo Ebga :** révision de la proposition ; préparation du corpus, des questions et du script de conversion.
