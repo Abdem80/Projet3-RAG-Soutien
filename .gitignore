@@ -29,3 +29,6 @@ desktop.ini
 # Corpus de documents personnels (gardé en local, jamais publié)
 corpus/
 /data/
+
+# Notes personnelles (jamais publiées)
+docs-personnel/
