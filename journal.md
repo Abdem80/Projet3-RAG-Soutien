@@ -169,8 +169,15 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
   - même corpus : la version B n’a indexé que les 4 rapports ; il faut les 29 textes convertis (déjà utilisés pour BM25) ;
   - même découpage : 1000 caractères avec 150 de chevauchement pour la version B, 200 pour BM25 ; choisir une seule valeur ;
   - version A et collection ChromaDB commune : rien dans le dépôt pour l’instant ; la suite de la version B (ChromaDB) et la comparaison A / B en dépendent.
-- **Prochaines étapes :** récupérer les 29 textes et aligner le découpage (Abdoulaye et Catherine) ; refaire les 3 répétitions de la version B sur les 29 documents (Abdoulaye) ; faire le point sur la version A (Sèdrick) ; enregistrer la vidéo de secours de la démo (Abdoulaye) ; faire approuver les prochaines PR par un autre membre avant la fusion.
+- **Prochaines étapes :** récupérer les 29 textes et aligner le découpage (Abdoulaye et Catherine) ; refaire les 3 répétitions de la version B sur les 29 documents (Abdoulaye) ; faire le point sur la version A (Sèdrick) ; faire approuver les prochaines PR par un autre membre avant la fusion.
 - **Aide d’un agent IA :** Claude Code a relevé l’état des branches, des PR et des résultats dans le dépôt et rédigé cette entrée ; l’état a été vérifié dans GitHub.
+
+### 2026-12-06 — Reproduction manuelle de la version B (Abdoulaye)
+- **Objectif :** vérifier que la version B se remet en marche et se teste sans l’agent, en suivant la procédure du README.
+- **Travail réalisé :** arrêt complet (n8n, Ollama, Docker Desktop), puis redémarrage à la main dans l’ordre Docker → Ollama → n8n avec une vérification pour chacun. Question Q05 posée avant l’indexation, puis indexation (4 documents, 19 passages) et même question : « 3001 » avec la bonne source. Questions des trois tests posées dans le formulaire, puis les 25 questions envoyées par `n8n/tester-webhook.ps1`.
+- **Résultat :** identique aux trois répétitions du 2026-12-04 : 15/20 réponses correctes, 5/5 « Information introuvable » sans source, document attendu au rang 1 pour 19/20 questions (rang 4 pour Q13, réponse quand même correcte grâce aux 4 passages fournis au modèle). Échecs Q03, Q04, Q06, Q16, Q20 ; Q24 tapée avec une apostrophe droite : pas d’invention, mais formulation différente. Résultats bruts : `resultats/version-b/essai-manuel-2026-12-06.json`.
+- **Décision :** pas de vidéo de secours (non exigée par l’énoncé) ; les captures, les résultats JSON et `preparer-demo.ps1` servent de preuves locales.
+- **Aide d’un agent IA :** Claude Code a expliqué chaque étape et les résultats attendus ; les commandes et les tests ont été exécutés et corrigés par Abdoulaye.
 
 ## Contributions par membre
 
