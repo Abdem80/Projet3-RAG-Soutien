@@ -9,13 +9,19 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Tâche | Responsable | État |
 |---|---|---|
 | Proposition remise dans Léa | Toute l’équipe | Fait |
-| Dépôt GitHub créé, invitation envoyée à l’enseignant | Abdoulaye | Fait (enseignant et Catherine ont accepté ; invitation de Sèdrick en attente) |
-| Version A (script Python, Ollama, ChromaDB) | Sèdrick | À faire |
-| Version B (n8n, formulaire, webhook) | Abdoulaye | En cours (workflows fonctionnels ; 3 répétitions faites sur 4 documents ; 29 documents et ChromaDB à faire) |
-| Corpus (nos documents d’études), jeu de questions, BM25, script de tests | Catherine | En cours (corpus et questions faits ; BM25 et script de tests à faire) |
-| Fournir ses documents d’études pour le corpus | Toute l’équipe | À faire |
+| Dépôt GitHub créé, invitation envoyée à l’enseignant | Abdoulaye | Fait (enseignant, Catherine et Sèdrick ont accès) |
 | Faire approuver le sujet révisé | Toute l’équipe | Fait (approuvé le 2026-11-25, notes de cours autorisées) |
-| Veille (releases Ollama, Chroma, n8n) | Abdoulaye | En cours |
+| Fournir ses documents d’études pour le corpus | Toute l’équipe | Fait (29 documents, voir `corpus.md`) |
+| Corpus, jeu de 25 questions figé | Catherine | Fait (2026-12-01) |
+| Recherche BM25 sur les 25 questions | Catherine | Fait (2026-12-03, PR n° 4) |
+| Version B (n8n, formulaire, webhook) | Abdoulaye | Fonctionnelle, dans `main` (PR n° 3) ; 3 répétitions sur 4 documents ; à faire : 29 documents et ChromaDB |
+| Démo de la version B | Abdoulaye | Scénario et script prêts ; vidéo de secours à enregistrer |
+| Version A (script Python, Ollama, ChromaDB) | Sèdrick | À faire (aucun fichier dans le dépôt au 2026-12-06) |
+| Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | À faire (dépend de la version A) |
+| Script de tests commun aux versions A et B | Catherine | À faire (la version B a son propre script, `n8n/tester-webhook.ps1`) |
+| Comparaison documentaire avec Cloudflare | Catherine | À faire |
+| Comparaisons A / B et RAG / BM25, rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | À faire |
+| Veille (releases Ollama, Chroma, n8n) | Abdoulaye | En cours (versions d’Ollama et de n8n notées) |
 
 ## Entrées
 
@@ -153,8 +159,21 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Questions sans réponse :** BM25 a retourné des passages pour les cinq questions ; il ne produit pas de réponse ni de refus.
 - **Conditions :** un essai avec des passages de 1 000 caractères et 200 caractères de chevauchement. Il faudra coordonner le découpage avec la version RAG avant de comparer les résultats.
 
+### 2026-12-06 — État du projet (Abdoulaye)
+- **Fusions :** Sèdrick a fusionné le 2026-12-05 la PR n° 4 (BM25, Catherine) puis la PR n° 3 (version B, Abdoulaye), après avoir intégré `main` dans la branche `version-b-n8n`. Les fichiers de la version B sont intacts dans `main`. Aucune approbation n’est enregistrée sur GitHub pour les PR n° 1 à 4.
+- **Fait :** corpus de 29 documents et 25 questions figées (Catherine) ; BM25 sur les 25 questions (Catherine) ; version B fonctionnelle avec formulaire et webhook, 3 répétitions et démo prête (Abdoulaye).
+- **Premiers résultats (pas encore comparables) :**
+  - BM25, 29 documents (378 passages) : passage attendu dans les 3 premiers pour 15/15 questions normales et 4/5 reformulées ; aucune réponse rédigée ni refus pour les 5 questions sans réponse.
+  - Version B, 4 documents (19 passages) : document attendu au rang 1 pour 19/20 questions ; réponse correcte pour 15/20 ; « Information introuvable » pour 5/5 questions sans réponse.
+- **Points à régler avant les comparaisons :**
+  - même corpus : la version B n’a indexé que les 4 rapports ; il faut les 29 textes convertis (déjà utilisés pour BM25) ;
+  - même découpage : 1000 caractères avec 150 de chevauchement pour la version B, 200 pour BM25 ; choisir une seule valeur ;
+  - version A et collection ChromaDB commune : rien dans le dépôt pour l’instant ; la suite de la version B (ChromaDB) et la comparaison A / B en dépendent.
+- **Prochaines étapes :** récupérer les 29 textes et aligner le découpage (Abdoulaye et Catherine) ; refaire les 3 répétitions de la version B sur les 29 documents (Abdoulaye) ; faire le point sur la version A (Sèdrick) ; enregistrer la vidéo de secours de la démo (Abdoulaye) ; faire approuver les prochaines PR par un autre membre avant la fusion.
+- **Aide d’un agent IA :** Claude Code a relevé l’état des branches, des PR et des résultats dans le dépôt et rédigé cette entrée ; l’état a été vérifié dans GitHub.
+
 ## Contributions par membre
 
-- **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests).
-- **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès ; installation du poste d’essai de la version B (limite de Docker, Ollama, `bge-m3`, `llama3.2:3b`).
-- **Catherine Guilene Ngo Ebga :** révision de la proposition ; préparation du corpus, des questions et du script de conversion.
+- **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.
+- **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès ; version B : installation du poste d’essai (limite de Docker, Ollama, `bge-m3`, `llama3.2:3b`, n8n), workflows d’indexation, de formulaire et de webhook, essais sur les 25 questions (3 répétitions), préparation de la démo.
+- **Catherine Guilene Ngo Ebga :** révision de la proposition ; préparation du corpus, des questions et du script de conversion ; recherche BM25 et essais sur les 25 questions.
