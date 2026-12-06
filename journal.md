@@ -140,6 +140,19 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Aide d’un agent IA :** Claude Code a testé le formulaire, écrit le scénario et le script de préparation, et pris les captures.
 - **Prochaine étape :** enregistrer la vidéo de secours (Abdoulaye) ; répéter la démo une fois en conditions réelles.
 
+### 2026-12-03 — Premiers essais BM25 (Catherine)
+- **Objectif :** préparer une recherche par mots-clés pour la comparer à la RAG.
+- **Travail réalisé :** création du script de recherche et essais sur trois questions du corpus local.
+- **Résultat :** pour ces trois questions, un passage contenant la réponse attendue apparaît dans les trois premiers résultats. Ces essais ne représentent pas encore les résultats des 25 questions.
+- **Aide et vérification :** Codex a aidé à écrire et tester le script. Des tests ont vérifié le classement, les accents et le découpage des documents ; les trois essais ont été vérifiés dans les passages retournés.
+- **Suite :** coordonner le découpage avec la version RAG et effectuer les essais sur les 25 questions.
+
+### 2026-12-03 — Essai BM25 sur les 25 questions (Catherine)
+- **Travail réalisé :** exécution des 25 questions sur les 29 documents locaux et vérification des passages retournés.
+- **Résultat :** le passage attendu se trouve dans les trois premiers résultats pour 15 questions normales sur 15 et pour 4 questions reformulées sur 5. Pour la question reformulée restante, le rapport attendu est retrouvé mais pas le passage qui indique clairement le nom logique du volume.
+- **Questions sans réponse :** BM25 a retourné des passages pour les cinq questions ; il ne produit pas de réponse ni de refus.
+- **Conditions :** un essai avec des passages de 1 000 caractères et 200 caractères de chevauchement. Il faudra coordonner le découpage avec la version RAG avant de comparer les résultats.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests).
