@@ -153,6 +153,12 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Questions sans réponse :** BM25 a retourné des passages pour les cinq questions ; il ne produit pas de réponse ni de refus.
 - **Conditions :** un essai avec des passages de 1 000 caractères et 200 caractères de chevauchement. Il faudra coordonner le découpage avec la version RAG avant de comparer les résultats.
 
+### 2026-12-07 — Comparaison documentaire avec Cloudflare (Catherine)
+- **Travail réalisé :** comparaison de notre RAG locale avec Workers AI et Vectorize à partir de la documentation officielle.
+- **Résultat :** j’ai comparé le fonctionnement, la confidentialité, les ressources, la facilité de mise en place et le coût. Cloudflare n’a pas été testé avec nos documents.
+- **Point à vérifier :** deux pages de Cloudflare donnent des indications différentes sur l’accès gratuit à Vectorize ; je l’ai indiqué dans la comparaison.
+- **Aide utilisée :** Codex m’a aidée à trouver les pages officielles et à préparer la comparaison. Les liens et la limite de cette comparaison sont indiqués dans le document.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests).
