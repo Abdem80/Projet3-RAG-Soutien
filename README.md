@@ -32,6 +32,7 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `verifier_resultats_bm25.py` | Vérification des éléments attendus dans les passages retrouvés |
 | `tests/test_bm25.py` | Tests de la recherche BM25 |
 | `resultats/bm25/` | Bilan et tableau des résultats de l’essai BM25 |
+| `comparaison-bm25-n8n.md` | Première comparaison des résultats BM25 et n8n |
 
 ## Façon de travailler
 
