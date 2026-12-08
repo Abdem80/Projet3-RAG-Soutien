@@ -188,7 +188,7 @@ Trois répétitions (mêmes paramètres) : résultats identiques à chaque fois 
 
 ### Résultats de la version A
 
-Trois répétitions par modèle (29 documents, 3 passages, température 0). `llama3.2:3b` : test 1 9/15, test 2 4/5, test 3 3/5. `qwen2.5:7b` : test 1 10/15, test 2 5/5, test 3 3/5 (calcul strict). Temps moyen sous 1,5 s par question, seuil de 30 s respecté ; mémoire 2,6 Go et 4,8 Go. Correction à valider. Détail et limites : [`resultats/version-a/bilan-version-a.md`](resultats/version-a/bilan-version-a.md).
+Trois répétitions par modèle (29 documents, 3 passages, température 0). `llama3.2:3b` : test 1 9/15, test 2 4/5, test 3 3/5. `qwen2.5:7b` : test 1 10/15, test 2 5/5, test 3 3/5 (calcul strict). Temps moyen sous 1,5 s par question, seuil de 30 s respecté ; mémoire 2,6 Go et 4,8 Go. Détail et limites : [`resultats/version-a/bilan-version-a.md`](resultats/version-a/bilan-version-a.md).
 
 ### Conversion des documents
 
