@@ -187,6 +187,13 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Prochaine étape :** réindexer les 29 documents, puis refaire les 3 répétitions des 25 questions. Les résultats du 2026-12-04 (4 documents, chevauchement de 150) restent comme essai préliminaire.
 - **Aide d’un agent IA :** Claude Code a rangé le corpus, vérifié les doublons et modifié le workflow.
 
+### 2026-12-08 — Trois répétitions de la version B sur les 29 documents (Abdoulaye)
+- **Travail réalisé :** indexation des 29 documents (380 passages, découpage 1000 / 200) puis 3 répétitions des 25 questions avec `n8n/tester-webhook.ps1`, lancées par Abdoulaye. Détail dans `resultats/version-b/repetitions-2026-12-08.md`.
+- **Résultat :** test 1 = 12, 11, 11 / 15 ; test 2 = 5 / 5 ; test 3 = 4 / 5 à chaque répétition ; global 16, 15, 15 / 20. Document attendu au rang 1 pour 19 / 20 questions. Temps moyen 7,7 s à la première répétition.
+- **Changements depuis le 2026-12-04 :** questions 04 et 20 maintenant correctes ; question 13 en échec (document attendu absent des 4 passages, réponse inventée) ; question 09 juste mais sans source aux répétitions 2 et 3. Trois conditions ont changé en même temps (corpus, chevauchement, version d’Ollama) : on ne peut pas attribuer ces changements à une seule cause.
+- **Conséquence :** le test 2 ne couvre pas le cas de la question 13 (bon document non retrouvé) ; à signaler dans les limites du rapport.
+- **Aide d’un agent IA :** Claude Code a proposé la correction des 75 réponses et calculé les temps ; Abdoulaye a lancé les essais.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.
