@@ -186,6 +186,8 @@ Essai préliminaire (une exécution, 4 rapports indexés) : 12/15 au test 1, 5/5
 
 Trois répétitions (mêmes paramètres) : résultats identiques à chaque fois (15/20, écart nul), temps moyen 6,7 s. Détail : [`resultats/version-b/repetitions-2026-12-04.md`](resultats/version-b/repetitions-2026-12-04.md).
 
+**Collection ChromaDB commune.** La collection `corpus_etudes` est stockée dans `chroma_data/` (local, non publié) : le dépôt contient le script, pas les données. Pour s’y brancher, chaque poste lance son propre serveur ChromaDB et exécute `python indexer.py corpus/texte` (il faut Ollama avec `bge-m3` et les 29 textes). Caractéristiques : distance cosinus ; identifiant `<document>#<passage>` ; métadonnées `document` et `passage` ; texte du passage dans le champ document ; vecteurs `bge-m3` (1 024 dimensions). Le serveur écoute sur `localhost:8000` seulement ; depuis un conteneur Docker, il faudrait le lancer avec `--host 0.0.0.0`. La compatibilité avec le nœud ChromaDB de n8n n’a pas été testée.
+
 ### Résultats de la version A
 
 Trois répétitions par modèle (29 documents, 3 passages, température 0). `llama3.2:3b` : test 1 9/15, test 2 4/5, test 3 3/5. `qwen2.5:7b` : test 1 10/15, test 2 5/5, test 3 3/5 (calcul strict). Temps moyen sous 1,5 s par question, seuil de 30 s respecté ; mémoire 2,6 Go et 4,8 Go. Détail et limites : [`resultats/version-a/bilan-version-a.md`](resultats/version-a/bilan-version-a.md).

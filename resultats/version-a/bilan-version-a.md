@@ -35,6 +35,11 @@ Seul le temps de la première question comprend le chargement du modèle ; les a
 - **Le nom du volume :** les deux modèles répondent `notes-api_notes-data` (nom réel créé par Docker Compose, présent dans le rapport) au lieu de `notes-data` (attendu). Compté « partielle ».
 - **Le test 3 n’est pas réussi en calcul strict** (3/5 avec les deux modèles) ; il l’est en calcul souple avec `qwen2.5:7b` (4/5).
 
+## Paramètres et pistes
+
+- **Aucun paramètre n’a été changé après les essais** (k = 3, température 0, prompt strict, 1 000 / 200). Le jeu de questions étant figé, ajuster le prompt ou k après avoir vu les résultats reviendrait à régler le système sur les questions du test.
+- **Pistes non essayées :** passer à k = 5 passages, ou assouplir le prompt (les refus à tort sont la principale cause d’échec). Tout changement devrait s’appliquer aux 25 questions, être noté, et être suivi de nouvelles répétitions.
+
 ## Limites
 
 - 25 questions seulement, un seul poste d’essai, un seul découpage et un seul prompt : les écarts d’une ou deux questions ne permettent pas de conclure qu’un modèle est meilleur.

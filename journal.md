@@ -16,8 +16,8 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Recherche BM25 sur les 25 questions | Catherine | Fait (2026-12-03, PR n° 4) |
 | Version B (n8n, formulaire, webhook) | Abdoulaye | Fonctionnelle, dans `main` (PR n° 3) ; 3 répétitions sur 4 documents ; à faire : 29 documents et ChromaDB |
 | Démo de la version B | Abdoulaye | Scénario et script prêts, démo refaite à la main le 2026-12-06 ; pas de vidéo de secours (captures et résultats enregistrés comme preuves locales) |
-| Version A (script Python, Ollama, ChromaDB) | Sèdrick | À faire (aucun fichier dans le dépôt au 2026-12-06) |
-| Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | À faire (dépend de la version A) |
+| Version A (script Python, Ollama, ChromaDB) | Sèdrick | Faite le 2026-12-08 (branche `version-a`, PR à ouvrir) ; collection `corpus_etudes` sur le poste de Sèdrick |
+| Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | Rédigée le 2026-12-08 (`resultats/version-a/bilan-version-a.md`, PR à ouvrir) |
 | Script de tests commun aux versions A et B | Catherine | À faire (la version B a son propre script, `n8n/tester-webhook.ps1`) |
 | Comparaison documentaire avec Cloudflare | Catherine | À faire |
 | Comparaisons A / B et RAG / BM25, rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | À faire |
