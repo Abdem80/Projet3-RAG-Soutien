@@ -195,7 +195,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Résultats (calcul strict) :** `llama3.2:3b` 9/15, 4/5 et 3/5 ; `qwen2.5:7b` 10/15, 5/5 et 3/5. Résultats identiques d’une répétition à l’autre (une seule réponse change, question 16 de `llama3.2:3b`). Aucun modèle n’atteint le seuil du test 1 (≥ 12/15).
 - **Temps et mémoire :** temps moyen entre 0,6 et 1,4 s par question (maximum 15,8 s au chargement de `qwen2.5:7b`), seuil de 30 s respecté ; 2,6 Go (`llama3.2:3b`) et 4,8 Go (`qwen2.5:7b`), sur la carte graphique.
 - **Problèmes :** le modèle répond « introuvable » alors que le bon rapport est dans les passages (questions 04, 07, 18) ; `llama3.2:3b` invente une réponse à la question 23.
-- **Aide d’un agent IA :** Claude Code a préparé le tableau des réponses et un premier jugement de correction. Sèdrick a vérifié ce jugement.
+- **Aide d’un agent IA :** Claude Code a préparé le tableau des réponses et un premier jugement de correction. Vérifié par Sèdrick.
 - **Détail :** `resultats/version-a/bilan-version-a.md`.
 
 ## Contributions par membre

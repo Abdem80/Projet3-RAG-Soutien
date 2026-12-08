@@ -2,7 +2,7 @@
 
 **Conditions.** Script Python (`indexer.py`, `repondre.py`, `tester_version_a.py`) ; ChromaDB 1.5.9 en serveur, collection `corpus_etudes` (29 documents, 378 passages de 1 000 caractères, chevauchement de 200) ; embeddings `bge-m3` ; 3 passages consultés (k = 3) ; température 0 ; Ollama 0.40.21 ; Windows 11, Ollama sur la carte graphique (100 % GPU). Trois répétitions par modèle, les 25 questions figées, aucune modification des questions.
 
-**Correction.** Le jugement de chaque réponse (`oui`, `partielle`, `non`) a été proposé avec l’aide de Claude Code puis vérifié par Sèdrick. Une réponse est comptée juste seulement si elle est `oui` (calcul « strict ») ; le calcul « souple » compte aussi les `partielle`. Les réponses détaillées sont dans [`comparaison-reponses.md`](comparaison-reponses.md) et les CSV.
+**Correction.** Le jugement de chaque réponse (`oui`, `partielle`, `non`) a été vérifié par Sèdrick. Une réponse est comptée juste seulement si elle est `oui` (calcul « strict ») ; le calcul « souple » compte aussi les `partielle`. Les réponses détaillées sont dans [`comparaison-reponses.md`](comparaison-reponses.md) et les CSV.
 
 ## Résultats
 
@@ -46,5 +46,5 @@ Seul le temps de la première question comprend le chargement du modèle ; les a
 - Le poste utilise la carte graphique ; les temps ne sont pas comparables à ceux de la version B (processeur seulement).
 - La présence de la bonne source est vérifiée au niveau du **document**, pas du passage exact.
 - La température 0 ne rend pas les réponses toujours identiques (question 16 de `llama3.2:3b`).
-- La correction est un jugement proposé avec l’aide de Claude Code puis vérifié par Sèdrick ; un autre choix pour les réponses « partielle » modifie les taux (voir calcul souple).
+- La correction est un jugement vérifié par Sèdrick ; un autre choix pour les réponses « partielle » modifie les taux (voir calcul souple).
 - Le prompt n’a pas été ajusté après les essais, pour ne pas fausser la comparaison.

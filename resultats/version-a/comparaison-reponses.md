@@ -1,6 +1,6 @@
 # Version A — réponses obtenues et réponses attendues (répétition 1)
 
-Jugement **proposé par Sèdrick** : `oui`, `partielle` (information juste mais incomplète ou avec un détail en trop) ou `non`. Les répétitions 2 et 3 donnent les mêmes réponses, sauf `llama3.2:3b` à la question 16 (voir plus bas). Le détail est dans les CSV `llama-N.csv` et `qwen-N.csv`.
+Jugement **vérifié par Sèdrick** : `oui`, `partielle` (information juste mais incomplète ou avec un détail en trop) ou `non`. Les répétitions 2 et 3 donnent les mêmes réponses, sauf `llama3.2:3b` à la question 16 (voir plus bas). Le détail est dans les CSV `llama-N.csv` et `qwen-N.csv`.
 
 | Nº  | Type          | Réponse attendue                                                       | llama3.2:3b                                                                                                                                  | Jugé      | qwen2.5:7b                                                                                                                                   | Jugé      |
 | --- | ------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
