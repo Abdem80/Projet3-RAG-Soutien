@@ -186,6 +186,10 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Aide d’un agent IA :** Claude Code a aidé à écrire les scripts ; les essais ci-dessus ont été vérifiés avec les passages retournés.
 - **Suite :** tests 1 à 3 avec `llama3.2:3b` puis `qwen2.5:7b` (3 répétitions chacun).
 
+### 2026-12-08 — Seuil de temps du test 3 (Sèdrick)
+- **Décision :** avant de lancer les tests de la version A, le temps de réponse maximal accepté pour le test 3 est fixé à **30 secondes par question**, pour `llama3.2:3b` comme pour `qwen2.5:7b`.
+- **Pourquoi :** le seuil est choisi avant d’avoir vu les résultats, pour ne pas l’ajuster ensuite. Il sera comparé au temps mesuré pour chaque question reformulée.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.
