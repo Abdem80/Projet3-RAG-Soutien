@@ -74,8 +74,6 @@ Les questions du jeu utilisent l’apostrophe typographique (’). En tapant une
 ## Plan B
 
 - Si n8n ou Ollama ne répond pas : relancer `.\n8n\preparer-demo.ps1`.
-- Si rien ne fonctionne : montrer la **vidéo de secours** et les captures de `resultats/version-b/captures/`.
+- Si rien ne fonctionne : montrer les captures de `resultats/version-b/captures/` et les résultats enregistrés de `resultats/version-b/`, en **annonçant que ce sont des résultats enregistrés** (exigé par l’énoncé).
 
-## Vidéo de secours (à enregistrer par Abdoulaye)
-
-Enregistrer les étapes 2 à 5 avec la Barre de jeux de Windows (**Win + Alt + R** pour démarrer et arrêter ; la vidéo va dans `Vidéos\Captures`) ou l’Outil Capture d’écran (mode vidéo). Garder la vidéo **hors du dépôt Git** (fichier lourd) et noter son emplacement dans le journal.
+Pas de vidéo de secours : décision du 2026-12-06, elle n’est pas exigée par l’énoncé et les preuves locales ci-dessus suffisent.
