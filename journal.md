@@ -182,7 +182,9 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 ### 2026-12-08 — Corpus complet et découpage aligné sur BM25 (Abdoulaye)
 - **Corpus :** les 29 textes convertis reçus de Catherine sont placés dans `corpus/texte` (gardé en local) ; doublons retirés après comparaison du contenu (empreinte SHA-256).
 - **Décision :** la version B passe à un chevauchement de 200 caractères (au lieu de 150), comme BM25, pour comparer les résultats avec le même découpage (1000 caractères). Modifié dans `n8n/workflow-indexation.json` et le README.
-- **Prochaine étape :** réimporter le workflow d’indexation dans n8n, réindexer les 29 documents, puis refaire les 3 répétitions des 25 questions. Les résultats du 2026-12-04 (4 documents, chevauchement de 150) restent comme essai préliminaire.
+- **Vérification :** workflow réimporté et publié dans n8n ; la configuration exportée de n8n indique bien 1000 caractères et un chevauchement de 200.
+- **Veille :** au redémarrage, Ollama est en version 0.40.21 (0.40.19 lors des essais du 2026-12-04) : mise à jour automatique. Conséquence : noter cette version avec les nouveaux résultats, puisque les deux séries d’essais n’ont pas exactement le même logiciel.
+- **Prochaine étape :** réindexer les 29 documents, puis refaire les 3 répétitions des 25 questions. Les résultats du 2026-12-04 (4 documents, chevauchement de 150) restent comme essai préliminaire.
 - **Aide d’un agent IA :** Claude Code a rangé le corpus, vérifié les doublons et modifié le workflow.
 
 ## Contributions par membre
