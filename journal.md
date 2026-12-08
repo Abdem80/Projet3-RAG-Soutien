@@ -179,6 +179,12 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Décision :** pas de vidéo de secours (non exigée par l’énoncé) ; les captures, les résultats JSON et `preparer-demo.ps1` servent de preuves locales.
 - **Aide d’un agent IA :** Claude Code a expliqué chaque étape et les résultats attendus ; les commandes et les tests ont été exécutés et corrigés par Abdoulaye.
 
+### 2026-12-08 — Corpus complet et découpage aligné sur BM25 (Abdoulaye)
+- **Corpus :** les 29 textes convertis reçus de Catherine sont placés dans `corpus/texte` (gardé en local) ; doublons retirés après comparaison du contenu (empreinte SHA-256).
+- **Décision :** la version B passe à un chevauchement de 200 caractères (au lieu de 150), comme BM25, pour comparer les résultats avec le même découpage (1000 caractères). Modifié dans `n8n/workflow-indexation.json` et le README.
+- **Prochaine étape :** réimporter le workflow d’indexation dans n8n, réindexer les 29 documents, puis refaire les 3 répétitions des 25 questions. Les résultats du 2026-12-04 (4 documents, chevauchement de 150) restent comme essai préliminaire.
+- **Aide d’un agent IA :** Claude Code a rangé le corpus, vérifié les doublons et modifié le workflow.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.

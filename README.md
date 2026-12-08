@@ -108,7 +108,7 @@ Dans n8n, l’identifiant (*credential*) Ollama utilise l’adresse `http://host
 
 | Fichier | Workflow | Lancement |
 |---|---|---|
-| `n8n/workflow-indexation.json` | Lit `corpus/texte` (`.txt` et `.md`), découpe en passages (1000 caractères, chevauchement de 150), calcule les vecteurs avec `bge-m3` et garde le nom du fichier comme `source` | Bouton dans n8n ou `http://localhost:5678/webhook/indexer-corpus` |
+| `n8n/workflow-indexation.json` | Lit `corpus/texte` (`.txt` et `.md`), découpe en passages (1000 caractères, chevauchement de 200, comme BM25 ; 150 jusqu’au 2026-12-08), calcule les vecteurs avec `bge-m3` et garde le nom du fichier comme `source` | Bouton dans n8n ou `http://localhost:5678/webhook/indexer-corpus` |
 | `n8n/workflow-assistant.json` | Formulaire : question → 4 passages les plus proches → `llama3.2:3b` (température 0) → réponse avec la source et les passages consultés | `http://localhost:5678/form/assistant` |
 | `n8n/workflow-assistant-webhook.json` | Même chaîne, réponse en JSON (`reponse`, `passages`, `sources_consultees`, `duree_s`) pour le script de tests | `POST http://localhost:5678/webhook/assistant-tests` avec `{"question": "..."}` |
 
