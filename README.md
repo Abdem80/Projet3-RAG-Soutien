@@ -45,7 +45,8 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 |---|---|
 | Ollama | 0.40.19 (poste d’Abdoulaye, installé le 2026-12-02) ; 0.40.21 (poste de Sèdrick, version A) |
 | Docker Desktop (moteur) | 29.9.3 (poste d’Abdoulaye) |
-| ChromaDB | [à compléter] |
+| ChromaDB | 1.5.9 (poste de Sèdrick, version A) |
+| Bibliothèque Python `ollama` | 0.6.5 (poste de Sèdrick, version A) |
 | n8n | 3.4.2 (image `docker.n8n.io/n8nio/n8n:3.4.2`, poste d’Abdoulaye) |
 | Python | 3.14.3 (poste de Sèdrick, version A) |
 | `bge-m3` | `790764642607` (1,2 Go) |
@@ -54,7 +55,42 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 
 ## Installation
 
-[Version A et ChromaDB : à compléter par Sèdrick.]
+### Version A — poste d’essai de Sèdrick
+
+Poste : Windows 11 ; Ollama utilise la carte graphique (`ollama ps` : 100 % GPU), contrairement au poste d’Abdoulaye (processeur). Les temps de réponse des deux versions ne sont donc pas directement comparables.
+
+1. Installer Ollama (ollama.com/download), puis `ollama pull bge-m3`, `ollama pull llama3.2:3b`, `ollama pull qwen2.5:7b` et vérifier avec `ollama list`.
+2. Créer l’environnement Python et installer les dépendances :
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements-version-a.txt
+```
+
+3. Lancer ChromaDB en serveur (laisser la fenêtre ouverte) :
+
+```powershell
+chroma run --path ./chroma_data --port 8000
+```
+
+4. Placer les 29 textes dans `corpus/texte/` (dossier local, non publié), puis indexer dans la collection `corpus_etudes` (passages de 1 000 caractères, chevauchement de 200, embeddings `bge-m3`) :
+
+```powershell
+python indexer.py corpus/texte
+```
+
+5. Poser une question (3 passages consultés, température 0) :
+
+```powershell
+python repondre.py "Quel volume a été utilisé pour conserver les notes de l’API Docker ?" --modele llama3.2:3b
+```
+
+6. Tester les 25 questions et enregistrer un tableau à corriger :
+
+```powershell
+python tester_version_a.py resultats/version-a/llama-1.csv --modele llama3.2:3b
+```
 
 ### Version B — poste d’essai d’Abdoulaye
 
