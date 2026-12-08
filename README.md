@@ -43,14 +43,14 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 
 | Logiciel / modèle | Version |
 |---|---|
-| Ollama | 0.40.19 (poste d’Abdoulaye, installé le 2026-12-02) |
+| Ollama | 0.40.19 (poste d’Abdoulaye, installé le 2026-12-02) ; 0.40.21 (poste de Sèdrick, version A) |
 | Docker Desktop (moteur) | 29.9.3 (poste d’Abdoulaye) |
 | ChromaDB | [à compléter] |
 | n8n | 3.4.2 (image `docker.n8n.io/n8nio/n8n:3.4.2`, poste d’Abdoulaye) |
-| Python | [à compléter] |
+| Python | 3.14.3 (poste de Sèdrick, version A) |
 | `bge-m3` | `790764642607` (1,2 Go) |
 | `llama3.2:3b` | `a80c4f17acd5` (2,0 Go) |
-| `qwen2.5:7b` | [à compléter] |
+| `qwen2.5:7b` | `845dbda0ea48` (4,7 Go) |
 
 ## Installation
 
