@@ -179,6 +179,13 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Décision :** pas de vidéo de secours (non exigée par l’énoncé) ; les captures, les résultats JSON et `preparer-demo.ps1` servent de preuves locales.
 - **Aide d’un agent IA :** Claude Code a expliqué chaque étape et les résultats attendus ; les commandes et les tests ont été exécutés et corrigés par Abdoulaye.
 
+### 2026-12-08 — Installation et premiers scripts de la version A (Sèdrick)
+- **Travail réalisé :** installation d’Ollama (0.40.21), des trois modèles, de Python 3.14.3 et de ChromaDB 1.5.9 ; scripts `indexer.py` (29 documents, 378 passages de 1 000 caractères avec 200 de chevauchement, collection `corpus_etudes`), `repondre.py` (3 passages, température 0, sources affichées) et `tester_version_a.py` (25 questions, tableau CSV).
+- **Essais :** une question normale (question 03 : bon document source, mais le modèle écrit `notes-api_notes-data` au lieu de `notes-data`) et une question sans réponse (« Information introuvable »). Ce ne sont pas encore les tests officiels.
+- **Remarque :** Ollama utilise la carte graphique sur ce poste ; les temps ne seront pas directement comparables à ceux de la version B.
+- **Aide d’un agent IA :** Claude Code a aidé à écrire les scripts ; les essais ci-dessus ont été vérifiés avec les passages retournés.
+- **Suite :** tests 1 à 3 avec `llama3.2:3b` puis `qwen2.5:7b` (3 répétitions chacun).
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.
