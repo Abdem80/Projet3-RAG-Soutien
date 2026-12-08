@@ -26,6 +26,11 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `n8n/preparer-demo.ps1` | Préparation de la version B avant la démo (n8n, Ollama, indexation, réchauffement) |
 | `n8n/demo.md` | Scénario de la démo de la version B |
 | `resultats/version-b/` | Résultats des essais de la version B |
+| `indexer.py` | Version A : indexation du corpus dans ChromaDB (collection `corpus_etudes`) |
+| `repondre.py` | Version A : réponse à une question avec les sources |
+| `tester_version_a.py` | Version A : envoi des 25 questions et production d’un tableau à corriger |
+| `requirements-version-a.txt` | Dépendances Python de la version A |
+| `resultats/version-a/` | Résultats, bilan et captures de la version A |
 | `tests/test_conversion.py` | Test de la conversion PowerPoint et des relances |
 | `recherche_bm25.py` | Recherche locale par mots-clés avec BM25 |
 | `essais_bm25.py` | Exécution des 25 questions et production des tableaux locaux |
@@ -180,6 +185,10 @@ Invoke-RestMethod http://localhost:5678/webhook/indexer-corpus
 Essai préliminaire (une exécution, 4 rapports indexés) : 12/15 au test 1, 5/5 au test 2, 3/5 au test 3, environ 7,5 s par réponse. Détail et analyse : [`resultats/version-b/essai-preliminaire-2026-12-04.md`](resultats/version-b/essai-preliminaire-2026-12-04.md).
 
 Trois répétitions (mêmes paramètres) : résultats identiques à chaque fois (15/20, écart nul), temps moyen 6,7 s. Détail : [`resultats/version-b/repetitions-2026-12-04.md`](resultats/version-b/repetitions-2026-12-04.md).
+
+### Résultats de la version A
+
+Trois répétitions par modèle (29 documents, 3 passages, température 0). `llama3.2:3b` : test 1 9/15, test 2 4/5, test 3 3/5. `qwen2.5:7b` : test 1 10/15, test 2 5/5, test 3 3/5 (calcul strict). Temps moyen sous 1,5 s par question, seuil de 30 s respecté ; mémoire 2,6 Go et 4,8 Go. Correction à valider. Détail et limites : [`resultats/version-a/bilan-version-a.md`](resultats/version-a/bilan-version-a.md).
 
 ### Conversion des documents
 
