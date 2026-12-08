@@ -41,5 +41,5 @@ Seul le temps de la première question comprend le chargement du modèle ; les a
 - Le poste utilise la carte graphique ; les temps ne sont pas comparables à ceux de la version B (processeur seulement).
 - La présence de la bonne source est vérifiée au niveau du **document**, pas du passage exact.
 - La température 0 ne rend pas les réponses toujours identiques (question 16 de `llama3.2:3b`).
-- La correction est une proposition à valider ; un autre choix pour les réponses « partielle » modifie les taux (voir calcul souple).
+- La correction est un jugement proposé avec l’aide de Claude Code et accepté sans relecture détaillée ; un autre choix pour les réponses « partielle » modifie les taux (voir calcul souple).
 - Le prompt n’a pas été ajusté après les essais, pour ne pas fausser la comparaison.
