@@ -1,9 +1,9 @@
 # Démonstration — version B (n8n)
 
-Durée visée : 3 minutes environ (la démo d’équipe dure 10 minutes au total).
+Durée visée : 3 à 4 minutes (la démo d’équipe dure 10 minutes au total ; la partie 4 ou 6 peut être retirée si le temps manque).
 Présentée par Abdoulaye.
 
-## Avant la démo (5 minutes avant)
+## Avant la démo (10 minutes avant)
 
 1. Fermer les logiciels lourds (Visual Studio, onglets inutiles).
 2. Vérifier que Docker Desktop et Ollama sont ouverts.
@@ -13,7 +13,7 @@ Présentée par Abdoulaye.
    .\n8n\preparer-demo.ps1
    ```
 
-   Le script démarre n8n si besoin, réindexe les documents et charge les modèles en mémoire. Il doit finir par « Prêt ».
+   Le script démarre n8n si besoin, réindexe les 29 documents (plusieurs minutes) et charge les modèles en mémoire. Il doit afficher « 29 document(s), 380 passage(s) » puis finir par « Prêt ».
 4. Ouvrir dans **Edge ou Chrome** (pas dans un navigateur intégré, qui peut bloquer l’envoi du formulaire) :
    - onglet 1 : `http://localhost:5678` (connecté, workflow « Assistant d’études (formulaire) » ouvert) ;
    - onglet 2 : `http://localhost:5678/form/assistant`.
@@ -54,18 +54,24 @@ Dire : « Le rapport ne dit pas “port externe”, il dit “changé temporaire
 Attendu : « Information introuvable dans les documents. »
 Dire : « C’est le plus important pour un étudiant : une date ou une consigne inventée peut coûter des points. »
 
-### 6. Résultats mesurés (30 s)
-- 25 questions × 3 répétitions par le webhook : **12/15** questions normales, **5/5** sans réponse, **3/5** reformulations, soit **15/20** (objectif : 16/20).
-- Résultats identiques aux trois répétitions ; environ 8 s par réponse sur le processeur.
-- La recherche trouve le bon document en 1ʳᵉ position pour 19 questions sur 20 : les erreurs viennent du petit modèle, à comparer avec `qwen2.5:7b`.
-- Détail : `resultats/version-b/repetitions-2026-12-04.md`.
+### 6. Un échec réel (30 s, si l’équipe garde ce temps)
+> Dans le laboratoire 6, quelle commande démarre le serveur depuis le dossier du projet ?
+
+Attendu dans le corrigé : `npm.cmd start`. Obtenu : une commande inventée (`./server`) avec une source invalide (« [3] »).
+Dire : « Le bon rapport n’est pas dans les 4 passages retrouvés : des notes de cours sur les serveurs lui ressemblent davantage. Le petit modèle invente alors au lieu de dire qu’il ne sait pas. C’est la limite principale de notre version. »
+
+### 7. Résultats mesurés (30 s)
+- 29 documents (380 passages), 25 questions × 3 répétitions : **11 à 12/15** questions normales, **5/5** sans réponse, **4/5** reformulations, soit **15 à 16/20** (objectif : 16/20).
+- Le bon document est en 1ʳᵉ position pour 19 questions sur 20 ; environ 8 s par réponse sur le processeur.
+- Détail : `resultats/version-b/repetitions-2026-12-08.md` (essai sur 4 documents : `repetitions-2026-12-04.md`).
 
 ## Questions possibles et réponses
 
 - **« Pourquoi pas seulement ChatGPT ? »** Il ne connaît pas nos documents et nos documents ne quittent pas l’ordinateur.
 - **« Pourquoi n8n plutôt que Python ? »** Formulaire et webhook sans écrire de serveur ; mais moins de contrôle fin et des contraintes (formulaire et webhook dans deux workflows séparés). La comparaison A/B chiffrée sera dans le rapport.
-- **« Que se passe-t-il si n8n redémarre ? »** La mémoire intégrée (Simple Vector Store) se vide : il faut réindexer (12 s). C’est pourquoi la suite prévue est ChromaDB, persistante et partagée avec la version A.
-- **« Le modèle peut-il quand même se tromper ? »** Oui : 5 erreurs sur 20, toujours les mêmes, quand il choisit la mauvaise information dans un bon passage. Il n’a rien inventé sur les questions sans réponse.
+- **« Que se passe-t-il si n8n redémarre ? »** La mémoire intégrée (Simple Vector Store) se vide : il faut réindexer (plusieurs minutes pour les 29 documents). C’est la solution de repli prévue dans la proposition ; ChromaDB serait persistante et partagée avec la version A.
+- **« Le modèle peut-il quand même se tromper ? »** Oui : 4 ou 5 erreurs sur 20. Le plus souvent, il choisit la mauvaise information dans un bon passage (03, 06, 16). Une fois (13), le bon document n’est pas retrouvé et il invente. Il n’a rien inventé sur les 5 questions sans réponse.
+- **« Qu’est-ce que vos essais ne prouvent pas ? »** 25 questions, c’est peu (une question = 5 points de pourcentage) ; trois conditions ont changé entre les deux séries d’essais ; la mémoire utilisée n’a pas été mesurée ; un modèle plus gros n’a pas encore été comparé.
 
 ## Remarque : apostrophes
 

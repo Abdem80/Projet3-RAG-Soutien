@@ -1,4 +1,4 @@
-﻿# Prépare la version B pour la démonstration (à lancer 2 à 3 minutes avant).
+﻿# Prépare la version B pour la démonstration (à lancer 10 minutes avant : l'indexation des 29 documents prend plusieurs minutes).
 # Usage, depuis le dossier du projet : .\n8n\preparer-demo.ps1
 # 1. démarre n8n si besoin  2. vérifie Ollama  3. réindexe le corpus
 # 4. pose une question de réchauffement (charge les modèles en mémoire)
@@ -25,7 +25,10 @@ catch { throw 'Ollama ne répond pas : lance l''application Ollama puis relance 
 Etape 'Documents'
 $nb = (Get-ChildItem (Join-Path $racine 'corpus\texte') -File -Include *.txt, *.md -Recurse -ErrorAction SilentlyContinue).Count
 if ($nb -eq 0) { throw 'Aucun document dans corpus\texte.' }
-$r = Invoke-RestMethod http://localhost:5678/webhook/indexer-corpus -TimeoutSec 300
+Write-Host "$nb document(s) trouvé(s). Indexation en cours (plusieurs minutes, ne rien fermer)..."
+$sw0 = [Diagnostics.Stopwatch]::StartNew()
+$r = Invoke-RestMethod http://localhost:5678/webhook/indexer-corpus -TimeoutSec 1200
+Write-Host ("Durée de l'indexation : {0:N0} s" -f $sw0.Elapsed.TotalSeconds)
 Write-Host "Indexation : $($r.documents) document(s), $($r.passages) passage(s)."
 
 Etape 'Réchauffement des modèles'
