@@ -185,6 +185,12 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Suite :** essayer le script avec la version n8n et ajouter le fonctionnement de la version Python quand il sera confirmé avec Sèdrick. Corriger les résultats en vérifiant les réponses et les sources.
 - **Aide utilisée :** Codex m’a aidée à préparer et à tester le script.
 
+### 2026-12-07 — Comparaison documentaire avec Cloudflare (Catherine)
+- **Travail réalisé :** comparaison de notre RAG locale avec Workers AI et Vectorize à partir de la documentation officielle.
+- **Résultat :** j’ai comparé le fonctionnement, la confidentialité, les ressources, la facilité de mise en place et le coût. Cloudflare n’a pas été testé avec nos documents.
+- **Point à vérifier :** deux pages de Cloudflare donnent des indications différentes sur l’accès gratuit à Vectorize ; je l’ai indiqué dans la comparaison.
+- **Aide utilisée :** Codex m’a aidée à trouver les pages officielles et à préparer la comparaison. Les liens et la limite de cette comparaison sont indiqués dans le document.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.

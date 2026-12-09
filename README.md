@@ -34,6 +34,7 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `tester_assistant.py` | Envoi des questions au webhook n8n et création d’un tableau local |
 | `tests/test_tester_assistant.py` | Tests du script de questions pour n8n |
 | `resultats/bm25/` | Bilan et tableau des résultats de l’essai BM25 |
+| `comparaison-cloudflare.md` | Comparaison documentaire avec Cloudflare |
 
 ## Façon de travailler
 
