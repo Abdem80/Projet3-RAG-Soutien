@@ -206,6 +206,12 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Conséquence :** le test 2 ne couvre pas le cas de la question 13 (bon document non retrouvé) ; à signaler dans les limites du rapport.
 - **Aide d’un agent IA :** Claude Code a proposé la correction des 75 réponses et calculé les temps ; Abdoulaye a lancé les essais.
 
+### 2026-12-08 — Comparaison de BM25 avec n8n (Catherine)
+- **Travail réalisé :** j’ai comparé les documents retrouvés par BM25 et par la version n8n avec les mêmes 25 questions.
+- **Résultat :** le document attendu est dans les trois premiers résultats pour 20 questions sur 20 avec BM25 et 19 sur 20 avec n8n. Le bon document ne contient pas toujours le passage attendu.
+- **Limite :** les deux outils donnent un nombre différent de passages ; il reste aussi à confirmer que les copies des 29 documents sont identiques.
+- **Aide utilisée :** Codex m’a aidée à vérifier les tableaux et à préparer la comparaison.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.
