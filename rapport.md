@@ -170,7 +170,7 @@ Les résultats attendus ont été fixés dans la proposition, avant les essais, 
 **Conditions d’adoption :**
 1. **Toujours vérifier la source citée** avant d’utiliser une réponse pour un travail noté.
 2. Un poste avec au moins **16 Go** de mémoire : les modèles seuls occupent 3,8 Go (`llama3.2:3b` + `bge-m3`) ou environ 5,5 Go (`qwen2.5:7b` + `bge-m3`), sans compter Docker, n8n et le navigateur. Une carte graphique accélère beaucoup les réponses (moins de 1,5 s contre environ 8 s) mais n’est pas nécessaire.
-3. Garder un prompt strict, la température 0 et au moins 4 passages.
+3. Garder un prompt strict et la température 0. Donner plus de passages au modèle pourrait réduire les refus à tort (la version B, avec 4 passages, en fait moins que la version A, avec 3), mais l’effet du nombre de passages n’a pas été isolé par un essai : le vérifier avant de fixer cette valeur.
 4. Choisir l’intégration selon l’étudiant : **n8n** pour un formulaire sans programmer ; **Python et ChromaDB** pour garder la base après un redémarrage et régler finement l’assistant.
 5. Utiliser **`llama3.2:3b` par défaut** (léger, le seul testé dans les deux versions) et **`qwen2.5:7b` si le poste a la mémoire nécessaire**, car il refuse mieux quand l’information est absente (5 / 5 contre 4 / 5 dans la version A). `qwen2.5:7b` n’a pas été testé dans la version B.
 
@@ -203,7 +203,7 @@ La technologie étudiée est la RAG locale (Ollama, `bge-m3`, `llama3.2:3b`, `qw
 
 - **Abdoulaye Dembele :** adaptation de la proposition, dépôt GitHub et accès, veille ; version B (installation du poste, workflows n8n d’indexation, de formulaire et de webhook, essais répétés sur 4 puis 29 documents, mesures de temps et de mémoire) ; démo de la version B ; relecture de la version A ; comparaison A / B.
 - **Catherine Guilene Ngo Ebga :** j’ai préparé la liste des documents du corpus et les 25 questions avec leurs réponses attendues. J’ai aussi préparé le script de conversion, la recherche BM25 et le script de tests pour n8n. J’ai comparé les résultats de BM25 avec ceux des versions Python et n8n, puis j’ai comparé notre solution locale avec Cloudflare à partir de la documentation.
-- **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; version A (installation d’Ollama, de ChromaDB et de Python, scripts `indexer.py`, `repondre.py` et `tester_version_a.py`) ; tests 1 à 3 avec `llama3.2:3b` et `qwen2.5:7b`, 3 répétitions chacun, et correction des réponses ; seuil de temps du test 3 ; comparaison des deux modèles ; vérification des chiffres de la version A dans la comparaison A / B ; scénario de démo de la version A ; relecture et intégration des PR dans `main`.
+- **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; version A (installation d’Ollama, de ChromaDB et de Python, scripts `indexer.py`, `repondre.py` et `tester_version_a.py`) ; tests 1 à 3 avec `llama3.2:3b` et `qwen2.5:7b`, 3 répétitions chacun, et correction des réponses ; seuil de temps du test 3 ; comparaison des deux modèles ; vérification des chiffres de la version A dans la comparaison A / B ; scénario et répétition de la démo de la version A ; parties du rapport (veille et matériel du poste A, difficultés de la version A, comparaison des modèles) et `remise.md` ; relecture et intégration des PR dans `main`.
 
 ## Preuves
 
