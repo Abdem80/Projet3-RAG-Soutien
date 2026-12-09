@@ -255,6 +255,11 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Limite :** les deux outils utilisent la même fonction de découpage et le même nombre de passages, mais les copies des documents doivent encore être confirmées comme identiques.
 - **Aide utilisée :** Codex m’a aidée à vérifier les tableaux et à préparer la comparaison.
 
+### 2026-12-08 — Vérification du prix de Vectorize (Catherine)
+- **Travail réalisé :** j’ai vérifié le guide de démarrage et les tarifs officiels de Vectorize, puis j’ai ajouté un petit exemple de calcul basé sur les 378 passages de notre essai BM25.
+- **Résultat :** le guide et les tarifs de Vectorize indiquent des limites pour le forfait gratuit. Une page générale de Workers donne toutefois une indication contradictoire sur l’accès au service. L’estimation ne comprend pas les autres services et aucun essai Cloudflare n’a été effectué.
+- **Aide utilisée :** Codex m’a aidée à trouver les pages et à vérifier le calcul.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.
