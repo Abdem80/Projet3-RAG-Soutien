@@ -21,7 +21,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Script de tests commun aux versions A et B | Catherine | Fait pour la version B (`tester_assistant.py`, PR n° 6) ; la version A a son propre script (`tester_version_a.py`) |
 | Comparaison documentaire avec Cloudflare | Catherine | Fait (`comparaison-cloudflare.md`, PR n° 7) |
 | Comparaison RAG / BM25 | Catherine | Fait (`comparaison-bm25-n8n.md`, PR n° 9 et 13) |
-| Comparaison A / B | Abdoulaye | Rédigée (`comparaison-a-b.md`, PR n° 12, en relecture) |
+| Comparaison A / B | Abdoulaye | Fait (`comparaison-a-b.md`, PR n° 12) |
 | Rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | À faire |
 | Veille (releases Ollama, Chroma, n8n) | Abdoulaye | En cours (versions d’Ollama et de n8n notées) |
 
@@ -239,6 +239,12 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Correction :** l’historique des exécutions de n8n indique **388 passages** pour l’indexation du 2026-12-08, pas 380 (erreur de lecture). Corrigé dans le bilan, `demo.md` et ce journal ; les résultats ne changent pas.
 - **Compréhension :** l’indexation n’a pas besoin d’être lancée à la main dans n8n : le script appelle le webhook `indexer-corpus` du workflow d’indexation (visible dans l’onglet *Executions* du workflow).
 - **Aide d’un agent IA :** Claude Code a guidé la répétition, retrouvé le nombre de passages dans l’historique de n8n et mis à jour les documents ; la répétition a été faite par Abdoulaye.
+
+### 2026-12-08 — Comparaison de BM25 avec la version Python (Catherine)
+- **Travail réalisé :** j’ai comparé les documents retrouvés par BM25 avec les résultats de la version Python de Sèdrick, puis présenté les réponses obtenues par ses deux modèles.
+- **Résultat :** le document attendu se trouve dans les trois premiers résultats pour 20 questions sur 20 avec BM25 et 19 sur 20 avec la version Python. J’ai distingué les documents retrouvés des passages exacts et des réponses rédigées.
+- **Limite :** les deux outils utilisent la même fonction de découpage et le même nombre de passages, mais les copies des documents doivent encore être confirmées comme identiques.
+- **Aide utilisée :** Codex m’a aidée à vérifier les tableaux et à préparer la comparaison.
 
 ## Contributions par membre
 
