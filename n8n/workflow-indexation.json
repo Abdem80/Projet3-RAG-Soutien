@@ -84,7 +84,7 @@
       "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
       "typeVersion": 1,
       "position": [680, 520],
-      "parameters": { "chunkSize": 1000, "chunkOverlap": 150, "options": {} }
+      "parameters": { "chunkSize": 1000, "chunkOverlap": 200, "options": {} }
     },
     {
       "id": "a1000000-0000-4000-8000-000000000008",

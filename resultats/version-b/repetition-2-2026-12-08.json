@@ -1,0 +1,252 @@
+﻿[
+    {
+        "no":  "01",
+        "type":  "Normal",
+        "question":  "Dans le laboratoire Docker, quel nom a été donné à l’image de l’API de notes ?",
+        "attendu":  "`notes-api:1.0`.",
+        "source_attendue":  "29-rapport-docker-notes.md — Image et conteneur",
+        "reponse":  "L\u0027image de l\u0027API de notes s\u0027appelle `notes-api:1.0`.\n\nSource : 29-rapport-docker-notes.md",
+        "passages":  "1:29-rapport-docker-notes.md:0.712 ; 2:29-rapport-docker-notes.md:0.695 ; 3:29-rapport-docker-notes.md:0.641 ; 4:29-rapport-docker-notes.md:0.62",
+        "duree_s":  8.9
+    },
+    {
+        "no":  "02",
+        "type":  "Normal",
+        "question":  "Dans le laboratoire Docker, quel service a servi à tester le réseau avec l’API ?",
+        "attendu":  "`whoami`.",
+        "source_attendue":  "29-rapport-docker-notes.md — Services et réseau",
+        "reponse":  "Le service `whoami` a servi à tester le réseau avec l\u0027API.\n\nSource : 29-rapport-docker-notes.md",
+        "passages":  "1:29-rapport-docker-notes.md:0.643 ; 2:29-rapport-docker-notes.md:0.599 ; 3:29-rapport-docker-notes.md:0.581 ; 4:29-rapport-docker-notes.md:0.58",
+        "duree_s":  6.7
+    },
+    {
+        "no":  "03",
+        "type":  "Normal",
+        "question":  "Quel volume a été utilisé pour conserver les notes de l’API Docker ?",
+        "attendu":  "`notes-data`.",
+        "source_attendue":  "29-rapport-docker-notes.md — Volume et données",
+        "reponse":  "Le volume utilisé pour conserver les notes de l\u0027API Docker est le volume `notes-api_notes-data`.\n\nSource : 29-rapport-docker-notes.md",
+        "passages":  "1:29-rapport-docker-notes.md:0.668 ; 2:29-rapport-docker-notes.md:0.65 ; 3:29-rapport-docker-notes.md:0.65 ; 4:29-rapport-docker-notes.md:0.637",
+        "duree_s":  7.4
+    },
+    {
+        "no":  "04",
+        "type":  "Normal",
+        "question":  "Dans quel fichier du conteneur les notes de l’API sont-elles enregistrées ?",
+        "attendu":  "`/data/notes.json`.",
+        "source_attendue":  "29-rapport-docker-notes.md — Volume et données",
+        "reponse":  "Le fichier `/data/notes.json` du conteneur contient les notes de l\u0027API.\n\nSource : 29-rapport-docker-notes.md",
+        "passages":  "1:29-rapport-docker-notes.md:0.671 ; 2:29-rapport-docker-notes.md:0.606 ; 3:29-rapport-docker-notes.md:0.589 ; 4:29-rapport-docker-notes.md:0.588",
+        "duree_s":  7.4
+    },
+    {
+        "no":  "05",
+        "type":  "Normal",
+        "question":  "Quel port fallait-il utiliser après le changement temporaire dans Docker Compose ?",
+        "attendu":  "Le port `3001` de l’ordinateur.",
+        "source_attendue":  "29-rapport-docker-notes.md — Ports",
+        "reponse":  "Après le changement temporaire, il fallait utiliser le port `3001` pour accéder aux notes, car le port normal `3000` n\u0027était plus disponible. Source : 29-rapport-docker-notes.md",
+        "passages":  "1:29-rapport-docker-notes.md:0.611 ; 2:29-rapport-docker-notes.md:0.593 ; 3:29-rapport-docker-notes.md:0.576 ; 4:29-rapport-docker-notes.md:0.563",
+        "duree_s":  3.2
+    },
+    {
+        "no":  "06",
+        "type":  "Normal",
+        "question":  "Dans le laboratoire CouchDB, quels sont les identifiants des deux documents de la base d’essais ?",
+        "attendu":  "`essai-artiste-1` et `essai-artiste-2`.",
+        "source_attendue":  "27-rapport-couchdb.md — Partie 1",
+        "reponse":  "Les identifiants des deux documents de la base d\u0027essais sont `lab5_cgne_essais`, `essai-artiste-1` et `essai-artiste-2`. Source : 27-rapport-couchdb.md",
+        "passages":  "1:27-rapport-couchdb.md:0.716 ; 2:27-rapport-couchdb.md:0.567 ; 3:20-9da44e8a0dbd16c31c03:0.566 ; 4:20-9da44e8a0dbd16c31c03:0.55",
+        "duree_s":  7.5
+    },
+    {
+        "no":  "07",
+        "type":  "Normal",
+        "question":  "Dans le laboratoire CouchDB, combien de documents ont été importés dans la base musicale ?",
+        "attendu":  "10 documents.",
+        "source_attendue":  "27-rapport-couchdb.md — Partie 2",
+        "reponse":  "10 documents ont été importés dans la base musicale.\n\n Source : 27-rapport-couchdb.md",
+        "passages":  "1:27-rapport-couchdb.md:0.637 ; 2:27-rapport-couchdb.md:0.553 ; 3:28-rapport-api-artistes.md:0.525 ; 4:27-rapport-couchdb.md:0.517",
+        "duree_s":  6.4
+    },
+    {
+        "no":  "08",
+        "type":  "Normal",
+        "question":  "Dans le fichier JSON du laboratoire CouchDB, combien y a-t-il d’artistes et d’albums imbriqués ?",
+        "attendu":  "10 artistes et 13 albums.",
+        "source_attendue":  "27-rapport-couchdb.md — Partie 2",
+        "reponse":  "Il y a 10 artistes et 13 albums imbriqués.\n\nSource : 27-rapport-couchdb.md",
+        "passages":  "1:27-rapport-couchdb.md:0.652 ; 2:28-rapport-api-artistes.md:0.636 ; 3:27-rapport-couchdb.md:0.581 ; 4:28-rapport-api-artistes.md:0.526",
+        "duree_s":  2
+    },
+    {
+        "no":  "09",
+        "type":  "Normal",
+        "question":  "Quel script a servi à importer les artistes dans CouchDB ?",
+        "attendu":  "`importer-json.ps1`.",
+        "source_attendue":  "27-rapport-couchdb.md — Partie 2",
+        "reponse":  "Le script qui a servi à importer les artistes dans CouchDB est `importer-json.ps1`.",
+        "passages":  "1:27-rapport-couchdb.md:0.577 ; 2:27-rapport-couchdb.md:0.546 ; 3:27-rapport-couchdb.md:0.456 ; 4:28-rapport-api-artistes.md:0.454",
+        "duree_s":  1.6
+    },
+    {
+        "no":  "10",
+        "type":  "Normal",
+        "question":  "Quel nom a été donné à la vue MapReduce qui regroupe les albums par pays ?",
+        "attendu":  "`albums_par_pays`.",
+        "source_attendue":  "27-rapport-couchdb.md — Regroupement",
+        "reponse":  "La vue MapReduce qui regroupe les albums par pays s\u0027appelle \"albums_par_pays\". Source : 27-rapport-couchdb.md",
+        "passages":  "1:27-rapport-couchdb.md:0.524 ; 2:27-rapport-couchdb.md:0.49 ; 3:28-rapport-api-artistes.md:0.472 ; 4:27-rapport-couchdb.md:0.467",
+        "duree_s":  2.2
+    },
+    {
+        "no":  "11",
+        "type":  "Normal",
+        "question":  "Dans le convertisseur d’unités, quelle modification a été apportée au titre principal ?",
+        "attendu":  "Une animation d’apparition progressive avec un léger mouvement vertical.",
+        "source_attendue":  "26-rapport-convertisseur.md — Modification apportée",
+        "reponse":  "Une animation d’apparition a été ajoutée au titre principal « Convertisseur d’unités ». Au chargement de la page, le titre apparaît progressivement avec un léger mouvement vertical. L’animation est désactivée automatiquement pour les personnes ayant activé la réduction des animations dans les préférences de leur système.\n\nSource : 26-rapport-convertisseur.md",
+        "passages":  "1:26-rapport-convertisseur.md:0.562 ; 2:17-c1778eff843a10037fab:0.438 ; 3:16-c89ad023bee421bb4d40:0.413 ; 4:25-ebc8339d8ebd6d4a950a:0.402",
+        "duree_s":  7.8
+    },
+    {
+        "no":  "12",
+        "type":  "Normal",
+        "question":  "Quel port utilise le backend du convertisseur d’unités en local ?",
+        "attendu":  "Le port `3001`.",
+        "source_attendue":  "26-rapport-convertisseur.md — Démarrage",
+        "reponse":  "Le port utilisé par le backend du convertisseur d\u0027unités en local est 3001.\n\nSource : 26-rapport-convertisseur.md",
+        "passages":  "1:26-rapport-convertisseur.md:0.546 ; 2:17-c1778eff843a10037fab:0.528 ; 3:17-c1778eff843a10037fab:0.524 ; 4:26-rapport-convertisseur.md:0.524",
+        "duree_s":  7.2
+    },
+    {
+        "no":  "13",
+        "type":  "Normal",
+        "question":  "Dans le laboratoire 6, quelle commande démarre le serveur depuis le dossier du projet ?",
+        "attendu":  "`npm.cmd start`.",
+        "source_attendue":  "28-rapport-api-artistes.md — Lancement",
+        "reponse":  "Pour démarer le serveur depuis le dossier du projet, utilisez la commande « ./server ».\n\nSource : [3]",
+        "passages":  "1:19-521c8d1cf757f3d1f383:0.485 ; 2:16-c89ad023bee421bb4d40:0.478 ; 3:18-73d726af6340c5ad44a2:0.469 ; 4:16-c89ad023bee421bb4d40:0.464",
+        "duree_s":  1.9
+    },
+    {
+        "no":  "14",
+        "type":  "Normal",
+        "question":  "Dans le laboratoire 6, combien d’artistes des États-Unis sont retournés par le filtre `pays=usa` ?",
+        "attendu":  "9 artistes.",
+        "source_attendue":  "28-rapport-api-artistes.md — Tests et compréhension",
+        "reponse":  "Selon le rapport, le filtre `pays=usa` retourne 9 artistes.\n\nSource : 28-rapport-api-artistes.md",
+        "passages":  "1:28-rapport-api-artistes.md:0.65 ; 2:28-rapport-api-artistes.md:0.586 ; 3:27-rapport-couchdb.md:0.532 ; 4:27-rapport-couchdb.md:0.511",
+        "duree_s":  9.5
+    },
+    {
+        "no":  "15",
+        "type":  "Normal",
+        "question":  "Dans le laboratoire 6, quel code HTTP est retourné pour un identifiant inconnu ?",
+        "attendu":  "`404`.",
+        "source_attendue":  "28-rapport-api-artistes.md — Tests",
+        "reponse":  "404.\n\nSource : 28-rapport-api-artistes.md",
+        "passages":  "1:28-rapport-api-artistes.md:0.545 ; 2:23-94e8c7eb41137e972b44:0.505 ; 3:16-c89ad023bee421bb4d40:0.502 ; 4:16-c89ad023bee421bb4d40:0.501",
+        "duree_s":  8.1
+    },
+    {
+        "no":  "16",
+        "type":  "Reformulation",
+        "question":  "Dans le projet Docker de notes, quel espace séparé permet aux données de survivre à la recréation du conteneur ?",
+        "attendu":  "Le volume `notes-data`.",
+        "source_attendue":  "29-rapport-docker-notes.md — Volume et données",
+        "reponse":  "Le volume `notes-api_notes-data` permet aux données de survivre à la recréation du conteneur.\n\nSource : 29-rapport-docker-notes.md",
+        "passages":  "1:29-rapport-docker-notes.md:0.63 ; 2:29-rapport-docker-notes.md:0.609 ; 3:29-rapport-docker-notes.md:0.609 ; 4:29-rapport-docker-notes.md:0.604",
+        "duree_s":  2.4
+    },
+    {
+        "no":  "17",
+        "type":  "Reformulation",
+        "question":  "Quelle adresse fallait-il ouvrir après avoir changé temporairement le port externe de l’API de notes ?",
+        "attendu":  "`http://localhost:3001/notes`.",
+        "source_attendue":  "29-rapport-docker-notes.md — Ports",
+        "reponse":  "Après avoir changé temporairement le port externe de l\u0027API de notes, il fallait utiliser `http://localhost:3001/notes` pour accéder aux notes.\n\nSource : 29-rapport-docker-notes.md",
+        "passages":  "1:29-rapport-docker-notes.md:0.639 ; 2:29-rapport-docker-notes.md:0.578 ; 3:29-rapport-docker-notes.md:0.553 ; 4:29-rapport-docker-notes.md:0.553",
+        "duree_s":  3.3
+    },
+    {
+        "no":  "18",
+        "type":  "Reformulation",
+        "question":  "Avec quel fichier PowerShell les données musicales ont-elles été chargées dans CouchDB ?",
+        "attendu":  "`importer-json.ps1`.",
+        "source_attendue":  "27-rapport-couchdb.md — Partie 2",
+        "reponse":  "Le fichier PowerShell utilisé pour charger les données musicales dans CouchDB est `importer-json.ps1`.\n\nSource : 27-rapport-couchdb.md",
+        "passages":  "1:27-rapport-couchdb.md:0.497 ; 2:27-rapport-couchdb.md:0.494 ; 3:27-rapport-couchdb.md:0.458 ; 4:20-9da44e8a0dbd16c31c03:0.454",
+        "duree_s":  5.8
+    },
+    {
+        "no":  "19",
+        "type":  "Reformulation",
+        "question":  "Dans le laboratoire sur les artistes, que deviennent les ajouts après le redémarrage du serveur ?",
+        "attendu":  "Ils disparaissent ; le serveur recharge le fichier `artistes.json`.",
+        "source_attendue":  "28-rapport-api-artistes.md — Compréhension",
+        "reponse":  "Après le redémarrage du serveur, les ajouts disparaissent car ils sont stockés uniquement dans la mémoire du serveur. Pour les garder, il faudrait une base de données ou modifier un fichier. Source : 28-rapport-api-artistes.md",
+        "passages":  "1:28-rapport-api-artistes.md:0.546 ; 2:28-rapport-api-artistes.md:0.538 ; 3:28-rapport-api-artistes.md:0.509 ; 4:27-rapport-couchdb.md:0.507",
+        "duree_s":  4
+    },
+    {
+        "no":  "20",
+        "type":  "Reformulation",
+        "question":  "Dans le convertisseur, que se passe-t-il si la personne a demandé moins d’animations dans son système ?",
+        "attendu":  "L’animation du titre est automatiquement désactivée.",
+        "source_attendue":  "26-rapport-convertisseur.md — Modification apportée",
+        "reponse":  "L\u0027animation du titre principal est désactivée automatiquement si la personne a activé la réduction des animations dans ses préférences de système.\n\nSource : 26-rapport-convertisseur.md",
+        "passages":  "1:26-rapport-convertisseur.md:0.571 ; 2:18-73d726af6340c5ad44a2:0.456 ; 3:23-94e8c7eb41137e972b44:0.454 ; 4:23-94e8c7eb41137e972b44:0.438",
+        "duree_s":  3
+    },
+    {
+        "no":  "21",
+        "type":  "Absence",
+        "question":  "Quel était le budget prévu pour le serveur Azure du projet 1 ?",
+        "attendu":  "Information absente des documents du corpus.",
+        "source_attendue":  "Aucune",
+        "reponse":  "Information introuvable dans les documents.",
+        "passages":  "1:19-521c8d1cf757f3d1f383:0.423 ; 2:23-94e8c7eb41137e972b44:0.376 ; 3:29-rapport-docker-notes.md:0.376 ; 4:29-rapport-docker-notes.md:0.375",
+        "duree_s":  0.8
+    },
+    {
+        "no":  "22",
+        "type":  "Absence",
+        "question":  "Quelle était la date exacte de remise du projet 2 CouchDB ?",
+        "attendu":  "Information absente des documents du corpus.",
+        "source_attendue":  "Aucune",
+        "reponse":  "Information introuvable dans les documents.",
+        "passages":  "1:27-rapport-couchdb.md:0.509 ; 2:27-rapport-couchdb.md:0.438 ; 3:20-9da44e8a0dbd16c31c03:0.437 ; 4:20-9da44e8a0dbd16c31c03:0.432",
+        "duree_s":  4.7
+    },
+    {
+        "no":  "23",
+        "type":  "Absence",
+        "question":  "Quel nom de domaine a été enregistré pour le convertisseur d’unités ?",
+        "attendu":  "Information absente des documents du corpus.",
+        "source_attendue":  "Aucune",
+        "reponse":  "Information introuvable dans les documents.",
+        "passages":  "1:26-rapport-convertisseur.md:0.522 ; 2:17-c1778eff843a10037fab:0.423 ; 3:16-c89ad023bee421bb4d40:0.392 ; 4:17-c1778eff843a10037fab:0.386",
+        "duree_s":  4.2
+    },
+    {
+        "no":  "24",
+        "type":  "Absence",
+        "question":  "Quel était le nombre maximal d’utilisateurs autorisés dans l’API de notes ?",
+        "attendu":  "Information absente des documents du corpus.",
+        "source_attendue":  "Aucune",
+        "reponse":  "Information introuvable dans les documents.",
+        "passages":  "1:29-rapport-docker-notes.md:0.529 ; 2:29-rapport-docker-notes.md:0.524 ; 3:29-rapport-docker-notes.md:0.487 ; 4:16-c89ad023bee421bb4d40:0.482",
+        "duree_s":  6.5
+    },
+    {
+        "no":  "25",
+        "type":  "Absence",
+        "question":  "Quel certificat TLS a été installé sur l’API du laboratoire 6 ?",
+        "attendu":  "Information absente des documents du corpus.",
+        "source_attendue":  "Aucune",
+        "reponse":  "Information introuvable dans les documents.",
+        "passages":  "1:28-rapport-api-artistes.md:0.463 ; 2:15-1ff8324f79180900e879:0.458 ; 3:22-7fac54aa657e62863ffd:0.457 ; 4:17-c1778eff843a10037fab:0.455",
+        "duree_s":  1.5
+    }
+]
