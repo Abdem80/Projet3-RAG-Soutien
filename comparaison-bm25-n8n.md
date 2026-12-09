@@ -36,4 +36,4 @@ Les deux essais utilisent des passages de 1 000 caractères avec un chevauchemen
 
 Ces résultats ne suffisent pas à dire qu’une méthode est toujours meilleure : les questions sont peu nombreuses, et BM25 ne fait pas la même chose que l’assistant qui rédige une réponse.
 
-Sources : [bilan BM25](https://github.com/Abdem80/Projet3-RAG-Soutien/blob/main/resultats/bm25/bilan-bm25.md) et [essais n8n du 8 décembre](https://github.com/Abdem80/Projet3-RAG-Soutien/blob/version-b-29-documents/resultats/version-b/repetitions-2026-12-08.md).
+Sources : [bilan BM25](resultats/bm25/bilan-bm25.md) et [essais n8n du 8 décembre](resultats/version-b/repetitions-2026-12-08.md).
