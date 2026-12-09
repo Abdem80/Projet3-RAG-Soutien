@@ -52,7 +52,7 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 
 | Logiciel / modèle | Version |
 |---|---|
-| Ollama | 0.40.19 (poste d’Abdoulaye, installé le 2026-12-02) ; 0.40.21 (poste de Sèdrick, version A) |
+| Ollama | 0.40.21 sur les deux postes : Sèdrick (version A) et Abdoulaye (version B, mis à jour automatiquement ; 0.40.19 à l’installation du 2026-12-02 et pour les essais du 2026-12-04) |
 | Docker Desktop (moteur) | 29.9.3 (poste d’Abdoulaye) |
 | ChromaDB | 1.5.9 (poste de Sèdrick, version A) |
 | Bibliothèque Python `ollama` | 0.6.5 (poste de Sèdrick, version A) |
