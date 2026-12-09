@@ -6,10 +6,14 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 
 > Les documents du corpus restent en local (dossier `corpus/`, exclu par le `.gitignore`). Le dépôt contient seulement leur liste, le jeu de questions et les résultats.
 
+**Version finale :** le travail à corriger est identifié par le tag Git `projet3-final`. Le rapport est dans [`rapport.md`](rapport.md).
+
 ## Contenu du dépôt
 
 | Fichier | Rôle |
 |---|---|
+| `rapport.md` | Rapport final : veille, choix technique, environnement, tests, comparaisons, recommandation, contributions |
+| `remise.md` | Fichier de remise déposé dans Léa (équipe et lien du dépôt) |
 | `proposition.md` | Proposition de l’équipe |
 | `proposition-modele.md` | Modèle fourni par l’enseignant |
 | `projet3.pdf` | Énoncé du projet |
@@ -51,6 +55,17 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 - Pull request vers `main`, relue par un autre membre avant la fusion.
 - Aucun secret (`.env`, mots de passe, clés) dans le dépôt.
 
+## Prérequis
+
+| | Version A (Python) | Version B (n8n) |
+|---|---|---|
+| Système | Windows 11 (poste d’essai) | Windows 11 (poste d’essai) |
+| Logiciels | Python 3 (3.14.3 utilisé), Ollama | Docker Desktop (WSL 2), Ollama |
+| Modèles | `bge-m3`, `llama3.2:3b`, `qwen2.5:7b` : environ 8 Go d’espace disque | `bge-m3`, `llama3.2:3b` : environ 3,2 Go d’espace disque |
+| Mémoire | Au moins 16 Go recommandés (voir la recommandation du [rapport](rapport.md)) ; une carte graphique accélère les réponses mais n’est pas nécessaire | Idem ; Docker limité à 6 Go (étape 1) |
+| Données | Les 29 textes dans `corpus/texte/` (local, non publié) | Idem |
+| Comptes | Aucun | Compte administrateur n8n local, créé à la première ouverture (aucun mot de passe dans le dépôt) |
+
 ## Versions utilisées
 
 | Logiciel / modèle | Version |
@@ -69,7 +84,7 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 
 ### Version A — poste d’essai de Sèdrick
 
-Poste : Windows 11 ; Ollama utilise la carte graphique (`ollama ps` : 100 % GPU), contrairement au poste d’Abdoulaye (processeur). Les temps de réponse des deux versions ne sont donc pas directement comparables.
+Poste : Windows 11, Intel Core i9-14900HX, 64 Go de mémoire, NVIDIA GeForce RTX 4090 Laptop GPU ; Ollama utilise la carte graphique (`ollama ps` : 100 % GPU), contrairement au poste d’Abdoulaye (processeur). Les temps de réponse des deux versions ne sont donc pas directement comparables.
 
 1. Installer Ollama (ollama.com/download), puis `ollama pull bge-m3`, `ollama pull llama3.2:3b`, `ollama pull qwen2.5:7b` et vérifier avec `ollama list`.
 2. Créer l’environnement Python et installer les dépendances :
@@ -152,7 +167,7 @@ Vérifications :
 
 Dans n8n, l’identifiant (*credential*) Ollama utilise l’adresse `http://host.docker.internal:11434` (et non `localhost`, qui désigne le conteneur lui-même).
 
-**Étape 4 — workflows RAG (construits le 2026-12-03 ; test avec les documents à faire).** Première version avec le magasin vectoriel intégré de n8n (*Simple Vector Store*), en attendant la collection ChromaDB commune.
+**Étape 4 — workflows RAG (construits le 2026-12-03 ; testés avec les documents à l’étape 5).** Magasin vectoriel intégré de n8n (*Simple Vector Store*), solution de repli prévue dans la proposition ; le branchement sur la collection ChromaDB commune n’a pas été fait.
 
 | Fichier | Workflow | Lancement |
 |---|---|---|
@@ -223,7 +238,7 @@ Pour rechercher dans les fichiers `.txt` et `.md` du corpus local :
 python recherche_bm25.py corpus/texte "Quel volume conserve les notes de l’API Docker ?"
 ```
 
-Le script découpe les textes en passages de 1 000 caractères avec un chevauchement de 200 caractères, puis affiche les trois passages les mieux classés. Il utilise les paramètres BM25 `k1 = 1,2` et `b = 0,75`. Pour que la comparaison porte sur les mêmes passages, le découpage devra être coordonné avec la version RAG. La recherche reste locale et aucun résultat n’est publié automatiquement.
+Le script découpe les textes en passages de 1 000 caractères avec un chevauchement de 200 caractères, puis affiche les trois passages les mieux classés. Il utilise les paramètres BM25 `k1 = 1,2` et `b = 0,75`. Les versions A et B utilisent le même découpage (1 000 caractères, chevauchement de 200), pour que la comparaison porte sur les mêmes passages. La recherche reste locale et aucun résultat n’est publié automatiquement.
 
 Pour exécuter les 25 questions et enregistrer les résultats dans un nouveau dossier local :
 
@@ -251,4 +266,4 @@ python tester_assistant.py corpus/resultats-n8n-1.csv
 
 Le tableau contient les réponses, les passages, les sources consultées et les temps de réponse. Les colonnes de correction sont à remplir après lecture des réponses et vérification des sources. Les résultats restent dans `corpus/` et ne sont pas envoyés dans Git. Pour une autre répétition, choisir un nouveau nom de fichier.
 
-Ce script utilise le webhook local de la version n8n. Le branchement à la version Python sera ajouté après avoir confirmé son fonctionnement avec Sèdrick.
+Ce script utilise le webhook local de la version n8n. La version Python a son propre script, `tester_version_a.py` (voir l’installation de la version A, étape 6).

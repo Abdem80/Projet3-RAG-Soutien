@@ -76,7 +76,7 @@ Pour trancher, il faudrait relancer la version A avec k = 4 (option `--k` de `re
 | Temps moyen par question | 0,59 à 0,85 s | 7,7 s (rép. 1) ; 3,6 à 5,0 s (rép. 2 et 3) |
 | Temps maximal | 4,3 s (chargement du modèle) | 12,0 s |
 | Seuil du test 3 (30 s) | Respecté | Respecté |
-| Mémoire (`ollama ps`) | 2,6 Go (`llama3.2:3b`) + 689 Mo (`bge-m3`), sur la carte graphique | 2,6 Go (`llama3.2:3b`) + 1,2 Go (`bge-m3`) = 3,8 Go, sur le processeur (mesuré le 2026-12-09) |
+| Mémoire (`ollama ps`) | 2,6 Go (`llama3.2:3b`) + 689 Mo (`bge-m3`), sur la carte graphique | 2,6 Go (`llama3.2:3b`) + 1,2 Go (`bge-m3`) = 3,8 Go, sur le processeur (mesuré le 2026-12-08) |
 
 Les temps **ne sont pas comparables** : la version A tourne sur une carte graphique, la version B sur le processeur. L’écart (environ 10 fois) mesure surtout la différence de matériel, pas celle entre Python et n8n. Pour comparer, il faudrait lancer les deux versions sur le même poste.
 
@@ -108,5 +108,5 @@ Constats tirés du [journal](journal.md) et des deux installations.
 - 25 questions seulement : une question vaut 5 points de pourcentage sur les 20 questions avec réponse.
 - Quatre conditions diffèrent en plus de l’outil : nombre de passages, prompt, découpage, matériel.
 - Les critères de source ne sont pas les mêmes (document retrouvé dans A, source écrite par le modèle dans B).
-- La mémoire de la version B a été mesurée une seule fois (répétition de la démo du 2026-12-09) et non pendant les trois répétitions ; le temps d’indexation de la version A n’est pas connu.
+- La mémoire de la version B a été mesurée une seule fois (répétition de la démo du 2026-12-08) et non pendant les trois répétitions ; le temps d’indexation de la version A n’est pas connu.
 - Il faut encore confirmer que les deux postes ont exactement la même copie des 29 documents.

@@ -1,6 +1,6 @@
 # Démonstration — version A (script Python)
 
-Durée visée : 3 à 4 minutes (la démo d’équipe dure 10 minutes au total ; la partie 5 peut être retirée si le temps manque).
+Durée visée : 3 à 4 minutes (la démo d’équipe dure 10 minutes au total ; la partie 5 est l’échec réel montré pour toute l’équipe, décision du 2026-12-08 : à garder).
 Présentée par Sèdrick.
 
 ## Avant la démo (10 minutes avant)
@@ -57,7 +57,7 @@ python repondre.py "Quel était le budget prévu pour le serveur Azure du projet
 Attendu : « Information introuvable dans les documents. »
 Dire : « C’est le plus important pour un étudiant : une date ou une consigne inventée peut coûter des points. »
 
-### 5. Un échec réel (45 s, si l’équipe garde ce temps)
+### 5. Un échec réel (45 s)
 ```powershell
 python repondre.py "Dans le laboratoire CouchDB, combien de documents ont été importés dans la base musicale ?"
 ```
