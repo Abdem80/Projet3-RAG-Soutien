@@ -14,13 +14,15 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Fournir ses documents d’études pour le corpus | Toute l’équipe | Fait (29 documents, voir `corpus.md`) |
 | Corpus, jeu de 25 questions figé | Catherine | Fait (2026-12-01) |
 | Recherche BM25 sur les 25 questions | Catherine | Fait (2026-12-03, PR n° 4) |
-| Version B (n8n, formulaire, webhook) | Abdoulaye | Fonctionnelle, dans `main` (PR n° 3) ; 3 répétitions sur 4 documents ; à faire : 29 documents et ChromaDB |
-| Démo de la version B | Abdoulaye | Scénario et script prêts, démo refaite à la main le 2026-12-06 ; pas de vidéo de secours (captures et résultats enregistrés comme preuves locales) |
-| Version A (script Python, Ollama, ChromaDB) | Sèdrick | Faite le 2026-12-08 (branche `version-a`, PR à ouvrir) ; collection `corpus_etudes` sur le poste de Sèdrick |
-| Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | Rédigée le 2026-12-08 (`resultats/version-a/bilan-version-a.md`, PR à ouvrir) |
-| Script de tests commun aux versions A et B | Catherine | À faire (la version B a son propre script, `n8n/tester-webhook.ps1`) |
-| Comparaison documentaire avec Cloudflare | Catherine | À faire |
-| Comparaisons A / B et RAG / BM25, rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | À faire |
+| Version B (n8n, formulaire, webhook) | Abdoulaye | Fait : 29 documents (388 passages), 3 répétitions (PR n° 8) ; Simple Vector Store (solution de repli), nœud ChromaDB de n8n non testé |
+| Démo de la version B | Abdoulaye | Scénario et script prêts ; répétition complète le 2026-12-09 (indexation 122 s, mémoire 3,8 Go) ; pas de vidéo de secours |
+| Version A (script Python, Ollama, ChromaDB) | Sèdrick | Fait (PR n° 10, fusionnée le 2026-12-09) ; collection `corpus_etudes` sur le poste de Sèdrick |
+| Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | Fait (`resultats/version-a/bilan-version-a.md`, PR n° 10) |
+| Script de tests commun aux versions A et B | Catherine | Fait pour la version B (`tester_assistant.py`, PR n° 6) ; la version A a son propre script (`tester_version_a.py`) |
+| Comparaison documentaire avec Cloudflare | Catherine | Fait (`comparaison-cloudflare.md`, PR n° 7) |
+| Comparaison RAG / BM25 | Catherine | Fait (`comparaison-bm25-n8n.md`, PR n° 9 et 13) |
+| Comparaison A / B | Abdoulaye | Fait (`comparaison-a-b.md`, PR n° 12) |
+| Rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | À faire |
 | Veille (releases Ollama, Chroma, n8n) | Abdoulaye | En cours (versions d’Ollama et de n8n notées) |
 
 ## Entrées
@@ -218,7 +220,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Aide d’un agent IA :** Claude Code a rangé le corpus, vérifié les doublons et modifié le workflow.
 
 ### 2026-12-08 — Trois répétitions de la version B sur les 29 documents (Abdoulaye)
-- **Travail réalisé :** indexation des 29 documents (380 passages, découpage 1000 / 200) puis 3 répétitions des 25 questions avec `n8n/tester-webhook.ps1`, lancées par Abdoulaye. Détail dans `resultats/version-b/repetitions-2026-12-08.md`.
+- **Travail réalisé :** indexation des 29 documents (388 passages — 380 noté d’abord par erreur, corrigé le 2026-12-09 ; découpage 1000 / 200) puis 3 répétitions des 25 questions avec `n8n/tester-webhook.ps1`, lancées par Abdoulaye. Détail dans `resultats/version-b/repetitions-2026-12-08.md`.
 - **Résultat :** test 1 = 12, 11, 11 / 15 ; test 2 = 5 / 5 ; test 3 = 4 / 5 à chaque répétition ; global 16, 15, 15 / 20. Document attendu au rang 1 pour 19 / 20 questions. Temps moyen 7,7 s à la première répétition.
 - **Changements depuis le 2026-12-04 :** questions 04 et 20 maintenant correctes ; question 13 en échec (document attendu absent des 4 passages, réponse inventée) ; question 09 juste mais sans source aux répétitions 2 et 3. Trois conditions ont changé en même temps (corpus, chevauchement, version d’Ollama) : on ne peut pas attribuer ces changements à une seule cause.
 - **Conséquence :** le test 2 ne couvre pas le cas de la question 13 (bon document non retrouvé) ; à signaler dans les limites du rapport.
@@ -229,6 +231,14 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Résultat :** le document attendu est dans les trois premiers résultats pour 20 questions sur 20 avec BM25 et 19 sur 20 avec n8n. Le bon document ne contient pas toujours le passage attendu.
 - **Limite :** les deux outils donnent un nombre différent de passages ; il reste aussi à confirmer que les copies des 29 documents sont identiques.
 - **Aide utilisée :** Codex m’a aidée à vérifier les tableaux et à préparer la comparaison.
+
+### 2026-12-09 — Répétition complète de la démo de la version B (Abdoulaye)
+- **Travail réalisé :** arrêt complet (n8n, Ollama, Docker Desktop), puis préparation comme le jour de la démo avec `n8n/preparer-demo.ps1`, et déroulement du scénario de `n8n/demo.md` dans le navigateur.
+- **Problème :** Windows a refusé de lancer `.\n8n\preparer-demo.ps1` (exécution de scripts désactivée). **Solution :** `powershell -ExecutionPolicy Bypass -File .\n8n\preparer-demo.ps1`, qui autorise ce script pour une seule exécution sans changer les réglages du poste. Commande notée dans `demo.md`.
+- **Mesures :** indexation des 29 documents en **122 s** ; mémoire (`ollama ps`) **2,6 Go** pour `llama3.2:3b` et **1,2 Go** pour `bge-m3`, soit **3,8 Go**, 100 % CPU ; première réponse en 11 à 14 s après le chargement des modèles. Ces mesures complètent le test 3 (`resultats/version-b/repetitions-2026-12-08.md`).
+- **Correction :** l’historique des exécutions de n8n indique **388 passages** pour l’indexation du 2026-12-08, pas 380 (erreur de lecture). Corrigé dans le bilan, `demo.md` et ce journal ; les résultats ne changent pas.
+- **Compréhension :** l’indexation n’a pas besoin d’être lancée à la main dans n8n : le script appelle le webhook `indexer-corpus` du workflow d’indexation (visible dans l’onglet *Executions* du workflow).
+- **Aide d’un agent IA :** Claude Code a guidé la répétition, retrouvé le nombre de passages dans l’historique de n8n et mis à jour les documents ; la répétition a été faite par Abdoulaye.
 
 ### 2026-12-08 — Comparaison de BM25 avec la version Python (Catherine)
 - **Travail réalisé :** j’ai comparé les documents retrouvés par BM25 avec les résultats de la version Python de Sèdrick, puis présenté les réponses obtenues par ses deux modèles.

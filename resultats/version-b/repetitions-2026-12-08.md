@@ -6,7 +6,7 @@
 |---|---|
 | Workflow | `n8n/workflow-assistant-webhook.json` (n8n 3.4.2), même prompt et mêmes réglages que le 2026-12-04 |
 | Magasin vectoriel | Simple Vector Store de n8n (en mémoire) |
-| Corpus indexé | **29 documents** (notes de cours 01 à 25 et rapports 26 à 29), **380 passages** |
+| Corpus indexé | **29 documents** (notes de cours 01 à 25 et rapports 26 à 29), **388 passages** (nombre affiché par le workflow ; corrigé le 2026-12-09, voir plus bas) |
 | Découpage | 1000 caractères, **chevauchement de 200** (comme BM25 ; 150 le 2026-12-04) |
 | Embeddings | `bge-m3` |
 | Génération | `llama3.2:3b`, température 0, 4 passages donnés au modèle |
@@ -43,7 +43,7 @@ Toutes les autres questions avec réponse (01, 02, 05, 07, 08, 10, 11, 12, 14, 1
 
 - Le document attendu est au **rang 1 pour 19 questions sur 20**. Seule exception : la question 13, dont le document attendu (`28-rapport-api-artistes`) n’est plus dans les 4 passages. Des notes de cours (19, 16, 18) sur les serveurs et Node.js lui ressemblent davantage pour cette question.
 - Les passages retrouvés sont **identiques aux trois répétitions** pour les 25 questions : la recherche est stable.
-- Comparaison avec BM25 (même découpage 1000 / 200, 378 passages) : document attendu dans les 3 premiers pour **14 / 15** questions normales (BM25 : 15 / 15) et **5 / 5** reformulations (BM25 : 4 / 5). À confirmer quand le tableau commun sera fait : les deux outils ne coupent pas le texte exactement au même endroit (380 et 378 passages).
+- Comparaison avec BM25 (même découpage 1000 / 200, 378 passages) : document attendu dans les 3 premiers pour **14 / 15** questions normales (BM25 : 15 / 15) et **5 / 5** reformulations (BM25 : 4 / 5). À confirmer quand le tableau commun sera fait : les deux outils ne coupent pas le texte exactement au même endroit (388 et 378 passages).
 
 ## Stabilité et temps de réponse
 
@@ -68,5 +68,20 @@ Comme le 2026-12-04, les répétitions 2 et 3 sont plus rapides sur des question
 
 - **La cause des changements** depuis le 2026-12-04 : trois conditions ont changé en même temps (29 documents au lieu de 4, chevauchement de 200 au lieu de 150, Ollama 0.40.21 au lieu de 0.40.19). On ne peut pas dire laquelle a corrigé les questions 04 et 20 ou causé l’échec de la question 13.
 - **Un taux précis** : les écarts entre 15 et 16 / 20 tiennent à une seule question (09). Avec 20 questions, une question vaut 5 points de pourcentage.
-- **La mémoire utilisée** n’a pas été mesurée pendant ces essais (prévu par le test 3 dans la proposition).
+- **La mémoire utilisée pendant les essais** : elle n’a pas été mesurée le 2026-12-08, mais le lendemain, dans les mêmes conditions (voir ci-dessous).
 - La question 13 montre un risque réel : quand le bon document n’est pas retrouvé, le modèle peut **inventer une réponse** au lieu de dire que l’information est introuvable. Le test 2 ne couvre pas ce cas, car ses questions n’ont de réponse dans aucun document.
+
+## Ajout du 2026-12-09 : mesures pendant la répétition de la démo
+
+Mêmes conditions (29 documents, découpage 1000 / 200, `llama3.2:3b`, Ollama 0.40.21, poste d’Abdoulaye), après un arrêt complet puis `n8n/preparer-demo.ps1`.
+
+| Mesure | Valeur |
+|---|---|
+| Temps d’indexation des 29 documents (webhook `indexer-corpus`) | **122 s** |
+| Mémoire, `llama3.2:3b` (`ollama ps`) | **2,6 Go**, 100 % CPU |
+| Mémoire, `bge-m3` (`ollama ps`) | **1,2 Go**, 100 % CPU |
+| Total pour les deux modèles | **3,8 Go** |
+| Première réponse après chargement des modèles | 11,4 à 13,6 s |
+
+- La mémoire est mesurée **une seule fois**, juste après une question ; elle ne compte pas la mémoire de n8n et de Docker.
+- **Correction du nombre de passages :** l’historique des exécutions de n8n indique **388 passages** pour l’indexation du 2026-12-08 (avant les trois répétitions), comme pour celle du 2026-12-09. Le nombre 380 noté d’abord était une erreur de lecture ; les résultats ci-dessus ne changent pas. En appliquant directement le découpage de n8n aux 29 fichiers, on obtient 386 morceaux : l’écart de 2 avec le résumé du workflow n’est pas expliqué.

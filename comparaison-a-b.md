@@ -12,7 +12,7 @@ Sources : [bilan de la version A](resultats/version-a/bilan-version-a.md), [rép
 |---|---|---|---|
 | Orchestration | Script Python (`repondre.py`) | Workflow n8n 3.4.2 (Docker) | Non : c’est ce qu’on compare |
 | Magasin vectoriel | ChromaDB 1.5.9 (serveur, persistant) | Simple Vector Store de n8n (en mémoire) | Non |
-| Découpage | 1000 / 200, coupe fixe (fonction de BM25) : **378 passages** | 1000 / 200, découpage récursif de n8n : **380 passages** | Presque |
+| Découpage | 1000 / 200, coupe fixe (fonction de BM25) : **378 passages** | 1000 / 200, découpage récursif de n8n : **388 passages** | Presque |
 | Embeddings | `bge-m3` | `bge-m3` | Oui |
 | Passages donnés au modèle | **3** | **4** | Non |
 | Modèle, température | `llama3.2:3b`, 0 | `llama3.2:3b`, 0 | Oui |

@@ -32,7 +32,7 @@ Dans les trois répétitions d’Abdoulaye, la version n8n a donné une réponse
 
 ## Limites de la comparaison
 
-Les deux essais utilisent des passages de 1 000 caractères avec un chevauchement de 200 caractères, mais les outils ne les découpent pas exactement de la même façon : BM25 compte **378 passages** et n8n en compte **380**. Nous devons aussi confirmer que les copies des 29 documents sont identiques. La comparaison reste donc provisoire.
+Les deux essais utilisent des passages de 1 000 caractères avec un chevauchement de 200 caractères, mais les outils ne les découpent pas exactement de la même façon : BM25 compte **378 passages** et n8n en compte **388**. Nous devons aussi confirmer que les copies des 29 documents sont identiques. La comparaison reste donc provisoire.
 
 Ces résultats ne suffisent pas à dire qu’une méthode est toujours meilleure : les questions sont peu nombreuses, et BM25 ne fait pas la même chose que l’assistant qui rédige une réponse.
 
