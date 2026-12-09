@@ -10,10 +10,12 @@ Présentée par Abdoulaye.
 3. Dans PowerShell, depuis le dossier du projet :
 
    ```powershell
-   .\n8n\preparer-demo.ps1
+   powershell -ExecutionPolicy Bypass -File .\n8n\preparer-demo.ps1
    ```
 
-   Le script démarre n8n si besoin, réindexe les 29 documents (plusieurs minutes) et charge les modèles en mémoire. Il doit afficher « 29 document(s), 380 passage(s) » puis finir par « Prêt ».
+   (Windows bloque `.\n8n\preparer-demo.ps1` lancé directement : l’option `-ExecutionPolicy Bypass` autorise ce script pour cette exécution seulement, sans changer les réglages du poste.)
+
+   Le script démarre n8n si besoin, réindexe les 29 documents (environ 2 minutes : 122 s à la répétition du 2026-12-09) et charge les modèles en mémoire. Il doit afficher « 29 document(s), 388 passage(s) » puis finir par « Prêt ».
 4. Ouvrir dans **Edge ou Chrome** (pas dans un navigateur intégré, qui peut bloquer l’envoi du formulaire) :
    - onglet 1 : `http://localhost:5678` (connecté, workflow « Assistant d’études (formulaire) » ouvert) ;
    - onglet 2 : `http://localhost:5678/form/assistant`.
@@ -61,17 +63,17 @@ Attendu dans le corrigé : `npm.cmd start`. Obtenu : une commande inventée (`./
 Dire : « Le bon rapport n’est pas dans les 4 passages retrouvés : des notes de cours sur les serveurs lui ressemblent davantage. Le petit modèle invente alors au lieu de dire qu’il ne sait pas. C’est la limite principale de notre version. »
 
 ### 7. Résultats mesurés (30 s)
-- 29 documents (380 passages), 25 questions × 3 répétitions : **11 à 12/15** questions normales, **5/5** sans réponse, **4/5** reformulations, soit **15 à 16/20** (objectif : 16/20).
-- Le bon document est en 1ʳᵉ position pour 19 questions sur 20 ; environ 8 s par réponse sur le processeur.
+- 29 documents (388 passages), 25 questions × 3 répétitions : **11 à 12/15** questions normales, **5/5** sans réponse, **4/5** reformulations, soit **15 à 16/20** (objectif : 16/20).
+- Le bon document est en 1ʳᵉ position pour 19 questions sur 20 ; environ 8 s par réponse sur le processeur ; 3,8 Go de mémoire pour les deux modèles.
 - Détail : `resultats/version-b/repetitions-2026-12-08.md` (essai sur 4 documents : `repetitions-2026-12-04.md`).
 
 ## Questions possibles et réponses
 
 - **« Pourquoi pas seulement ChatGPT ? »** Il ne connaît pas nos documents et nos documents ne quittent pas l’ordinateur.
 - **« Pourquoi n8n plutôt que Python ? »** Formulaire et webhook sans écrire de serveur ; mais moins de contrôle fin et des contraintes (formulaire et webhook dans deux workflows séparés). La comparaison A/B chiffrée sera dans le rapport.
-- **« Que se passe-t-il si n8n redémarre ? »** La mémoire intégrée (Simple Vector Store) se vide : il faut réindexer (plusieurs minutes pour les 29 documents). C’est la solution de repli prévue dans la proposition ; ChromaDB serait persistante et partagée avec la version A.
+- **« Que se passe-t-il si n8n redémarre ? »** La mémoire intégrée (Simple Vector Store) se vide : il faut réindexer (environ 2 minutes pour les 29 documents, lancées par `preparer-demo.ps1` grâce au webhook du workflow d’indexation). C’est la solution de repli prévue dans la proposition ; ChromaDB serait persistante et partagée avec la version A.
 - **« Le modèle peut-il quand même se tromper ? »** Oui : 4 ou 5 erreurs sur 20. Le plus souvent, il choisit la mauvaise information dans un bon passage (03, 06, 16). Une fois (13), le bon document n’est pas retrouvé et il invente. Il n’a rien inventé sur les 5 questions sans réponse.
-- **« Qu’est-ce que vos essais ne prouvent pas ? »** 25 questions, c’est peu (une question = 5 points de pourcentage) ; trois conditions ont changé entre les deux séries d’essais ; la mémoire utilisée n’a pas été mesurée ; un modèle plus gros n’a pas encore été comparé.
+- **« Qu’est-ce que vos essais ne prouvent pas ? »** 25 questions, c’est peu (une question = 5 points de pourcentage) ; trois conditions ont changé entre les deux séries d’essais ; la mémoire a été mesurée une seule fois, après les essais (3,8 Go) ; la version B n’a pas été essayée avec un modèle plus gros (la version A l’a fait avec `qwen2.5:7b`).
 
 ## Remarque : apostrophes
 
@@ -79,7 +81,7 @@ Les questions du jeu utilisent l’apostrophe typographique (’). En tapant une
 
 ## Plan B
 
-- Si n8n ou Ollama ne répond pas : relancer `.\n8n\preparer-demo.ps1`.
+- Si n8n ou Ollama ne répond pas : relancer `powershell -ExecutionPolicy Bypass -File .\n8n\preparer-demo.ps1`.
 - Si rien ne fonctionne : montrer les captures de `resultats/version-b/captures/` et les résultats enregistrés de `resultats/version-b/`, en **annonçant que ce sont des résultats enregistrés** (exigé par l’énoncé).
 
 Pas de vidéo de secours : décision du 2026-12-06, elle n’est pas exigée par l’énoncé et les preuves locales ci-dessus suffisent.
