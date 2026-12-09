@@ -105,7 +105,7 @@ Les résultats attendus ont été fixés dans la proposition, avant les essais, 
 | Attendu | « Information introuvable », sans inventer, pour **5 / 5** |
 | Obtenu | Version A : `llama3.2:3b` **4 / 5** (invente à la question 23), `qwen2.5:7b` **5 / 5** ; version B : **5 / 5** aux trois répétitions |
 | Preuves | A : captures `q21-absence.png`, `q24-absence.png` et CSV ; B : JSON des répétitions et [`5-reponse-question-21.png`](resultats/version-b/captures/5-reponse-question-21.png) (« Information introuvable dans les documents. », aucune source, 7,1 s) ; la capture `3-reponse-question-24-variante.jpg` montre une limite (apostrophe droite : formulation différente, sans invention) |
-| Interprétation | Le refus de répondre est fiable dans la version B et avec `qwen2.5:7b`. Limite : ce test ne couvre pas le cas où la réponse existe mais où le bon document n’est pas retrouvé (question 13, test 1) : le modèle a alors inventé une réponse dans les deux versions. |
+| Interprétation | Le refus de répondre est fiable dans la version B et avec `qwen2.5:7b`. Limite : ce test ne couvre pas le cas où la réponse existe mais où le bon document n’est pas retrouvé (question 13, test 1) : `llama3.2:3b` a alors inventé une réponse dans les deux versions. |
 
 ### Test 3 — Questions reformulées, temps et mémoire (5 questions)
 

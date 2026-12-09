@@ -260,6 +260,12 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Résultat :** le guide et les tarifs de Vectorize indiquent des limites pour le forfait gratuit. Une page générale de Workers donne toutefois une indication contradictoire sur l’accès au service. L’estimation ne comprend pas les autres services et aucun essai Cloudflare n’a été effectué.
 - **Aide utilisée :** Codex m’a aidée à trouver les pages et à vérifier le calcul.
 
+### 2026-12-08 — Partie de Catherine dans le rapport (Catherine)
+- **Travail réalisé :** j’ai résumé les comparaisons avec BM25 et Cloudflare et ajouté ma contribution au rapport.
+- **Vérification :** j’ai repris les résultats des tableaux et indiqué les limites des comparaisons. Cloudflare n’a pas été testé.
+- **Aide utilisée :** Codex m’a aidée à préparer le texte à partir des documents du projet.
+- **Suite :** faire relire ma partie ; les autres membres complèteront leurs sections et nous discuterons de la recommandation en équipe.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.
