@@ -94,7 +94,7 @@ Constats tirés du [journal](journal.md) et des deux installations.
 | Ajouter des documents | Copier les fichiers puis relancer `indexer.py` | Copier les fichiers puis appeler le webhook d’indexation (ou `preparer-demo.ps1`) |
 | Après un redémarrage | Collection **conservée** (ChromaDB persistant) | Magasin **vidé** : il faut réindexer (122 s pour les 29 documents) |
 | Contrôle des réglages | Total (k, prompt, modèle en paramètre) | Par l’interface ; certains réglages sont dans les nœuds |
-| Difficultés rencontrées | Aucune notée dans le journal ; le serveur ChromaDB doit rester ouvert dans une fenêtre à part | Formulaire et webhook impossibles dans le même workflow (n8n 3.4.2) ; navigateur intégré bloquant le formulaire ; accès à Ollama depuis le conteneur (`host.docker.internal`) ; ordinateur bloqué en installant tout en même temps |
+| Difficultés rencontrées | Conflits entre plusieurs versions de Python installées sur le poste ; un écran bleu (BSOD) pendant un des tests avec les modèles, lié à un problème de mémoire vive du poste ; le serveur ChromaDB doit rester ouvert dans une fenêtre à part | Formulaire et webhook impossibles dans le même workflow (n8n 3.4.2) ; navigateur intégré bloquant le formulaire ; accès à Ollama depuis le conteneur (`host.docker.internal`) ; ordinateur bloqué en installant tout en même temps |
 | Partage de la base | Une collection ChromaDB peut servir à d’autres outils | Magasin propre à n8n ; brancher le nœud ChromaDB de n8n sur la collection de la version A **n’a pas été testé** |
 
 ## Conclusion provisoire

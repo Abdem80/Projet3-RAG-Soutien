@@ -16,6 +16,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Recherche BM25 sur les 25 questions | Catherine | Fait (2026-12-03, PR n° 4) |
 | Version B (n8n, formulaire, webhook) | Abdoulaye | Fait : 29 documents (388 passages), 3 répétitions (PR n° 8) ; Simple Vector Store (solution de repli), nœud ChromaDB de n8n non testé |
 | Démo de la version B | Abdoulaye | Scénario et script prêts ; répétition complète le 2026-12-08 (indexation 122 s, mémoire 3,8 Go) ; pas de vidéo de secours |
+| Démo de la version A | Sèdrick | Scénario écrit (`demo-version-a.md`), à répéter sur le poste |
 | Version A (script Python, Ollama, ChromaDB) | Sèdrick | Fait (PR n° 10, fusionnée le 2026-12-08) ; collection `corpus_etudes` sur le poste de Sèdrick |
 | Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | Fait (`resultats/version-a/bilan-version-a.md`, PR n° 10) |
 | Script de tests commun aux versions A et B | Catherine | Fait pour la version B (`tester_assistant.py`, PR n° 6) ; la version A a son propre script (`tester_version_a.py`) |
@@ -273,8 +274,15 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Pourquoi :** tenir dans les 10 minutes de la démo d’équipe avec un seul échec réel.
 - **Aide d’un agent IA :** Claude Code a reporté les décisions dans le rapport, `demo.md` et ce journal, et proposé la justification de la mémoire minimale.
 
+### 2026-12-09 — Scénario de démo de la version A et vérification de la comparaison A / B (Sèdrick)
+- **Travail réalisé :** écriture de `demo-version-a.md` (préparation, déroulement de 3 à 4 minutes, résultats, questions possibles, plan B avec les captures de `resultats/version-a/captures/`) ; vérification des chiffres de la version A dans `comparaison-a-b.md` (9/9/9, 4/4/4, 3/3/3, temps de 0,59 à 0,85 s, questions ratées) avec les CSV `llama-1.csv` à `llama-3.csv`.
+- **Problèmes rencontrés pendant la version A :** conflits entre plusieurs versions de Python installées sur le poste ; un écran bleu (BSOD) pendant un des tests avec les modèles, lié à un problème de mémoire vive du poste. Ajoutés à `comparaison-a-b.md` (ils n’y figuraient pas).
+- **Décision :** l’essai complémentaire de la version A avec k = 4 sera fait s’il reste du temps ; il sera présenté comme un essai fait après les résultats, pas comme le résultat officiel, et ne change pas le bilan du 2026-12-08.
+- **À faire :** répéter la démo sur le poste (serveur ChromaDB, modèles chargés) ; ouvrir la pull request de la branche `version-a`.
+- **Aide d’un agent IA :** Claude Code a rédigé le scénario et recoupé les chiffres avec les CSV ; les réponses sur le poste (Python, mémoire, carte graphique) viennent de Sèdrick.
+
 ## Contributions par membre
 
-- **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.
+- **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main` ; version A : installation (Ollama, ChromaDB, Python), scripts `indexer.py`, `repondre.py` et `tester_version_a.py`, tests 1 à 3 avec `llama3.2:3b` et `qwen2.5:7b` (3 répétitions chacun), correction des réponses, comparaison des deux modèles (`resultats/version-a/bilan-version-a.md`), seuil de temps du test 3, vérification des chiffres de la version A dans la comparaison A / B, scénario de démo (`demo-version-a.md`).
 - **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès ; version B : installation du poste d’essai (limite de Docker, Ollama, `bge-m3`, `llama3.2:3b`, n8n), workflows d’indexation, de formulaire et de webhook, essais sur les 25 questions (3 répétitions sur 4 puis sur 29 documents), mesures de temps et de mémoire, préparation et répétition de la démo ; relecture de la version A et comparaison A / B.
 - **Catherine Guilene Ngo Ebga :** révision de la proposition ; préparation du corpus, des questions et du script de conversion ; recherche BM25 et essais sur les 25 questions.
