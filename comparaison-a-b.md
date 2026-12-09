@@ -1,6 +1,6 @@
 # Comparaison de la version A (Python) et de la version B (n8n)
 
-**Date : 9 décembre 2026** — rédigée par Abdoulaye (section prévue dans la proposition).
+**Date : 8 décembre 2026** — rédigée par Abdoulaye (section prévue dans la proposition).
 
 On compare les deux façons d’intégrer le même assistant : un script Python (version A, Sèdrick) et un workflow n8n (version B, Abdoulaye). La comparaison porte sur le modèle commun aux deux versions, `llama3.2:3b`, avec les 25 mêmes questions et les 29 mêmes documents.
 
@@ -76,9 +76,11 @@ Pour trancher, il faudrait relancer la version A avec k = 4 (option `--k` de `re
 | Temps moyen par question | 0,59 à 0,85 s | 7,7 s (rép. 1) ; 3,6 à 5,0 s (rép. 2 et 3) |
 | Temps maximal | 4,3 s (chargement du modèle) | 12,0 s |
 | Seuil du test 3 (30 s) | Respecté | Respecté |
-| Mémoire | 2,6 Go (`llama3.2:3b`) + 689 Mo (`bge-m3`), sur la carte graphique | **Non mesurée** |
+| Mémoire (`ollama ps`) | 2,6 Go (`llama3.2:3b`) + 689 Mo (`bge-m3`), sur la carte graphique | 2,6 Go (`llama3.2:3b`) + 1,2 Go (`bge-m3`) = 3,8 Go, sur le processeur (mesuré le 2026-12-09) |
 
 Les temps **ne sont pas comparables** : la version A tourne sur une carte graphique, la version B sur le processeur. L’écart (environ 10 fois) mesure surtout la différence de matériel, pas celle entre Python et n8n. Pour comparer, il faudrait lancer les deux versions sur le même poste.
+
+La mémoire du modèle de génération est la même dans les deux versions (2,6 Go pour `llama3.2:3b`) : elle dépend du modèle, pas de l’outil. Seul `bge-m3` diffère (689 Mo sur la carte graphique, 1,2 Go sur le processeur). Avec 3,8 Go pour les deux modèles, la version B tient sur un ordinateur d’étudiant de 16 Go, sans carte graphique.
 
 ## Mise en place et utilisation
 
@@ -90,7 +92,7 @@ Constats tirés du [journal](journal.md) et des deux installations.
 | Code à écrire | Trois scripts courts (environ 180 lignes) | Aucun script pour l’assistant ; un petit bloc de code pour mettre en forme la réponse |
 | Interface pour l’étudiant | Terminal | **Formulaire web** prêt à l’emploi, plus un webhook pour les tests |
 | Ajouter des documents | Copier les fichiers puis relancer `indexer.py` | Copier les fichiers puis appeler le webhook d’indexation (ou `preparer-demo.ps1`) |
-| Après un redémarrage | Collection **conservée** (ChromaDB persistant) | Magasin **vidé** : il faut réindexer (plusieurs minutes pour 29 documents) |
+| Après un redémarrage | Collection **conservée** (ChromaDB persistant) | Magasin **vidé** : il faut réindexer (122 s pour les 29 documents) |
 | Contrôle des réglages | Total (k, prompt, modèle en paramètre) | Par l’interface ; certains réglages sont dans les nœuds |
 | Difficultés rencontrées | Conflits entre plusieurs versions de Python installées sur le poste ; un écran bleu (BSOD) pendant un des tests avec les modèles, lié à un problème de mémoire vive du poste ; le serveur ChromaDB doit rester ouvert dans une fenêtre à part | Formulaire et webhook impossibles dans le même workflow (n8n 3.4.2) ; navigateur intégré bloquant le formulaire ; accès à Ollama depuis le conteneur (`host.docker.internal`) ; ordinateur bloqué en installant tout en même temps |
 | Partage de la base | Une collection ChromaDB peut servir à d’autres outils | Magasin propre à n8n ; brancher le nœud ChromaDB de n8n sur la collection de la version A **n’a pas été testé** |
@@ -106,5 +108,5 @@ Constats tirés du [journal](journal.md) et des deux installations.
 - 25 questions seulement : une question vaut 5 points de pourcentage sur les 20 questions avec réponse.
 - Quatre conditions diffèrent en plus de l’outil : nombre de passages, prompt, découpage, matériel.
 - Les critères de source ne sont pas les mêmes (document retrouvé dans A, source écrite par le modèle dans B).
-- La mémoire de la version B et le temps d’indexation des 29 documents n’ont pas été mesurés.
+- La mémoire de la version B a été mesurée une seule fois (répétition de la démo du 2026-12-09) et non pendant les trois répétitions ; le temps d’indexation de la version A n’est pas connu.
 - Il faut encore confirmer que les deux postes ont exactement la même copie des 29 documents.

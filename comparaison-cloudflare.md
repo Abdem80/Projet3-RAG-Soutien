@@ -1,6 +1,6 @@
 # Comparaison : notre RAG locale et Cloudflare
 
-**Date de consultation : 7 décembre 2026**
+**Dates de consultation : 7 et 8 décembre 2026**
 
 Dans notre projet, nous voulons aider un étudiant à retrouver des informations dans ses documents. Nous utilisons une RAG locale et nous la comparons ici à une solution hébergée avec Cloudflare Workers AI et Vectorize.
 
@@ -26,9 +26,19 @@ Avec Cloudflare, on peut utiliser **Workers AI** pour les modèles et **Vectoriz
 
 ## Point à vérifier sur le prix de Vectorize
 
-Les pages officielles ne donnent pas une information entièrement cohérente. La page de tarifs de Vectorize présente une allocation pour le forfait gratuit et indique qu’il permet de faire des essais. La page générale des tarifs Workers indique de son côté que Vectorize est seulement offert avec le forfait payant, tout en affichant aussi une colonne pour le forfait gratuit. Nous ne pouvons donc pas confirmer le coût ou les conditions d’accès exactes pour notre projet sans vérifier dans un compte Cloudflare ou auprès de Cloudflare.
+J’ai consulté à nouveau la documentation officielle. Le guide de démarrage de Vectorize indique que le service est accessible avec **Workers Free ou Workers Paid**. La page de tarifs de Vectorize présente les limites suivantes pour le forfait gratuit :
 
-Sources : [tarifs Vectorize](https://developers.cloudflare.com/vectorize/platform/pricing/) et [tarifs Workers](https://developers.cloudflare.com/workers/platform/pricing/).
+- 100 index par compte ;
+- 5 millions de dimensions de vecteurs stockées ;
+- 30 millions de dimensions de vecteurs interrogées par mois.
+
+Les dimensions sont les nombres qui composent les vecteurs utilisés pour rechercher les passages. Par exemple, si nous avions 378 passages représentés chacun par un vecteur de 1 024 dimensions, cela ferait **387 072 dimensions stockées**, donc moins que la limite gratuite indiquée. C’est seulement une estimation : nous n’avons pas créé d’index Cloudflare et le total pourrait changer selon le modèle et les documents utilisés.
+
+Pour 25 recherches avec ces mêmes hypothèses, l’exemple de calcul de Cloudflare donne **412 672 dimensions interrogées** : on additionne les 378 vecteurs insérés et les 25 vecteurs de recherche, puis on multiplie par 1 024. Cela reste sous la limite mensuelle indiquée. Cette estimation concerne seulement Vectorize ; elle ne comprend pas Workers AI ni les autres services.
+
+Il reste une contradiction : la page générale des tarifs Workers dit que Vectorize est seulement offert avec le forfait payant, tout en affichant une colonne pour le forfait gratuit. Le guide et la page de tarifs propres à Vectorize indiquent tous les deux que le forfait gratuit permet de l’utiliser pour des essais. **Notre conclusion documentaire** est donc qu’un petit essai semble pouvoir entrer dans les limites gratuites annoncées, mais nous ne pouvons pas garantir l’accès ni un coût total de 0 $ sans vérifier les conditions dans un compte Cloudflare.
+
+Sources : [introduction à Vectorize](https://developers.cloudflare.com/vectorize/get-started/intro/), [tarifs Vectorize](https://developers.cloudflare.com/vectorize/platform/pricing/) et [tarifs Workers](https://developers.cloudflare.com/workers/platform/pricing/).
 
 ## Ce que nous retenons
 
