@@ -16,7 +16,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Recherche BM25 sur les 25 questions | Catherine | Fait (2026-12-03, PR n° 4) |
 | Version B (n8n, formulaire, webhook) | Abdoulaye | Fait : 29 documents (388 passages), 3 répétitions (PR n° 8) ; Simple Vector Store (solution de repli), nœud ChromaDB de n8n non testé |
 | Démo de la version B | Abdoulaye | Scénario et script prêts ; répétition complète le 2026-12-08 (indexation 122 s, mémoire 3,8 Go) ; pas de vidéo de secours |
-| Démo de la version A | Sèdrick | Scénario écrit (`demo-version-a.md`) et répété sur le poste |
+| Démo de la version A | Sèdrick | Scénario écrit (`demo-version-a.md`) et répété sur le poste (2026-12-08) |
 | Version A (script Python, Ollama, ChromaDB) | Sèdrick | Fait (PR n° 10, fusionnée le 2026-12-08) ; collection `corpus_etudes` sur le poste de Sèdrick |
 | Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | Fait (`resultats/version-a/bilan-version-a.md`, PR n° 10) |
 | Script de tests commun aux versions A et B | Catherine | Fait pour la version B (`tester_assistant.py`, PR n° 6) ; la version A a son propre script (`tester_version_a.py`) |
