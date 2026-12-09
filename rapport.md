@@ -3,7 +3,7 @@
 **Équipe :** Abdoulaye Dembele, Catherine Guilene Ngo Ebga, Sèdrick Zahn
 **Dépôt :** [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien) — version corrigée : tag `projet3-final`
 
-> **Brouillon (à retirer avant la remise).** Les passages marqués **[À compléter : …]** sont à écrire par la personne indiquée. La recommandation (section 7) est une **proposition à discuter en équipe** : chacun devra pouvoir la défendre seul à l’entretien.
+> **Brouillon (à retirer avant la remise).** Les passages marqués **[À compléter : …]** sont à écrire par la personne indiquée. La recommandation (section 7) a été décidée en équipe : chacun devra pouvoir la défendre seul à l’entretien.
 
 ## 1. Besoin et résumé
 
@@ -13,7 +13,7 @@ Un étudiant en Techniques de l’informatique accumule des notes de cours, des 
 
 **Résultat attendu (fixé dans la proposition) :** au moins 16 bonnes réponses citées sur 20 questions avec réponse, et 5 refus sur 5 questions sans réponse.
 
-**Résumé des résultats :** avec 29 documents et 25 questions répétées trois fois, la version B (n8n) obtient 15 à 16 / 20 et ne s’est jamais trompée sur les questions sans réponse (15 sur 15) ; la version A (Python) obtient 12 / 20 avec `llama3.2:3b` et 13 / 20 avec `qwen2.5:7b`. Le bon document est retrouvé pour 19 questions sur 20 dans les deux versions. Recommandation proposée : **adoption sous conditions** (section 7).
+**Résumé des résultats :** avec 29 documents et 25 questions répétées trois fois, la version B (n8n) obtient 15 à 16 / 20 et ne s’est jamais trompée sur les questions sans réponse (15 sur 15) ; la version A (Python) obtient 12 / 20 avec `llama3.2:3b` et 13 / 20 avec `qwen2.5:7b`. Le bon document est retrouvé pour 19 questions sur 20 dans les deux versions. Recommandation : **adoption sous conditions**, avec `bge-m3` et `llama3.2:3b` sur un poste d’au moins 16 Go de mémoire (section 7).
 
 ## 2. Veille
 
@@ -146,9 +146,11 @@ Les résultats attendus ont été fixés dans la proposition, avant les essais, 
 
 **Cloudflare — Catherine :** notre solution locale garde les documents sur l’ordinateur, mais elle demande d’installer les outils et d’avoir assez de ressources. Cloudflare permet d’utiliser des services en ligne, mais les données envoyées sont traitées par Cloudflare. Il existe des limites gratuites annoncées, mais les pages officielles ne sont pas entièrement cohérentes sur l’accès à Vectorize. Nous n’avons pas testé Cloudflare : cette comparaison vient seulement de sa documentation.
 
-## 7. Recommandation (proposition à discuter en équipe)
+## 7. Recommandation
 
-**Avis proposé : adoption sous conditions** d’une RAG locale comme assistant d’études, pour un étudiant qui veut interroger ses propres documents.
+Décidée en équipe le 2026-12-08.
+
+**Avis : adoption sous conditions** d’une RAG locale comme assistant d’études, pour un étudiant qui veut interroger ses propres documents.
 
 **Avantages observés :**
 - Elle retrouve le bon document pour 19 questions sur 20, y compris quand la question est reformulée.
@@ -162,10 +164,10 @@ Les résultats attendus ont été fixés dans la proposition, avant les essais, 
 
 **Conditions d’adoption :**
 1. **Toujours vérifier la source citée** avant d’utiliser une réponse pour un travail noté.
-2. Un poste avec au moins [À décider : 8 ou 16] Go de mémoire ; une carte graphique accélère beaucoup les réponses mais n’est pas nécessaire.
+2. Un poste avec **au moins 16 Go de mémoire vive** ; une carte graphique accélère beaucoup les réponses mais n’est pas nécessaire. Estimation pour la version B : 3,8 Go pour les deux modèles, jusqu’à 6 Go réservés à Docker (dont 2 Go pour n8n), plus Windows et un navigateur ouverts pendant l’utilisation. Avec 8 Go, il resterait trop peu de marge. Cette estimation n’a pas été vérifiée sur un poste de 16 Go (le poste d’essai de la version B en a 32).
 3. Garder un prompt strict, la température 0 et au moins 4 passages.
 4. Choisir l’intégration selon l’étudiant : **n8n** pour un formulaire sans programmer ; **Python et ChromaDB** pour garder la base après un redémarrage et régler finement l’assistant.
-5. [À décider : modèle recommandé — `llama3.2:3b` (léger) ou `qwen2.5:7b` (meilleur refus dans la version A, mais non testé dans la version B).]
+5. **Modèles recommandés : ceux de la configuration qui a obtenu les meilleurs résultats, la version B** : `bge-m3` pour la recherche et `llama3.2:3b` pour la réponse. Raisons : 15 à 16 / 20 et 5 / 5 sur l’information absente avec cette configuration ; le plus léger des deux modèles de génération (2,6 Go contre 4,8 Go pour `qwen2.5:7b`). Réserve : dans la version A, `qwen2.5:7b` refuse mieux (5 / 5 contre 4 / 5) ; il n’a pas été essayé dans la version B. Un étudiant qui dispose de plus de mémoire pourrait l’essayer dans les mêmes conditions.
 
 **Pistes d’amélioration non testées :** recherche hybride (BM25 + embeddings), puisque BM25 retrouve le document de la question 13 ; vérification automatique que la source citée fait partie des passages retrouvés.
 
