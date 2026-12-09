@@ -26,6 +26,11 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `n8n/preparer-demo.ps1` | Préparation de la version B avant la démo (n8n, Ollama, indexation, réchauffement) |
 | `n8n/demo.md` | Scénario de la démo de la version B |
 | `resultats/version-b/` | Résultats des essais de la version B |
+| `indexer.py` | Version A : indexation du corpus dans ChromaDB (collection `corpus_etudes`) |
+| `repondre.py` | Version A : réponse à une question avec les sources |
+| `tester_version_a.py` | Version A : envoi des 25 questions et production d’un tableau à corriger |
+| `requirements-version-a.txt` | Dépendances Python de la version A |
+| `resultats/version-a/` | Résultats, bilan et captures de la version A |
 | `tests/test_conversion.py` | Test de la conversion PowerPoint et des relances |
 | `recherche_bm25.py` | Recherche locale par mots-clés avec BM25 |
 | `essais_bm25.py` | Exécution des 25 questions et production des tableaux locaux |
@@ -47,18 +52,54 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 
 | Logiciel / modèle | Version |
 |---|---|
-| Ollama | 0.40.19 (poste d’Abdoulaye, installé le 2026-12-02) |
+| Ollama | 0.40.19 (poste d’Abdoulaye, installé le 2026-12-02) ; 0.40.21 (poste de Sèdrick, version A) |
 | Docker Desktop (moteur) | 29.9.3 (poste d’Abdoulaye) |
-| ChromaDB | [à compléter] |
+| ChromaDB | 1.5.9 (poste de Sèdrick, version A) |
+| Bibliothèque Python `ollama` | 0.6.5 (poste de Sèdrick, version A) |
 | n8n | 3.4.2 (image `docker.n8n.io/n8nio/n8n:3.4.2`, poste d’Abdoulaye) |
-| Python | [à compléter] |
+| Python | 3.14.3 (poste de Sèdrick, version A) |
 | `bge-m3` | `790764642607` (1,2 Go) |
 | `llama3.2:3b` | `a80c4f17acd5` (2,0 Go) |
-| `qwen2.5:7b` | [à compléter] |
+| `qwen2.5:7b` | `845dbda0ea48` (4,7 Go) |
 
 ## Installation
 
-[Version A et ChromaDB : à compléter par Sèdrick.]
+### Version A — poste d’essai de Sèdrick
+
+Poste : Windows 11 ; Ollama utilise la carte graphique (`ollama ps` : 100 % GPU), contrairement au poste d’Abdoulaye (processeur). Les temps de réponse des deux versions ne sont donc pas directement comparables.
+
+1. Installer Ollama (ollama.com/download), puis `ollama pull bge-m3`, `ollama pull llama3.2:3b`, `ollama pull qwen2.5:7b` et vérifier avec `ollama list`.
+2. Créer l’environnement Python et installer les dépendances :
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements-version-a.txt
+```
+
+3. Lancer ChromaDB en serveur (laisser la fenêtre ouverte) :
+
+```powershell
+chroma run --path ./chroma_data --port 8000
+```
+
+4. Placer les 29 textes dans `corpus/texte/` (dossier local, non publié), puis indexer dans la collection `corpus_etudes` (passages de 1 000 caractères, chevauchement de 200, embeddings `bge-m3`) :
+
+```powershell
+python indexer.py corpus/texte
+```
+
+5. Poser une question (3 passages consultés, température 0) :
+
+```powershell
+python repondre.py "Quel volume a été utilisé pour conserver les notes de l’API Docker ?" --modele llama3.2:3b
+```
+
+6. Tester les 25 questions et enregistrer un tableau à corriger :
+
+```powershell
+python tester_version_a.py resultats/version-a/llama-1.csv --modele llama3.2:3b
+```
 
 ### Version B — poste d’essai d’Abdoulaye
 
@@ -148,6 +189,12 @@ Invoke-RestMethod http://localhost:5678/webhook/indexer-corpus
 Essai préliminaire (une exécution, 4 rapports indexés) : 12/15 au test 1, 5/5 au test 2, 3/5 au test 3, environ 7,5 s par réponse. Détail et analyse : [`resultats/version-b/essai-preliminaire-2026-12-04.md`](resultats/version-b/essai-preliminaire-2026-12-04.md).
 
 Trois répétitions (mêmes paramètres) : résultats identiques à chaque fois (15/20, écart nul), temps moyen 6,7 s. Détail : [`resultats/version-b/repetitions-2026-12-04.md`](resultats/version-b/repetitions-2026-12-04.md).
+
+**Collection ChromaDB commune.** La collection `corpus_etudes` est stockée dans `chroma_data/` (local, non publié) : le dépôt contient le script, pas les données. Pour s’y brancher, chaque poste lance son propre serveur ChromaDB et exécute `python indexer.py corpus/texte` (il faut Ollama avec `bge-m3` et les 29 textes). Caractéristiques : distance cosinus ; identifiant `<document>#<passage>` ; métadonnées `document` et `passage` ; texte du passage dans le champ document ; vecteurs `bge-m3` (1 024 dimensions). Le serveur écoute sur `localhost:8000` seulement ; depuis un conteneur Docker, il faudrait le lancer avec `--host 0.0.0.0`. La compatibilité avec le nœud ChromaDB de n8n n’a pas été testée.
+
+### Résultats de la version A
+
+Trois répétitions par modèle (29 documents, 3 passages, température 0). `llama3.2:3b` : test 1 9/15, test 2 4/5, test 3 3/5. `qwen2.5:7b` : test 1 10/15, test 2 5/5, test 3 3/5 (calcul strict). Temps moyen sous 1,5 s par question, seuil de 30 s respecté ; mémoire 2,6 Go et 4,8 Go. Détail et limites : [`resultats/version-a/bilan-version-a.md`](resultats/version-a/bilan-version-a.md).
 
 ### Conversion des documents
 

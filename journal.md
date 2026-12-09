@@ -16,8 +16,8 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Recherche BM25 sur les 25 questions | Catherine | Fait (2026-12-03, PR n° 4) |
 | Version B (n8n, formulaire, webhook) | Abdoulaye | Fonctionnelle, dans `main` (PR n° 3) ; 3 répétitions sur 4 documents ; à faire : 29 documents et ChromaDB |
 | Démo de la version B | Abdoulaye | Scénario et script prêts, démo refaite à la main le 2026-12-06 ; pas de vidéo de secours (captures et résultats enregistrés comme preuves locales) |
-| Version A (script Python, Ollama, ChromaDB) | Sèdrick | À faire (aucun fichier dans le dépôt au 2026-12-06) |
-| Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | À faire (dépend de la version A) |
+| Version A (script Python, Ollama, ChromaDB) | Sèdrick | Faite le 2026-12-08 (branche `version-a`, PR à ouvrir) ; collection `corpus_etudes` sur le poste de Sèdrick |
+| Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | Rédigée le 2026-12-08 (`resultats/version-a/bilan-version-a.md`, PR à ouvrir) |
 | Script de tests commun aux versions A et B | Catherine | À faire (la version B a son propre script, `n8n/tester-webhook.ps1`) |
 | Comparaison documentaire avec Cloudflare | Catherine | À faire |
 | Comparaisons A / B et RAG / BM25, rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | À faire |
@@ -179,6 +179,24 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Décision :** pas de vidéo de secours (non exigée par l’énoncé) ; les captures, les résultats JSON et `preparer-demo.ps1` servent de preuves locales.
 - **Aide d’un agent IA :** Claude Code a expliqué chaque étape et les résultats attendus ; les commandes et les tests ont été exécutés et corrigés par Abdoulaye.
 
+### 2026-12-08 — Installation et premiers scripts de la version A (Sèdrick)
+- **Travail réalisé :** installation d’Ollama (0.40.21), des trois modèles, de Python 3.14.3 et de ChromaDB 1.5.9 ; scripts `indexer.py` (29 documents, 378 passages de 1 000 caractères avec 200 de chevauchement, collection `corpus_etudes`), `repondre.py` (3 passages, température 0, sources affichées) et `tester_version_a.py` (25 questions, tableau CSV).
+- **Essais :** une question normale (question 03 : bon document source, mais le modèle écrit `notes-api_notes-data` au lieu de `notes-data`) et une question sans réponse (« Information introuvable »). Ce ne sont pas encore les tests officiels.
+- **Remarque :** Ollama utilise la carte graphique sur ce poste ; les temps ne seront pas directement comparables à ceux de la version B.
+- **Aide d’un agent IA :** Claude Code a aidé à écrire les scripts ; les essais ci-dessus ont été vérifiés avec les passages retournés.
+- **Suite :** tests 1 à 3 avec `llama3.2:3b` puis `qwen2.5:7b` (3 répétitions chacun).
+
+### 2026-12-08 — Seuil de temps du test 3 (Sèdrick)
+- **Décision :** avant de lancer les tests de la version A, le temps de réponse maximal accepté pour le test 3 est fixé à **30 secondes par question**, pour `llama3.2:3b` comme pour `qwen2.5:7b`.
+- **Pourquoi :** le seuil est choisi avant d’avoir vu les résultats, pour ne pas l’ajuster ensuite. Il sera comparé au temps mesuré pour chaque question reformulée.
+
+### 2026-12-08 — Tests 1 à 3 de la version A (Sèdrick)
+- **Travail réalisé :** les 25 questions posées 3 fois avec `llama3.2:3b` puis 3 fois avec `qwen2.5:7b` (29 documents, 3 passages, température 0). Aucune erreur d’exécution.
+- **Résultats (calcul strict) :** `llama3.2:3b` 9/15, 4/5 et 3/5 ; `qwen2.5:7b` 10/15, 5/5 et 3/5. Résultats identiques d’une répétition à l’autre (une seule réponse change, question 16 de `llama3.2:3b`). Aucun modèle n’atteint le seuil du test 1 (≥ 12/15).
+- **Temps et mémoire :** temps moyen entre 0,6 et 1,4 s par question (maximum 15,8 s au chargement de `qwen2.5:7b`), seuil de 30 s respecté ; 2,6 Go (`llama3.2:3b`) et 4,8 Go (`qwen2.5:7b`), sur la carte graphique.
+- **Problèmes :** le modèle répond « introuvable » alors que le bon rapport est dans les passages (questions 04, 07, 18) ; `llama3.2:3b` invente une réponse à la question 23.
+- **Aide d’un agent IA :** Claude Code a préparé le tableau des réponses et un premier jugement de correction. Vérifié par Sèdrick.
+- **Détail :** `resultats/version-a/bilan-version-a.md`.
 ### 2026-12-07 — Préparation du script de tests (Catherine)
 - **Travail réalisé :** préparation d’un script qui envoie les 25 questions au webhook de la version n8n et crée un tableau local avec les réponses, les sources et les temps.
 - **Vérification :** j’ai essayé le script avec un faux webhook qui renvoie des réponses simulées aux 25 questions. J’ai aussi vérifié ce qui se passe en cas d’erreur de connexion et quand le fichier de résultats existe déjà. Le script n’a pas encore été essayé avec la vraie version n8n.
