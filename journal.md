@@ -23,7 +23,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Comparaison documentaire avec Cloudflare | Catherine | Fait (`comparaison-cloudflare.md`, PR n° 7) |
 | Comparaison RAG / BM25 | Catherine | Fait (`comparaison-bm25-n8n.md`, PR n° 9 et 13) |
 | Comparaison A / B | Abdoulaye | Fait (`comparaison-a-b.md`, PR n° 12) |
-| Rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | À faire |
+| Rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | Rapport complété et `remise.md` créé (2026-12-09) ; tag `projet3-final` à poser après la relecture finale |
 | Veille (releases Ollama, Chroma, n8n) | Abdoulaye | En cours (versions d’Ollama et de n8n notées) |
 
 ## Entrées
@@ -273,6 +273,12 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Décision :** l’essai complémentaire de la version A avec k = 4 sera fait s’il reste du temps ; il sera présenté comme un essai fait après les résultats, pas comme le résultat officiel, et ne change pas le bilan du 2026-12-08.
 - **À faire :** répéter la démo sur le poste (serveur ChromaDB, modèles chargés) ; ouvrir la pull request de la branche `version-a`.
 - **Aide d’un agent IA :** Claude Code a rédigé le scénario et recoupé les chiffres avec les CSV ; les réponses sur le poste (Python, mémoire, carte graphique) viennent de Sèdrick.
+
+### 2026-12-09 — Rapport complété et `remise.md` (Sèdrick)
+- **Travail réalisé :** dans `rapport.md`, parties de Sèdrick remplies (veille du poste de la version A, matériel, difficultés de la version A, résumé de la comparaison des modèles, usage de Claude Code, contributions) ; bandeau « Brouillon » retiré. Création de `remise.md` (équipe, lien du dépôt, tag `projet3-final`, accès de l’enseignant). Le README mentionne le tag et liste `rapport.md` et `remise.md`.
+- **Décisions de l’équipe (recommandation) :** adoption sous conditions validée ; poste d’au moins 16 Go de mémoire ; `llama3.2:3b` par défaut et `qwen2.5:7b` si le poste a la mémoire nécessaire.
+- **Vérification :** les empreintes SHA-256 des 29 fichiers de `corpus/texte` du poste de Sèdrick sont identiques à `resultats/empreintes-corpus.sha256` : les deux postes ont la même copie du corpus. Enseignant (`Nic365`) confirmé comme collaborateur du dépôt.
+- **Aide d’un agent IA :** Claude Code a rédigé les passages et relevé le matériel du poste ; décisions et informations sur les difficultés fournies par Sèdrick.
 
 ## Contributions par membre
 

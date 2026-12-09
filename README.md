@@ -6,10 +6,14 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 
 > Les documents du corpus restent en local (dossier `corpus/`, exclu par le `.gitignore`). Le dépôt contient seulement leur liste, le jeu de questions et les résultats.
 
+**Version finale :** le travail à corriger est identifié par le tag Git `projet3-final`. Le rapport est dans [`rapport.md`](rapport.md).
+
 ## Contenu du dépôt
 
 | Fichier | Rôle |
 |---|---|
+| `rapport.md` | Rapport final : veille, choix technique, environnement, tests, comparaisons, recommandation, contributions |
+| `remise.md` | Fichier de remise déposé dans Léa (équipe et lien du dépôt) |
 | `proposition.md` | Proposition de l’équipe |
 | `proposition-modele.md` | Modèle fourni par l’enseignant |
 | `projet3.pdf` | Énoncé du projet |
