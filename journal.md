@@ -267,6 +267,13 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Aide utilisée :** Codex m’a aidée à préparer le texte à partir des documents du projet.
 - **Suite :** faire relire ma partie ; les autres membres complèteront leurs sections et nous discuterons de la recommandation en équipe.
 
+### 2026-12-08 — Recommandation et démo : décisions d’équipe
+- **Recommandation :** adoption sous conditions d’une RAG locale ; modèles recommandés : ceux de la version B, qui a obtenu les meilleurs résultats (`bge-m3` et `llama3.2:3b`) ; poste d’au moins **16 Go** de mémoire vive (estimation : 3,8 Go pour les modèles, Docker et n8n, Windows et un navigateur ; non vérifiée sur un poste de 16 Go). Inscrit dans la section 7 du rapport.
+- **Réserve notée :** `qwen2.5:7b` refuse mieux dans la version A (5 / 5) mais n’a pas été essayé dans la version B.
+- **Démo :** l’échec montré en direct est celui de la **question 07 de la version A** (refus à tort, présenté par Sèdrick). La question 13 (réponse inventée dans la version B) n’est pas montrée : elle est documentée dans le rapport et les résultats, et préparée en réponse si un enseignant la demande (`n8n/demo.md`).
+- **Pourquoi :** tenir dans les 10 minutes de la démo d’équipe avec un seul échec réel.
+- **Aide d’un agent IA :** Claude Code a reporté les décisions dans le rapport, `demo.md` et ce journal, et proposé la justification de la mémoire minimale.
+
 ### 2026-12-09 — Scénario de démo de la version A et vérification de la comparaison A / B (Sèdrick)
 - **Travail réalisé :** écriture de `demo-version-a.md` (préparation, déroulement de 3 à 4 minutes, résultats, questions possibles, plan B avec les captures de `resultats/version-a/captures/`) ; vérification des chiffres de la version A dans `comparaison-a-b.md` (9/9/9, 4/4/4, 3/3/3, temps de 0,59 à 0,85 s, questions ratées) avec les CSV `llama-1.csv` à `llama-3.csv`.
 - **Problèmes rencontrés pendant la version A :** conflits entre plusieurs versions de Python installées sur le poste ; un écran bleu (BSOD) pendant un des tests avec les modèles, lié à un problème de mémoire vive du poste. Ajoutés à `comparaison-a-b.md` (ils n’y figuraient pas).

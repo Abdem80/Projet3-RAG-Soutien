@@ -1,6 +1,6 @@
 # Démonstration — version B (n8n)
 
-Durée visée : 3 à 4 minutes (la démo d’équipe dure 10 minutes au total ; la partie 4 ou 6 peut être retirée si le temps manque).
+Durée visée : 3 minutes environ (la démo d’équipe dure 10 minutes au total ; l’échec réel est montré dans la partie de Sèdrick ; la partie 4 peut être retirée si le temps manque).
 Présentée par Abdoulaye.
 
 ## Avant la démo (10 minutes avant)
@@ -56,16 +56,21 @@ Dire : « Le rapport ne dit pas “port externe”, il dit “changé temporaire
 Attendu : « Information introuvable dans les documents. »
 Dire : « C’est le plus important pour un étudiant : une date ou une consigne inventée peut coûter des points. »
 
-### 6. Un échec réel (30 s, si l’équipe garde ce temps)
+### 6. Un échec réel : pas dans cette partie
+
+**Décision d’équipe (2026-12-08) :** l’échec montré pendant la démo est celui de la **question 07 de la version A** (refus à tort), présenté par Sèdrick (`demo-version-a.md`). La question 13 n’est pas montrée en direct : elle est documentée dans le rapport (sections 5 et 7) et dans `resultats/version-b/repetitions-2026-12-08.md`.
+
+Si un enseignant pose une question sur la question 13 :
 > Dans le laboratoire 6, quelle commande démarre le serveur depuis le dossier du projet ?
 
 Attendu dans le corrigé : `npm.cmd start`. Obtenu : une commande inventée (`./server`) avec une source invalide (« [3] »).
-Dire : « Le bon rapport n’est pas dans les 4 passages retrouvés : des notes de cours sur les serveurs lui ressemblent davantage. Le petit modèle invente alors au lieu de dire qu’il ne sait pas. C’est la limite principale de notre version. »
+Répondre : « Le bon rapport n’est pas dans les 4 passages retrouvés : des notes de cours sur les serveurs lui ressemblent davantage. Le petit modèle invente alors au lieu de dire qu’il ne sait pas. La version A échoue aussi à la recherche pour cette question : la cause est la recherche par le sens avec `bge-m3`, pas n8n. BM25, lui, retrouve ce document. »
 
 ### 7. Résultats mesurés (30 s)
 - 29 documents (388 passages), 25 questions × 3 répétitions : **11 à 12/15** questions normales, **5/5** sans réponse, **4/5** reformulations, soit **15 à 16/20** (objectif : 16/20).
 - Le bon document est en 1ʳᵉ position pour 19 questions sur 20 ; environ 8 s par réponse sur le processeur ; 3,8 Go de mémoire pour les deux modèles.
 - Détail : `resultats/version-b/repetitions-2026-12-08.md` (essai sur 4 documents : `repetitions-2026-12-04.md`).
+- Recommandation de l’équipe : **adoption sous conditions**, avec `bge-m3` et `llama3.2:3b` (la configuration de cette version), sur un poste d’au moins 16 Go de mémoire, en vérifiant toujours la source citée.
 
 ## Questions possibles et réponses
 
