@@ -109,4 +109,4 @@ Constats tirés du [journal](journal.md) et des deux installations.
 - Quatre conditions diffèrent en plus de l’outil : nombre de passages, prompt, découpage, matériel.
 - Les critères de source ne sont pas les mêmes (document retrouvé dans A, source écrite par le modèle dans B).
 - La mémoire de la version B a été mesurée une seule fois (répétition de la démo du 2026-12-08) et non pendant les trois répétitions ; le temps d’indexation de la version A n’est pas connu.
-- Il faut encore confirmer que les deux postes ont exactement la même copie des 29 documents.
+- Les deux postes ont la même copie des 29 documents : les empreintes SHA-256 du poste de la version A correspondent à [`resultats/empreintes-corpus.sha256`](resultats/empreintes-corpus.sha256) (vérifié le 2026-12-08).
