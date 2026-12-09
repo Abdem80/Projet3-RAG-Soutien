@@ -33,7 +33,6 @@ Un étudiant en Techniques de l’informatique accumule des notes de cours, des 
 | 2026-11-10 | n8n offre un nœud officiel Chroma Vector Store | Architecture avec une collection ChromaDB commune ; magasin intégré de n8n gardé comme solution de repli |
 | 2026-12-02 | Ollama 0.40.19 à l’installation ; empreintes de `bge-m3` et `llama3.2:3b` relevées ; n8n 3.4.2 | Versions notées dans le README avant les essais ; version de n8n figée dans `docker-compose.yml` |
 | 2026-12-08 | Ollama passé seul à **0.40.21** (mise à jour automatique) | Version notée avec les nouveaux résultats ; on ne peut pas attribuer les changements entre les essais du 4 et du 8 décembre à une seule cause |
-
 | 2026-12-08 | Versions du poste de la version A relevées avant ses essais : Ollama 0.40.21, Python 3.14.3, ChromaDB 1.5.9, bibliothèque `ollama` 0.6.5 | Versions notées dans le README avant les tests ; les essais finaux des versions A et B utilisent la **même version d’Ollama** (0.40.21) |
 
 ## 3. Choix technique
@@ -92,7 +91,7 @@ Les résultats attendus ont été fixés dans la proposition, avant les essais, 
 | Conditions | 29 documents, 15 questions formulées avec des mots proches du document |
 | Attendu | Bon passage dans les 3 premiers, réponse correcte et bonne source pour **au moins 12 / 15** |
 | Obtenu | Version A : `llama3.2:3b` **9 / 15**, `qwen2.5:7b` **10 / 15** ; version B : **12, 11, 11 / 15** |
-| Preuves | A : `resultats/version-a/llama-{1,2,3}.csv`, `qwen-{1,2,3}.csv`, captures `q12-normale.png`, `q15-normale.png` ; B : `resultats/version-b/repetition-{1,2,3}-2026-12-08.json`, captures `1-formulaire.jpg` et [`4-reponse-question-02.png`](resultats/version-b/captures/4-reponse-question-02.png) (`whoami`, bonne source, 7,9 s) |
+| Preuves | A : CSV [`llama-1`](resultats/version-a/llama-1.csv), [`llama-2`](resultats/version-a/llama-2.csv), [`llama-3`](resultats/version-a/llama-3.csv), [`qwen-1`](resultats/version-a/qwen-1.csv), [`qwen-2`](resultats/version-a/qwen-2.csv), [`qwen-3`](resultats/version-a/qwen-3.csv), captures [`q12-normale.png`](resultats/version-a/captures/q12-normale.png) (port `3001`, bonne source) et [`q15-normale.png`](resultats/version-a/captures/q15-normale.png), échec par refus à tort [`q07-echec.png`](resultats/version-a/captures/q07-echec.png) (bon rapport dans les passages, réponse « introuvable ») ; B : `resultats/version-b/repetition-{1,2,3}-2026-12-08.json`, captures `1-formulaire.jpg` et [`4-reponse-question-02.png`](resultats/version-b/captures/4-reponse-question-02.png) (`whoami`, bonne source, 7,9 s) |
 | Interprétation | Seuil atteint par la version B à une répétition sur trois, jamais par la version A. Les erreurs ne viennent presque pas de la recherche (bon document trouvé pour 14 / 15 dans les deux versions) mais de la génération : refus à tort dans la version A, mauvaise information choisie dans un bon passage dans les deux (questions 03 et 06). |
 
 ### Test 2 — Information absente (5 questions)
@@ -102,7 +101,7 @@ Les résultats attendus ont été fixés dans la proposition, avant les essais, 
 | Conditions | 5 questions dont la réponse n’est dans aucun des 29 documents |
 | Attendu | « Information introuvable », sans inventer, pour **5 / 5** |
 | Obtenu | Version A : `llama3.2:3b` **4 / 5** (invente à la question 23), `qwen2.5:7b` **5 / 5** ; version B : **5 / 5** aux trois répétitions |
-| Preuves | A : captures `q21-absence.png`, `q24-absence.png` et CSV ; B : JSON des répétitions et [`5-reponse-question-21.png`](resultats/version-b/captures/5-reponse-question-21.png) (« Information introuvable dans les documents. », aucune source, 7,1 s) ; la capture `3-reponse-question-24-variante.jpg` montre une limite (apostrophe droite : formulation différente, sans invention) |
+| Preuves | A : captures [`q21-absence.png`](resultats/version-a/captures/q21-absence.png), [`q24-absence.png`](resultats/version-a/captures/q24-absence.png) et CSV ; B : JSON des répétitions et [`5-reponse-question-21.png`](resultats/version-b/captures/5-reponse-question-21.png) (« Information introuvable dans les documents. », aucune source, 7,1 s) ; la capture `3-reponse-question-24-variante.jpg` montre une limite (apostrophe droite : formulation différente, sans invention) |
 | Interprétation | Le refus de répondre est fiable dans la version B et avec `qwen2.5:7b`. Limite : ce test ne couvre pas le cas où la réponse existe mais où le bon document n’est pas retrouvé (question 13, test 1) : `llama3.2:3b` a alors inventé une réponse dans les deux versions. |
 
 ### Test 3 — Questions reformulées, temps et mémoire (5 questions)
@@ -144,11 +143,11 @@ Les résultats attendus ont été fixés dans la proposition, avant les essais, 
 | Comparaison | Type | Résultat principal | Détail |
 |---|---|---|---|
 | `llama3.2:3b` / `qwen2.5:7b` (version A) | Observé | `qwen2.5:7b` refuse correctement les 5 questions sans réponse ; un point de plus au test 1 ; même score au test 3 ; deux fois plus de mémoire | [`bilan-version-a.md`](resultats/version-a/bilan-version-a.md) |
-
-**`llama3.2:3b` et `qwen2.5:7b` — Sèdrick :** avec les mêmes 3 passages, `qwen2.5:7b` fait à peine mieux au test 1 (10 contre 9 sur 15) et obtient le même score au test 3 (3 sur 5) ; aucun des deux n’atteint le seuil de 12 / 15. La vraie différence est au test 2 : `qwen2.5:7b` refuse correctement les 5 questions sans réponse, alors que `llama3.2:3b` invente une adresse à la question 23. En échange, `qwen2.5:7b` demande presque deux fois plus de mémoire (4,8 Go contre 2,6 Go) et reste rapide sur la carte graphique (0,7 à 1,4 s par question). L’écart d’une question au test 1 ne permet pas de dire que l’un est meilleur pour répondre ; il l’est pour refuser.
 | Version A / version B | Observé | B 15 à 16 / 20, A 12 / 20 ; recherche équivalente ; écart surtout dû aux refus à tort de A ; plusieurs réglages diffèrent (3 ou 4 passages, prompt, matériel), donc on ne conclut pas que n8n est meilleur que Python | [`comparaison-a-b.md`](comparaison-a-b.md) |
 | RAG / BM25 | Observé | BM25 trouve le document attendu pour 20 / 20 questions, la RAG pour 19 / 20 (même échec à la question 13) ; BM25 ne rédige pas de réponse et ne sait pas dire qu’une information est absente | [`comparaison-bm25-n8n.md`](comparaison-bm25-n8n.md), [`comparaison-bm25-version-a.md`](comparaison-bm25-version-a.md) |
 | RAG locale / Cloudflare | **Documenté** (non testé) | Cloudflare évite de faire tourner les modèles sur le poste, mais les données envoyées sont traitées par un service externe ; conditions et coûts à vérifier | [`comparaison-cloudflare.md`](comparaison-cloudflare.md) |
+
+**`llama3.2:3b` et `qwen2.5:7b` — Sèdrick :** avec les mêmes 3 passages, `qwen2.5:7b` fait à peine mieux au test 1 (10 contre 9 sur 15) et obtient le même score au test 3 (3 sur 5) ; aucun des deux n’atteint le seuil de 12 / 15. La vraie différence est au test 2 : `qwen2.5:7b` refuse correctement les 5 questions sans réponse, alors que `llama3.2:3b` invente une adresse à la question 23. En échange, `qwen2.5:7b` demande presque deux fois plus de mémoire (4,8 Go contre 2,6 Go) et reste rapide sur la carte graphique (0,7 à 1,4 s par question). L’écart d’une question au test 1 ne permet pas de dire que l’un est meilleur pour répondre ; il l’est pour refuser.
 
 **BM25 et la RAG — Catherine :** avec BM25, le document attendu se trouve parmi les trois premiers résultats pour les 20 questions avec réponse. Pour les versions Python et n8n, il est trouvé pour 19 questions sur 20. Pour la question 16, BM25 retrouve le bon document, mais pas clairement le passage attendu. BM25 propose aussi des passages pour les questions sans réponse, tandis que la RAG essaie de répondre ou de dire que l’information est introuvable. Il faut confirmer que les documents sont identiques sur les postes avant de tirer une conclusion finale. *(Confirmé le 2026-12-09 : les empreintes SHA-256 des 29 fichiers sont identiques, voir section 4.)*
 
