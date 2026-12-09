@@ -16,14 +16,14 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Recherche BM25 sur les 25 questions | Catherine | Fait (2026-12-03, PR n° 4) |
 | Version B (n8n, formulaire, webhook) | Abdoulaye | Fait : 29 documents (388 passages), 3 répétitions (PR n° 8) ; Simple Vector Store (solution de repli), nœud ChromaDB de n8n non testé |
 | Démo de la version B | Abdoulaye | Scénario et script prêts ; répétition complète le 2026-12-08 (indexation 122 s, mémoire 3,8 Go) ; pas de vidéo de secours |
-| Démo de la version A | Sèdrick | Scénario écrit (`demo-version-a.md`), à répéter sur le poste |
+| Démo de la version A | Sèdrick | Scénario écrit (`demo-version-a.md`) et répété sur le poste |
 | Version A (script Python, Ollama, ChromaDB) | Sèdrick | Fait (PR n° 10, fusionnée le 2026-12-08) ; collection `corpus_etudes` sur le poste de Sèdrick |
 | Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | Fait (`resultats/version-a/bilan-version-a.md`, PR n° 10) |
 | Script de tests commun aux versions A et B | Catherine | Fait pour la version B (`tester_assistant.py`, PR n° 6) ; la version A a son propre script (`tester_version_a.py`) |
 | Comparaison documentaire avec Cloudflare | Catherine | Fait (`comparaison-cloudflare.md`, PR n° 7) |
 | Comparaison RAG / BM25 | Catherine | Fait (`comparaison-bm25-n8n.md`, PR n° 9 et 13) |
 | Comparaison A / B | Abdoulaye | Fait (`comparaison-a-b.md`, PR n° 12) |
-| Rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | Rapport complété et `remise.md` créé (2026-12-08) ; tag `projet3-final` à poser après la relecture finale |
+| Rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | Rapport complété et `remise.md` créé (2026-12-08) ; tag `projet3-final` à poser après la fusion de la branche `remise` dans `main` |
 | Veille (releases Ollama, Chroma, n8n) | Abdoulaye | En cours (versions d’Ollama et de n8n notées) |
 
 ## Entrées
@@ -272,7 +272,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Travail réalisé :** écriture de `demo-version-a.md` (préparation, déroulement de 3 à 4 minutes, résultats, questions possibles, plan B avec les captures de `resultats/version-a/captures/`) ; vérification des chiffres de la version A dans `comparaison-a-b.md` (9/9/9, 4/4/4, 3/3/3, temps de 0,59 à 0,85 s, questions ratées) avec les CSV `llama-1.csv` à `llama-3.csv`.
 - **Problèmes rencontrés pendant la version A :** conflits entre plusieurs versions de Python installées sur le poste ; un écran bleu (BSOD) pendant un des tests avec les modèles, lié à un problème de mémoire vive du poste. Ajoutés à `comparaison-a-b.md` (ils n’y figuraient pas).
 - **Décision :** l’essai complémentaire de la version A avec k = 4 sera fait s’il reste du temps ; il sera présenté comme un essai fait après les résultats, pas comme le résultat officiel, et ne change pas le bilan du 2026-12-08.
-- **À faire :** répéter la démo sur le poste (serveur ChromaDB, modèles chargés) ; ouvrir la pull request de la branche `version-a`.
+- **À faire :** répéter la démo sur le poste (serveur ChromaDB, modèles chargés) — fait ; ouvrir la pull request de la branche `version-a` — fait (PR n° 21, fusionnée).
 - **Aide d’un agent IA :** Claude Code a rédigé le scénario et recoupé les chiffres avec les CSV ; les réponses sur le poste (Python, mémoire, carte graphique) viennent de Sèdrick.
 
 ### 2026-12-08 — Rapport complété et `remise.md` (Sèdrick)
@@ -281,8 +281,15 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Vérification :** les empreintes SHA-256 des 29 fichiers de `corpus/texte` du poste de Sèdrick sont identiques à `resultats/empreintes-corpus.sha256` : les deux postes ont la même copie du corpus. Enseignant (`Nic365`) confirmé comme collaborateur du dépôt.
 - **Aide d’un agent IA :** Claude Code a rédigé les passages et relevé le matériel du poste ; décisions et informations sur les difficultés fournies par Sèdrick.
 
+### 2026-12-08 — Vérification de la remise selon l’énoncé (Sèdrick)
+- **Travail réalisé :** relecture du rapport, du README, du journal, de `remise.md` et des résultats de la version A par rapport à la section « Remise finale » de l’énoncé.
+- **Corrections :** deux tableaux du rapport réparés (veille et comparaisons) ; preuves de la version A rendues cliquables ; dates du 9 décembre ramenées au 8 (dates des commits) ; traces d’agent IA de la version A complétées (objectif, correction) ; condition 3 de la recommandation nuancée (l’effet du nombre de passages n’a pas été isolé par un essai) ; prérequis ajoutés au README ; mentions périmées retirées du README et du journal.
+- **Vérification :** scores de la version A recalculés à partir des 6 CSV (`llama3.2:3b` 9/15, 4/5, 3/5 ; `qwen2.5:7b` 10/15, 5/5, 3/5 ; bon document pour 19/20 ; temps maximal au test 3 de 0,83 s et 1,10 s) : identiques au bilan et au rapport.
+- **Aide d’un agent IA :** objectif : comparer le dépôt aux attentes de l’énoncé ; apport retenu : liste des écarts et corrections ci-dessus ; vérification : chiffres recalculés à partir des CSV ; dates, répétition de la démo et corrections des jugements confirmées par Sèdrick.
+- **Prochaine étape :** fusionner la branche `remise` dans `main` (PR relue par un autre membre), puis poser le tag `projet3-final`.
+
 ## Contributions par membre
 
-- **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main` ; version A : installation (Ollama, ChromaDB, Python), scripts `indexer.py`, `repondre.py` et `tester_version_a.py`, tests 1 à 3 avec `llama3.2:3b` et `qwen2.5:7b` (3 répétitions chacun), correction des réponses, comparaison des deux modèles (`resultats/version-a/bilan-version-a.md`), seuil de temps du test 3, vérification des chiffres de la version A dans la comparaison A / B, scénario de démo (`demo-version-a.md`).
+- **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3, 4, 12, 14, 15, 16, 20 et 21 dans `main` ; version A : installation (Ollama, ChromaDB, Python), scripts `indexer.py`, `repondre.py` et `tester_version_a.py`, tests 1 à 3 avec `llama3.2:3b` et `qwen2.5:7b` (3 répétitions chacun), correction des réponses, comparaison des deux modèles (`resultats/version-a/bilan-version-a.md`), seuil de temps du test 3, vérification des chiffres de la version A dans la comparaison A / B, scénario et répétition de la démo (`demo-version-a.md`) ; parties du rapport (veille et matériel du poste A, difficultés de la version A, comparaison des modèles) et `remise.md` ; vérification de la remise selon l’énoncé.
 - **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès ; version B : installation du poste d’essai (limite de Docker, Ollama, `bge-m3`, `llama3.2:3b`, n8n), workflows d’indexation, de formulaire et de webhook, essais sur les 25 questions (3 répétitions sur 4 puis sur 29 documents), mesures de temps et de mémoire, préparation et répétition de la démo ; relecture de la version A et comparaison A / B.
 - **Catherine Guilene Ngo Ebga :** révision de la proposition ; préparation du corpus, des questions et du script de conversion ; recherche BM25 et essais sur les 25 questions.
