@@ -230,6 +230,12 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Limite :** les deux outils donnent un nombre différent de passages ; il reste aussi à confirmer que les copies des 29 documents sont identiques.
 - **Aide utilisée :** Codex m’a aidée à vérifier les tableaux et à préparer la comparaison.
 
+### 2026-12-08 — Comparaison de BM25 avec la version Python (Catherine)
+- **Travail réalisé :** j’ai comparé les documents retrouvés par BM25 avec les résultats de la version Python de Sèdrick, puis présenté les réponses obtenues par ses deux modèles.
+- **Résultat :** le document attendu se trouve dans les trois premiers résultats pour 20 questions sur 20 avec BM25 et 19 sur 20 avec la version Python. J’ai distingué les documents retrouvés des passages exacts et des réponses rédigées.
+- **Limite :** les deux outils utilisent la même fonction de découpage et le même nombre de passages, mais les copies des documents doivent encore être confirmées comme identiques.
+- **Aide utilisée :** Codex m’a aidée à vérifier les tableaux et à préparer la comparaison.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.
