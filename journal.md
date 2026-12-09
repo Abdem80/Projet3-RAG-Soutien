@@ -23,7 +23,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Comparaison documentaire avec Cloudflare | Catherine | Fait (`comparaison-cloudflare.md`, PR n° 7) |
 | Comparaison RAG / BM25 | Catherine | Fait (`comparaison-bm25-n8n.md`, PR n° 9 et 13) |
 | Comparaison A / B | Abdoulaye | Fait (`comparaison-a-b.md`, PR n° 12) |
-| Rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | Rapport complété et `remise.md` créé (2026-12-09) ; tag `projet3-final` à poser après la relecture finale |
+| Rapport, `remise.md`, tag `projet3-final` | Toute l’équipe | Rapport complété et `remise.md` créé (2026-12-08) ; tag `projet3-final` à poser après la relecture finale |
 | Veille (releases Ollama, Chroma, n8n) | Abdoulaye | En cours (versions d’Ollama et de n8n notées) |
 
 ## Entrées
@@ -267,14 +267,14 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Aide utilisée :** Codex m’a aidée à préparer le texte à partir des documents du projet.
 - **Suite :** faire relire ma partie ; les autres membres complèteront leurs sections et nous discuterons de la recommandation en équipe.
 
-### 2026-12-09 — Scénario de démo de la version A et vérification de la comparaison A / B (Sèdrick)
+### 2026-12-08 — Scénario de démo de la version A et vérification de la comparaison A / B (Sèdrick)
 - **Travail réalisé :** écriture de `demo-version-a.md` (préparation, déroulement de 3 à 4 minutes, résultats, questions possibles, plan B avec les captures de `resultats/version-a/captures/`) ; vérification des chiffres de la version A dans `comparaison-a-b.md` (9/9/9, 4/4/4, 3/3/3, temps de 0,59 à 0,85 s, questions ratées) avec les CSV `llama-1.csv` à `llama-3.csv`.
 - **Problèmes rencontrés pendant la version A :** conflits entre plusieurs versions de Python installées sur le poste ; un écran bleu (BSOD) pendant un des tests avec les modèles, lié à un problème de mémoire vive du poste. Ajoutés à `comparaison-a-b.md` (ils n’y figuraient pas).
 - **Décision :** l’essai complémentaire de la version A avec k = 4 sera fait s’il reste du temps ; il sera présenté comme un essai fait après les résultats, pas comme le résultat officiel, et ne change pas le bilan du 2026-12-08.
 - **À faire :** répéter la démo sur le poste (serveur ChromaDB, modèles chargés) ; ouvrir la pull request de la branche `version-a`.
 - **Aide d’un agent IA :** Claude Code a rédigé le scénario et recoupé les chiffres avec les CSV ; les réponses sur le poste (Python, mémoire, carte graphique) viennent de Sèdrick.
 
-### 2026-12-09 — Rapport complété et `remise.md` (Sèdrick)
+### 2026-12-08 — Rapport complété et `remise.md` (Sèdrick)
 - **Travail réalisé :** dans `rapport.md`, parties de Sèdrick remplies (veille du poste de la version A, matériel, difficultés de la version A, résumé de la comparaison des modèles, usage de Claude Code, contributions) ; bandeau « Brouillon » retiré. Création de `remise.md` (équipe, lien du dépôt, tag `projet3-final`, accès de l’enseignant). Le README mentionne le tag et liste `rapport.md` et `remise.md`.
 - **Décisions de l’équipe (recommandation) :** adoption sous conditions validée ; poste d’au moins 16 Go de mémoire ; `llama3.2:3b` par défaut et `qwen2.5:7b` si le poste a la mémoire nécessaire.
 - **Vérification :** les empreintes SHA-256 des 29 fichiers de `corpus/texte` du poste de Sèdrick sont identiques à `resultats/empreintes-corpus.sha256` : les deux postes ont la même copie du corpus. Enseignant (`Nic365`) confirmé comme collaborateur du dépôt.
