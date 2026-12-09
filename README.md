@@ -36,7 +36,11 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `essais_bm25.py` | Exécution des 25 questions et production des tableaux locaux |
 | `verifier_resultats_bm25.py` | Vérification des éléments attendus dans les passages retrouvés |
 | `tests/test_bm25.py` | Tests de la recherche BM25 |
+| `tester_assistant.py` | Envoi des questions au webhook n8n et création d’un tableau local |
+| `tests/test_tester_assistant.py` | Tests du script de questions pour n8n |
 | `resultats/bm25/` | Bilan et tableau des résultats de l’essai BM25 |
+| `comparaison-cloudflare.md` | Comparaison documentaire avec Cloudflare |
+| `comparaison-bm25-n8n.md` | Première comparaison des résultats BM25 et n8n |
 
 ## Façon de travailler
 
@@ -149,7 +153,7 @@ Dans n8n, l’identifiant (*credential*) Ollama utilise l’adresse `http://host
 
 | Fichier | Workflow | Lancement |
 |---|---|---|
-| `n8n/workflow-indexation.json` | Lit `corpus/texte` (`.txt` et `.md`), découpe en passages (1000 caractères, chevauchement de 150), calcule les vecteurs avec `bge-m3` et garde le nom du fichier comme `source` | Bouton dans n8n ou `http://localhost:5678/webhook/indexer-corpus` |
+| `n8n/workflow-indexation.json` | Lit `corpus/texte` (`.txt` et `.md`), découpe en passages (1000 caractères, chevauchement de 200, comme BM25 ; 150 jusqu’au 2026-12-08), calcule les vecteurs avec `bge-m3` et garde le nom du fichier comme `source` | Bouton dans n8n ou `http://localhost:5678/webhook/indexer-corpus` |
 | `n8n/workflow-assistant.json` | Formulaire : question → 4 passages les plus proches → `llama3.2:3b` (température 0) → réponse avec la source et les passages consultés | `http://localhost:5678/form/assistant` |
 | `n8n/workflow-assistant-webhook.json` | Même chaîne, réponse en JSON (`reponse`, `passages`, `sources_consultees`, `duree_s`) pour le script de tests | `POST http://localhost:5678/webhook/assistant-tests` avec `{"question": "..."}` |
 
@@ -233,3 +237,15 @@ python verifier_resultats_bm25.py corpus/resultats-bm25
 ```
 
 Cette vérification cherche des éléments précis des réponses dans les passages ; elle doit être complétée par une lecture du contexte.
+
+### Tester la version n8n
+
+Quand n8n est démarré, que le webhook est publié et que le corpus prévu est indexé, on peut envoyer les 25 questions avec :
+
+```bash
+python tester_assistant.py corpus/resultats-n8n-1.csv
+```
+
+Le tableau contient les réponses, les passages, les sources consultées et les temps de réponse. Les colonnes de correction sont à remplir après lecture des réponses et vérification des sources. Les résultats restent dans `corpus/` et ne sont pas envoyés dans Git. Pour une autre répétition, choisir un nouveau nom de fichier.
+
+Ce script utilise le webhook local de la version n8n. Le branchement à la version Python sera ajouté après avoir confirmé son fonctionnement avec Sèdrick.

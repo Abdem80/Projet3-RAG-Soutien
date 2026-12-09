@@ -197,6 +197,38 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Problèmes :** le modèle répond « introuvable » alors que le bon rapport est dans les passages (questions 04, 07, 18) ; `llama3.2:3b` invente une réponse à la question 23.
 - **Aide d’un agent IA :** Claude Code a préparé le tableau des réponses et un premier jugement de correction. Vérifié par Sèdrick.
 - **Détail :** `resultats/version-a/bilan-version-a.md`.
+### 2026-12-07 — Préparation du script de tests (Catherine)
+- **Travail réalisé :** préparation d’un script qui envoie les 25 questions au webhook de la version n8n et crée un tableau local avec les réponses, les sources et les temps.
+- **Vérification :** j’ai essayé le script avec un faux webhook qui renvoie des réponses simulées aux 25 questions. J’ai aussi vérifié ce qui se passe en cas d’erreur de connexion et quand le fichier de résultats existe déjà. Le script n’a pas encore été essayé avec la vraie version n8n.
+- **Suite :** essayer le script avec la version n8n et ajouter le fonctionnement de la version Python quand il sera confirmé avec Sèdrick. Corriger les résultats en vérifiant les réponses et les sources.
+- **Aide utilisée :** Codex m’a aidée à préparer et à tester le script.
+
+### 2026-12-07 — Comparaison documentaire avec Cloudflare (Catherine)
+- **Travail réalisé :** comparaison de notre RAG locale avec Workers AI et Vectorize à partir de la documentation officielle.
+- **Résultat :** j’ai comparé le fonctionnement, la confidentialité, les ressources, la facilité de mise en place et le coût. Cloudflare n’a pas été testé avec nos documents.
+- **Point à vérifier :** deux pages de Cloudflare donnent des indications différentes sur l’accès gratuit à Vectorize ; je l’ai indiqué dans la comparaison.
+- **Aide utilisée :** Codex m’a aidée à trouver les pages officielles et à préparer la comparaison. Les liens et la limite de cette comparaison sont indiqués dans le document.
+
+### 2026-12-08 — Corpus complet et découpage aligné sur BM25 (Abdoulaye)
+- **Corpus :** les 29 textes convertis reçus de Catherine sont placés dans `corpus/texte` (gardé en local) ; doublons retirés après comparaison du contenu (empreinte SHA-256).
+- **Décision :** la version B passe à un chevauchement de 200 caractères (au lieu de 150), comme BM25, pour comparer les résultats avec le même découpage (1000 caractères). Modifié dans `n8n/workflow-indexation.json` et le README.
+- **Vérification :** workflow réimporté et publié dans n8n ; la configuration exportée de n8n indique bien 1000 caractères et un chevauchement de 200.
+- **Veille :** au redémarrage, Ollama est en version 0.40.21 (0.40.19 lors des essais du 2026-12-04) : mise à jour automatique. Conséquence : noter cette version avec les nouveaux résultats, puisque les deux séries d’essais n’ont pas exactement le même logiciel.
+- **Prochaine étape :** réindexer les 29 documents, puis refaire les 3 répétitions des 25 questions. Les résultats du 2026-12-04 (4 documents, chevauchement de 150) restent comme essai préliminaire.
+- **Aide d’un agent IA :** Claude Code a rangé le corpus, vérifié les doublons et modifié le workflow.
+
+### 2026-12-08 — Trois répétitions de la version B sur les 29 documents (Abdoulaye)
+- **Travail réalisé :** indexation des 29 documents (380 passages, découpage 1000 / 200) puis 3 répétitions des 25 questions avec `n8n/tester-webhook.ps1`, lancées par Abdoulaye. Détail dans `resultats/version-b/repetitions-2026-12-08.md`.
+- **Résultat :** test 1 = 12, 11, 11 / 15 ; test 2 = 5 / 5 ; test 3 = 4 / 5 à chaque répétition ; global 16, 15, 15 / 20. Document attendu au rang 1 pour 19 / 20 questions. Temps moyen 7,7 s à la première répétition.
+- **Changements depuis le 2026-12-04 :** questions 04 et 20 maintenant correctes ; question 13 en échec (document attendu absent des 4 passages, réponse inventée) ; question 09 juste mais sans source aux répétitions 2 et 3. Trois conditions ont changé en même temps (corpus, chevauchement, version d’Ollama) : on ne peut pas attribuer ces changements à une seule cause.
+- **Conséquence :** le test 2 ne couvre pas le cas de la question 13 (bon document non retrouvé) ; à signaler dans les limites du rapport.
+- **Aide d’un agent IA :** Claude Code a proposé la correction des 75 réponses et calculé les temps ; Abdoulaye a lancé les essais.
+
+### 2026-12-08 — Comparaison de BM25 avec n8n (Catherine)
+- **Travail réalisé :** j’ai comparé les documents retrouvés par BM25 et par la version n8n avec les mêmes 25 questions.
+- **Résultat :** le document attendu est dans les trois premiers résultats pour 20 questions sur 20 avec BM25 et 19 sur 20 avec n8n. Le bon document ne contient pas toujours le passage attendu.
+- **Limite :** les deux outils donnent un nombre différent de passages ; il reste aussi à confirmer que les copies des 29 documents sont identiques.
+- **Aide utilisée :** Codex m’a aidée à vérifier les tableaux et à préparer la comparaison.
 
 ## Contributions par membre
 
