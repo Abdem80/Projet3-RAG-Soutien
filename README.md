@@ -31,6 +31,7 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `tester_version_a.py` | Version A : envoi des 25 questions et production d’un tableau à corriger |
 | `requirements-version-a.txt` | Dépendances Python de la version A |
 | `resultats/version-a/` | Résultats, bilan et captures de la version A |
+| `demo-version-a.md` | Scénario de la démo de la version A |
 | `tests/test_conversion.py` | Test de la conversion PowerPoint et des relances |
 | `recherche_bm25.py` | Recherche locale par mots-clés avec BM25 |
 | `essais_bm25.py` | Exécution des 25 questions et production des tableaux locaux |
@@ -42,6 +43,7 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `comparaison-cloudflare.md` | Comparaison documentaire avec Cloudflare |
 | `comparaison-bm25-n8n.md` | Première comparaison des résultats BM25 et n8n |
 | `comparaison-bm25-version-a.md` | Comparaison des résultats BM25 et de la version Python |
+| `comparaison-a-b.md` | Comparaison des versions A (Python) et B (n8n) |
 
 ## Façon de travailler
 
