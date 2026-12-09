@@ -186,7 +186,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Travail réalisé :** installation d’Ollama (0.40.21), des trois modèles, de Python 3.14.3 et de ChromaDB 1.5.9 ; scripts `indexer.py` (29 documents, 378 passages de 1 000 caractères avec 200 de chevauchement, collection `corpus_etudes`), `repondre.py` (3 passages, température 0, sources affichées) et `tester_version_a.py` (25 questions, tableau CSV).
 - **Essais :** une question normale (question 03 : bon document source, mais le modèle écrit `notes-api_notes-data` au lieu de `notes-data`) et une question sans réponse (« Information introuvable »). Ce ne sont pas encore les tests officiels.
 - **Remarque :** Ollama utilise la carte graphique sur ce poste ; les temps ne seront pas directement comparables à ceux de la version B.
-- **Aide d’un agent IA :** Claude Code a aidé à écrire les scripts ; les essais ci-dessus ont été vérifiés avec les passages retournés.
+- **Aide d’un agent IA :** objectif : écrire les scripts de la version A ; apport retenu : Claude Code a aidé à écrire `indexer.py`, `repondre.py` et `tester_version_a.py` ; vérification : les essais ci-dessus ont été vérifiés avec les passages retournés ; correction : aucune sur les scripts.
 - **Suite :** tests 1 à 3 avec `llama3.2:3b` puis `qwen2.5:7b` (3 répétitions chacun).
 
 ### 2026-12-08 — Seuil de temps du test 3 (Sèdrick)
@@ -198,8 +198,9 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Résultats (calcul strict) :** `llama3.2:3b` 9/15, 4/5 et 3/5 ; `qwen2.5:7b` 10/15, 5/5 et 3/5. Résultats identiques d’une répétition à l’autre (une seule réponse change, question 16 de `llama3.2:3b`). Aucun modèle n’atteint le seuil du test 1 (≥ 12/15).
 - **Temps et mémoire :** temps moyen entre 0,6 et 1,4 s par question (maximum 15,8 s au chargement de `qwen2.5:7b`), seuil de 30 s respecté ; 2,6 Go (`llama3.2:3b`) et 4,8 Go (`qwen2.5:7b`), sur la carte graphique.
 - **Problèmes :** le modèle répond « introuvable » alors que le bon rapport est dans les passages (questions 04, 07, 18) ; `llama3.2:3b` invente une réponse à la question 23.
-- **Aide d’un agent IA :** Claude Code a préparé le tableau des réponses et un premier jugement de correction. Vérifié par Sèdrick.
+- **Aide d’un agent IA :** objectif : préparer le tableau des réponses et un premier jugement de correction ; apport retenu : le tableau et les jugements (`oui`, `partielle`, `non`) ; vérification : chaque jugement relu un par un par Sèdrick ; correction : certains jugements « oui » proposés par l’agent ont été changés en « partielle ».
 - **Détail :** `resultats/version-a/bilan-version-a.md`.
+
 ### 2026-12-07 — Préparation du script de tests (Catherine)
 - **Travail réalisé :** préparation d’un script qui envoie les 25 questions au webhook de la version n8n et crée un tableau local avec les réponses, les sources et les temps.
 - **Vérification :** j’ai essayé le script avec un faux webhook qui renvoie des réponses simulées aux 25 questions. J’ai aussi vérifié ce qui se passe en cas d’erreur de connexion et quand le fichier de résultats existe déjà. Le script n’a pas encore été essayé avec la vraie version n8n.

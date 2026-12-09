@@ -197,7 +197,7 @@ La technologie étudiée est la RAG locale (Ollama, `bge-m3`, `llama3.2:3b`, `qw
 |---|---|---|---|
 | Abdoulaye | Claude Code | Installation pas à pas, workflows n8n, lancement et correction des essais, rédaction de documents | Versions et réponses vérifiées dans les outils et le corrigé ; essais refaits à la main ; erreurs corrigées (estimation de téléchargement, 380 / 388 passages, dates) |
 | Catherine | ChatGPT, Codex | Script de conversion, BM25, script de tests, comparaisons | Tests automatiques, passages vérifiés à la main, sources officielles consultées |
-| Sèdrick | Claude Code | Écriture des scripts de la version A, tableau des réponses et premier jugement de correction, scénario de démo, relecture et fusion des PR, rédaction de documents | Jugements de correction vérifiés un par un par Sèdrick ; essais vérifiés avec les passages retournés ; chiffres recoupés avec les CSV ; difficultés et informations du poste fournies par Sèdrick |
+| Sèdrick | Claude Code | Écriture des scripts de la version A, tableau des réponses et premier jugement de correction, scénario de démo, relecture et fusion des PR, rédaction de documents | Jugements de correction vérifiés un par un par Sèdrick (certains « oui » changés en « partielle ») ; essais vérifiés avec les passages retournés ; chiffres recoupés avec les CSV ; difficultés et informations du poste fournies par Sèdrick |
 
 ## 10. Contributions
 

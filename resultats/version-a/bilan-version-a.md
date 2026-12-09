@@ -2,7 +2,7 @@
 
 **Conditions.** Script Python (`indexer.py`, `repondre.py`, `tester_version_a.py`) ; ChromaDB 1.5.9 en serveur, collection `corpus_etudes` (29 documents, 378 passages de 1 000 caractères, chevauchement de 200) ; embeddings `bge-m3` ; 3 passages consultés (k = 3) ; température 0 ; Ollama 0.40.21 ; Windows 11, Ollama sur la carte graphique (100 % GPU). Trois répétitions par modèle, les 25 questions figées, aucune modification des questions.
 
-**Correction.** Le jugement de chaque réponse (`oui`, `partielle`, `non`) a été vérifié par Sèdrick. Une réponse est comptée juste seulement si elle est `oui` (calcul « strict ») ; le calcul « souple » compte aussi les `partielle`. Les réponses détaillées sont dans [`comparaison-reponses.md`](comparaison-reponses.md) et les CSV.
+**Correction.** Un premier jugement de chaque réponse (`oui`, `partielle`, `non`) a été proposé par Claude Code, puis vérifié un par un par Sèdrick, qui a changé certains « oui » en « partielle ». Une réponse est comptée juste seulement si elle est `oui` (calcul « strict ») ; le calcul « souple » compte aussi les `partielle`. Les réponses détaillées sont dans [`comparaison-reponses.md`](comparaison-reponses.md) et les CSV.
 
 ## Résultats
 
