@@ -15,8 +15,8 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 | Corpus, jeu de 25 questions figé | Catherine | Fait (2026-12-01) |
 | Recherche BM25 sur les 25 questions | Catherine | Fait (2026-12-03, PR n° 4) |
 | Version B (n8n, formulaire, webhook) | Abdoulaye | Fait : 29 documents (388 passages), 3 répétitions (PR n° 8) ; Simple Vector Store (solution de repli), nœud ChromaDB de n8n non testé |
-| Démo de la version B | Abdoulaye | Scénario et script prêts ; répétition complète le 2026-12-09 (indexation 122 s, mémoire 3,8 Go) ; pas de vidéo de secours |
-| Version A (script Python, Ollama, ChromaDB) | Sèdrick | Fait (PR n° 10, fusionnée le 2026-12-09) ; collection `corpus_etudes` sur le poste de Sèdrick |
+| Démo de la version B | Abdoulaye | Scénario et script prêts ; répétition complète le 2026-12-08 (indexation 122 s, mémoire 3,8 Go) ; pas de vidéo de secours |
+| Version A (script Python, Ollama, ChromaDB) | Sèdrick | Fait (PR n° 10, fusionnée le 2026-12-08) ; collection `corpus_etudes` sur le poste de Sèdrick |
 | Comparaison `llama3.2:3b` / `qwen2.5:7b` | Sèdrick | Fait (`resultats/version-a/bilan-version-a.md`, PR n° 10) |
 | Script de tests commun aux versions A et B | Catherine | Fait pour la version B (`tester_assistant.py`, PR n° 6) ; la version A a son propre script (`tester_version_a.py`) |
 | Comparaison documentaire avec Cloudflare | Catherine | Fait (`comparaison-cloudflare.md`, PR n° 7) |
@@ -220,7 +220,7 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Aide d’un agent IA :** Claude Code a rangé le corpus, vérifié les doublons et modifié le workflow.
 
 ### 2026-12-08 — Trois répétitions de la version B sur les 29 documents (Abdoulaye)
-- **Travail réalisé :** indexation des 29 documents (388 passages — 380 noté d’abord par erreur, corrigé le 2026-12-09 ; découpage 1000 / 200) puis 3 répétitions des 25 questions avec `n8n/tester-webhook.ps1`, lancées par Abdoulaye. Détail dans `resultats/version-b/repetitions-2026-12-08.md`.
+- **Travail réalisé :** indexation des 29 documents (388 passages — 380 noté d’abord par erreur, corrigé le 2026-12-08 ; découpage 1000 / 200) puis 3 répétitions des 25 questions avec `n8n/tester-webhook.ps1`, lancées par Abdoulaye. Détail dans `resultats/version-b/repetitions-2026-12-08.md`.
 - **Résultat :** test 1 = 12, 11, 11 / 15 ; test 2 = 5 / 5 ; test 3 = 4 / 5 à chaque répétition ; global 16, 15, 15 / 20. Document attendu au rang 1 pour 19 / 20 questions. Temps moyen 7,7 s à la première répétition.
 - **Changements depuis le 2026-12-04 :** questions 04 et 20 maintenant correctes ; question 13 en échec (document attendu absent des 4 passages, réponse inventée) ; question 09 juste mais sans source aux répétitions 2 et 3. Trois conditions ont changé en même temps (corpus, chevauchement, version d’Ollama) : on ne peut pas attribuer ces changements à une seule cause.
 - **Conséquence :** le test 2 ne couvre pas le cas de la question 13 (bon document non retrouvé) ; à signaler dans les limites du rapport.
@@ -232,7 +232,16 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Limite :** les deux outils donnent un nombre différent de passages ; il reste aussi à confirmer que les copies des 29 documents sont identiques.
 - **Aide utilisée :** Codex m’a aidée à vérifier les tableaux et à préparer la comparaison.
 
-### 2026-12-09 — Répétition complète de la démo de la version B (Abdoulaye)
+### 2026-12-08 — Relecture de la version A et comparaison A / B (Abdoulaye)
+- **Relecture :** PR n° 10 de Sèdrick relue et approuvée (code, bilan et CSV vérifiés), puis fusionnée.
+- **Travail réalisé :** `comparaison-a-b.md` (PR n° 12) : versions A et B comparées avec `llama3.2:3b` sur les 25 questions et les 29 documents, question par question, à partir des CSV de la version A et des JSON de la version B.
+- **Résultat :** version A 9/15, 4/5, 3/5 ; version B 11 à 12/15, 5/5, 4/5. La recherche est équivalente (bon document pour 19 questions sur 20 dans les deux versions ; la question 13 échoue dans les deux, donc la cause est `bge-m3`, pas l’outil). Les erreurs propres à la version A sont des refus à tort (01, 04, 07, 18).
+- **Limite :** on ne conclut pas que n8n est meilleur que Python : nombre de passages (3 / 4), prompt, découpage, matériel (carte graphique / processeur) et critère de source diffèrent aussi.
+- **Piste :** relancer la version A avec 4 passages pour vérifier l’hypothèse principale, en le présentant comme un essai complémentaire.
+- **Copies du corpus :** les empreintes SHA-256 des 29 fichiers du poste d’Abdoulaye sont dans `resultats/empreintes-corpus.sha256`, pour vérifier que les trois postes ont les mêmes documents (les empreintes ne révèlent pas le contenu).
+- **Aide d’un agent IA :** Claude Code a relu la PR, extrait les résultats par question et rédigé la comparaison à la demande d’Abdoulaye ; les chiffres de la version A restent à confirmer par Sèdrick.
+
+### 2026-12-08 — Répétition complète de la démo de la version B (Abdoulaye)
 - **Travail réalisé :** arrêt complet (n8n, Ollama, Docker Desktop), puis préparation comme le jour de la démo avec `n8n/preparer-demo.ps1`, et déroulement du scénario de `n8n/demo.md` dans le navigateur.
 - **Problème :** Windows a refusé de lancer `.\n8n\preparer-demo.ps1` (exécution de scripts désactivée). **Solution :** `powershell -ExecutionPolicy Bypass -File .\n8n\preparer-demo.ps1`, qui autorise ce script pour une seule exécution sans changer les réglages du poste. Commande notée dans `demo.md`.
 - **Mesures :** indexation des 29 documents en **122 s** ; mémoire (`ollama ps`) **2,6 Go** pour `llama3.2:3b` et **1,2 Go** pour `bge-m3`, soit **3,8 Go**, 100 % CPU ; première réponse en 11 à 14 s après le chargement des modèles. Ces mesures complètent le test 3 (`resultats/version-b/repetitions-2026-12-08.md`).
@@ -249,5 +258,5 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.
-- **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès ; version B : installation du poste d’essai (limite de Docker, Ollama, `bge-m3`, `llama3.2:3b`, n8n), workflows d’indexation, de formulaire et de webhook, essais sur les 25 questions (3 répétitions), préparation de la démo.
+- **Abdoulaye Dembele :** adaptation de la proposition pour trois membres, version n8n, veille, création du dépôt GitHub et gestion des accès ; version B : installation du poste d’essai (limite de Docker, Ollama, `bge-m3`, `llama3.2:3b`, n8n), workflows d’indexation, de formulaire et de webhook, essais sur les 25 questions (3 répétitions sur 4 puis sur 29 documents), mesures de temps et de mémoire, préparation et répétition de la démo ; relecture de la version A et comparaison A / B.
 - **Catherine Guilene Ngo Ebga :** révision de la proposition ; préparation du corpus, des questions et du script de conversion ; recherche BM25 et essais sur les 25 questions.

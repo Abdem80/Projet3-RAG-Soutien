@@ -1,6 +1,6 @@
 # Comparaison de la version A (Python) et de la version B (n8n)
 
-**Date : 9 décembre 2026** — rédigée par Abdoulaye (section prévue dans la proposition).
+**Date : 8 décembre 2026** — rédigée par Abdoulaye (section prévue dans la proposition).
 
 On compare les deux façons d’intégrer le même assistant : un script Python (version A, Sèdrick) et un workflow n8n (version B, Abdoulaye). La comparaison porte sur le modèle commun aux deux versions, `llama3.2:3b`, avec les 25 mêmes questions et les 29 mêmes documents.
 

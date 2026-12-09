@@ -15,7 +15,7 @@ Présentée par Abdoulaye.
 
    (Windows bloque `.\n8n\preparer-demo.ps1` lancé directement : l’option `-ExecutionPolicy Bypass` autorise ce script pour cette exécution seulement, sans changer les réglages du poste.)
 
-   Le script démarre n8n si besoin, réindexe les 29 documents (environ 2 minutes : 122 s à la répétition du 2026-12-09) et charge les modèles en mémoire. Il doit afficher « 29 document(s), 388 passage(s) » puis finir par « Prêt ».
+   Le script démarre n8n si besoin, réindexe les 29 documents (environ 2 minutes : 122 s à la répétition du 2026-12-08) et charge les modèles en mémoire. Il doit afficher « 29 document(s), 388 passage(s) » puis finir par « Prêt ».
 4. Ouvrir dans **Edge ou Chrome** (pas dans un navigateur intégré, qui peut bloquer l’envoi du formulaire) :
    - onglet 1 : `http://localhost:5678` (connecté, workflow « Assistant d’études (formulaire) » ouvert) ;
    - onglet 2 : `http://localhost:5678/form/assistant`.
