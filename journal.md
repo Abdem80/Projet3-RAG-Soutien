@@ -261,12 +261,20 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Résultat :** le guide et les tarifs de Vectorize indiquent des limites pour le forfait gratuit. Une page générale de Workers donne toutefois une indication contradictoire sur l’accès au service. L’estimation ne comprend pas les autres services et aucun essai Cloudflare n’a été effectué.
 - **Aide utilisée :** Codex m’a aidée à trouver les pages et à vérifier le calcul.
 
+<<<<<<< HEAD
 ### 2026-12-09 — Scénario de démo de la version A et vérification de la comparaison A / B (Sèdrick)
 - **Travail réalisé :** écriture de `demo-version-a.md` (préparation, déroulement de 3 à 4 minutes, résultats, questions possibles, plan B avec les captures de `resultats/version-a/captures/`) ; vérification des chiffres de la version A dans `comparaison-a-b.md` (9/9/9, 4/4/4, 3/3/3, temps de 0,59 à 0,85 s, questions ratées) avec les CSV `llama-1.csv` à `llama-3.csv`.
 - **Problèmes rencontrés pendant la version A :** conflits entre plusieurs versions de Python installées sur le poste ; un écran bleu (BSOD) pendant un des tests avec les modèles, lié à un problème de mémoire vive du poste. Ajoutés à `comparaison-a-b.md` (ils n’y figuraient pas).
 - **Décision :** l’essai complémentaire de la version A avec k = 4 sera fait s’il reste du temps ; il sera présenté comme un essai fait après les résultats, pas comme le résultat officiel, et ne change pas le bilan du 2026-12-08.
 - **À faire :** répéter la démo sur le poste (serveur ChromaDB, modèles chargés) ; ouvrir la pull request de la branche `version-a`.
 - **Aide d’un agent IA :** Claude Code a rédigé le scénario et recoupé les chiffres avec les CSV ; les réponses sur le poste (Python, mémoire, carte graphique) viennent de Sèdrick.
+=======
+### 2026-12-08 — Partie de Catherine dans le rapport (Catherine)
+- **Travail réalisé :** j’ai résumé les comparaisons avec BM25 et Cloudflare et ajouté ma contribution au rapport.
+- **Vérification :** j’ai repris les résultats des tableaux et indiqué les limites des comparaisons. Cloudflare n’a pas été testé.
+- **Aide utilisée :** Codex m’a aidée à préparer le texte à partir des documents du projet.
+- **Suite :** faire relire ma partie ; les autres membres complèteront leurs sections et nous discuterons de la recommandation en équipe.
+>>>>>>> origin/main
 
 ## Contributions par membre
 

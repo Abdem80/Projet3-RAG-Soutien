@@ -105,7 +105,7 @@ Les résultats attendus ont été fixés dans la proposition, avant les essais, 
 | Attendu | « Information introuvable », sans inventer, pour **5 / 5** |
 | Obtenu | Version A : `llama3.2:3b` **4 / 5** (invente à la question 23), `qwen2.5:7b` **5 / 5** ; version B : **5 / 5** aux trois répétitions |
 | Preuves | A : captures `q21-absence.png`, `q24-absence.png` et CSV ; B : JSON des répétitions et [`5-reponse-question-21.png`](resultats/version-b/captures/5-reponse-question-21.png) (« Information introuvable dans les documents. », aucune source, 7,1 s) ; la capture `3-reponse-question-24-variante.jpg` montre une limite (apostrophe droite : formulation différente, sans invention) |
-| Interprétation | Le refus de répondre est fiable dans la version B et avec `qwen2.5:7b`. Limite : ce test ne couvre pas le cas où la réponse existe mais où le bon document n’est pas retrouvé (question 13, test 1) : le modèle a alors inventé une réponse dans les deux versions. |
+| Interprétation | Le refus de répondre est fiable dans la version B et avec `qwen2.5:7b`. Limite : ce test ne couvre pas le cas où la réponse existe mais où le bon document n’est pas retrouvé (question 13, test 1) : `llama3.2:3b` a alors inventé une réponse dans les deux versions. |
 
 ### Test 3 — Questions reformulées, temps et mémoire (5 questions)
 
@@ -139,8 +139,12 @@ Les résultats attendus ont été fixés dans la proposition, avant les essais, 
 |---|---|---|---|
 | `llama3.2:3b` / `qwen2.5:7b` (version A) | Observé | `qwen2.5:7b` refuse correctement les 5 questions sans réponse ; un point de plus au test 1 ; même score au test 3 ; deux fois plus de mémoire | [`bilan-version-a.md`](resultats/version-a/bilan-version-a.md) [À compléter : Sèdrick — résumé en 3 lignes] |
 | Version A / version B | Observé | B 15 à 16 / 20, A 12 / 20 ; recherche équivalente ; écart surtout dû aux refus à tort de A ; plusieurs réglages diffèrent (3 ou 4 passages, prompt, matériel), donc on ne conclut pas que n8n est meilleur que Python | [`comparaison-a-b.md`](comparaison-a-b.md) |
-| RAG / BM25 | Observé | BM25 trouve le document attendu pour 20 / 20 questions, la RAG pour 19 / 20 (même échec à la question 13) ; BM25 ne rédige pas de réponse et ne sait pas dire qu’une information est absente | [`comparaison-bm25-n8n.md`](comparaison-bm25-n8n.md), [`comparaison-bm25-version-a.md`](comparaison-bm25-version-a.md) [À compléter : Catherine — résumé en 3 lignes] |
-| RAG locale / Cloudflare | **Documenté** (non testé) | Cloudflare évite de faire tourner les modèles sur le poste, mais envoie les documents à un service externe ; conditions et coûts à vérifier | [`comparaison-cloudflare.md`](comparaison-cloudflare.md) [À compléter : Catherine] |
+| RAG / BM25 | Observé | BM25 trouve le document attendu pour 20 / 20 questions, la RAG pour 19 / 20 (même échec à la question 13) ; BM25 ne rédige pas de réponse et ne sait pas dire qu’une information est absente | [`comparaison-bm25-n8n.md`](comparaison-bm25-n8n.md), [`comparaison-bm25-version-a.md`](comparaison-bm25-version-a.md) |
+| RAG locale / Cloudflare | **Documenté** (non testé) | Cloudflare évite de faire tourner les modèles sur le poste, mais les données envoyées sont traitées par un service externe ; conditions et coûts à vérifier | [`comparaison-cloudflare.md`](comparaison-cloudflare.md) |
+
+**BM25 et la RAG — Catherine :** avec BM25, le document attendu se trouve parmi les trois premiers résultats pour les 20 questions avec réponse. Pour les versions Python et n8n, il est trouvé pour 19 questions sur 20. Pour la question 16, BM25 retrouve le bon document, mais pas clairement le passage attendu. BM25 propose aussi des passages pour les questions sans réponse, tandis que la RAG essaie de répondre ou de dire que l’information est introuvable. Il faut confirmer que les documents sont identiques sur les postes avant de tirer une conclusion finale.
+
+**Cloudflare — Catherine :** notre solution locale garde les documents sur l’ordinateur, mais elle demande d’installer les outils et d’avoir assez de ressources. Cloudflare permet d’utiliser des services en ligne, mais les données envoyées sont traitées par Cloudflare. Il existe des limites gratuites annoncées, mais les pages officielles ne sont pas entièrement cohérentes sur l’accès à Vectorize. Nous n’avons pas testé Cloudflare : cette comparaison vient seulement de sa documentation.
 
 ## 7. Recommandation (proposition à discuter en équipe)
 
@@ -191,7 +195,7 @@ La technologie étudiée est la RAG locale (Ollama, `bge-m3`, `llama3.2:3b`, `qw
 ## 10. Contributions
 
 - **Abdoulaye Dembele :** adaptation de la proposition, dépôt GitHub et accès, veille ; version B (installation du poste, workflows n8n d’indexation, de formulaire et de webhook, essais répétés sur 4 puis 29 documents, mesures de temps et de mémoire) ; démo de la version B ; relecture de la version A ; comparaison A / B.
-- **Catherine Guilene Ngo Ebga :** [À compléter : Catherine — corpus et questions, conversion, BM25, script de tests, comparaisons BM25 et Cloudflare.]
+- **Catherine Guilene Ngo Ebga :** j’ai préparé la liste des documents du corpus et les 25 questions avec leurs réponses attendues. J’ai aussi préparé le script de conversion, la recherche BM25 et le script de tests pour n8n. J’ai comparé les résultats de BM25 avec ceux des versions Python et n8n, puis j’ai comparé notre solution locale avec Cloudflare à partir de la documentation.
 - **Sèdrick Zahn :** [À compléter : Sèdrick — première version de la proposition, version A, comparaison des modèles, intégration des PR.]
 
 ## Preuves
