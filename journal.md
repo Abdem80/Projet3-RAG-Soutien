@@ -179,6 +179,12 @@ Dépôt : [Projet3-RAG-Soutien](https://github.com/Abdem80/Projet3-RAG-Soutien)
 - **Décision :** pas de vidéo de secours (non exigée par l’énoncé) ; les captures, les résultats JSON et `preparer-demo.ps1` servent de preuves locales.
 - **Aide d’un agent IA :** Claude Code a expliqué chaque étape et les résultats attendus ; les commandes et les tests ont été exécutés et corrigés par Abdoulaye.
 
+### 2026-12-07 — Préparation du script de tests (Catherine)
+- **Travail réalisé :** préparation d’un script qui envoie les 25 questions au webhook de la version n8n et crée un tableau local avec les réponses, les sources et les temps.
+- **Vérification :** j’ai essayé le script avec un faux webhook qui renvoie des réponses simulées aux 25 questions. J’ai aussi vérifié ce qui se passe en cas d’erreur de connexion et quand le fichier de résultats existe déjà. Le script n’a pas encore été essayé avec la vraie version n8n.
+- **Suite :** essayer le script avec la version n8n et ajouter le fonctionnement de la version Python quand il sera confirmé avec Sèdrick. Corriger les résultats en vérifiant les réponses et les sources.
+- **Aide utilisée :** Codex m’a aidée à préparer et à tester le script.
+
 ## Contributions par membre
 
 - **Sèdrick Zahn :** première version de la proposition (besoin, technologie, tests) ; relecture du script de conversion et des questions ; intégration des PR n° 3 et 4 dans `main`.

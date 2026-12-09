@@ -31,6 +31,8 @@ Assistant d’études local (Ollama + ChromaDB) qui répond aux questions d’un
 | `essais_bm25.py` | Exécution des 25 questions et production des tableaux locaux |
 | `verifier_resultats_bm25.py` | Vérification des éléments attendus dans les passages retrouvés |
 | `tests/test_bm25.py` | Tests de la recherche BM25 |
+| `tester_assistant.py` | Envoi des questions au webhook n8n et création d’un tableau local |
+| `tests/test_tester_assistant.py` | Tests du script de questions pour n8n |
 | `resultats/bm25/` | Bilan et tableau des résultats de l’essai BM25 |
 
 ## Façon de travailler
@@ -186,3 +188,15 @@ python verifier_resultats_bm25.py corpus/resultats-bm25
 ```
 
 Cette vérification cherche des éléments précis des réponses dans les passages ; elle doit être complétée par une lecture du contexte.
+
+### Tester la version n8n
+
+Quand n8n est démarré, que le webhook est publié et que le corpus prévu est indexé, on peut envoyer les 25 questions avec :
+
+```bash
+python tester_assistant.py corpus/resultats-n8n-1.csv
+```
+
+Le tableau contient les réponses, les passages, les sources consultées et les temps de réponse. Les colonnes de correction sont à remplir après lecture des réponses et vérification des sources. Les résultats restent dans `corpus/` et ne sont pas envoyés dans Git. Pour une autre répétition, choisir un nouveau nom de fichier.
+
+Ce script utilise le webhook local de la version n8n. Le branchement à la version Python sera ajouté après avoir confirmé son fonctionnement avec Sèdrick.
